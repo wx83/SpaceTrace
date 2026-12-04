@@ -1,21 +1,22 @@
 name: Task proposal
-description: Propose a new SpaceTRACE task (one goal-directed egocentric recording with audio). Signing the Contributor Agreement is required.
+description: Propose a new SpaceTRACE task (one goal-directed egocentric recording with audio). Signing the Contributor Agreement and choosing your data license and participation level are required.
 title: "[task] <short name>: <goal>"
 labels: ["task-proposal", "needs-review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for proposing a task. Please read the [Contributor Agreement](../blob/main/CONTRIBUTOR_AGREEMENT.md) first;
-        ticking the boxes below is your signature and is required before a proposal is reviewed.
+        Thank you for proposing a task. Please read the [Contributor Agreement](../blob/main/CONTRIBUTOR_AGREEMENT.md) first.
+        Ticking the boxes below is your signature, and the two choices in **Schedule A** (data license, participation level) are
+        yours to make: they decide how your data is released. Both are required before a proposal is reviewed.
   - type: checkboxes
     id: agreement
     attributes:
       label: Contributor Agreement
       options:
-        - label: I have read the SpaceTRACE Contributor Agreement and I agree to it for this and future contributions.
+        - label: I have read the SpaceTRACE Contributor Agreement (draft v0.2) and I agree to it for this and future contributions.
           required: true
-        - label: I have the rights (or the permission of every rights holder) to contribute this recording and its annotations under the stated licenses.
+        - label: I have the rights (or the permission of every rights holder) to contribute this recording and its annotations under the license and participation level I select below.
           required: true
         - label: The contribution adds no personal data beyond what the source dataset's participants consented to publish.
           required: true
@@ -40,10 +41,46 @@ body:
     validations:
       required: true
   - type: input
-    id: license
+    id: upstream_license
     attributes:
-      label: License of the recording and annotations
-      placeholder: "CC BY-NC 4.0"
+      label: License of the source recording and annotations (upstream)
+      description: The license the recording comes with. Your selected release license may not be more permissive than this.
+      placeholder: "CC BY-NC 4.0 (HD-EPIC) / Aria dataset license / my own, unrestricted"
+    validations:
+      required: true
+  - type: dropdown
+    id: data_license
+    attributes:
+      label: "Schedule A.1 · Data license you choose for the released clips, items and references"
+      description: Code is Apache-2.0 regardless. See Schedule A.1 of the agreement for what each option allows.
+      options:
+        - "CC BY 4.0 (anyone, any purpose, attribution)"
+        - "CC BY-SA 4.0 (attribution, share-alike)"
+        - "CC BY-NC 4.0 (non-commercial; matches HD-EPIC / AEA)"
+        - "CC BY-NC-SA 4.0 (non-commercial, share-alike)"
+        - "Same as the upstream dataset"
+        - "Research-only, custom: items and timestamps only, no clip hosting"
+    validations:
+      required: true
+  - type: dropdown
+    id: participation
+    attributes:
+      label: "Schedule A.2 · Participation level: how far your data takes part in the benchmark"
+      description: Every level includes evaluation on the index and credit. P0 is the default if unsure; levels can be raised later only with your confirmation.
+      options:
+        - "P0 · Evaluate only: scores and traces published; recording, clips, items and references stay private"
+        - "P1 · Held-out benchmark: items and references available to developers on request, no-training clause; clips stay private"
+        - "P2 · Public benchmark: clips, items and references in the public release under my license; evaluation only"
+        - "P3 · Open data: public release, and the Project may use the task in training / fine-tuning splits"
+    validations:
+      required: true
+  - type: dropdown
+    id: placement
+    attributes:
+      label: "Schedule A.3 · Paper placement"
+      options:
+        - "Main table (headline results; invited as author if the task passes review)"
+        - "Supplementary only (appendix results; acknowledged)"
     validations:
       required: true
   - type: textarea
@@ -69,6 +106,7 @@ body:
     id: compute
     attributes:
       label: Can you run the protocol on your own GPUs / API quota?
+      description: Token usage and a cost calculator are on the Pipeline page of the site.
       options: ["Yes, full protocol", "Partly (one Solver)", "No, please run it for me"]
     validations:
       required: true
