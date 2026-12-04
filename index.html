@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceTRACE Index</title>
+<meta name="description" content="SpaceTRACE: a goal-oriented audio-visual benchmark that examines multimodal models as in-role assistants, with a four-level pyramid from frame perception to goal-conditioned planning, generated adaptively per model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css"></head>
+<body data-base="">
+<div class="nav"><div class="wrap"><a class="brand" href="index.html">SpaceTRACE Index<small>PREVIEW v0.1</small></a><button class="menu">Menu</button>
+<nav><a href="blog/introducing-spacetrace.html">Blog</a><a href="tasks.html">Tasks</a><a href="contribute.html">Contribute</a><a href="team.html">Team</a><a href="faq.html">FAQ</a><a href="#" class="todo" title="placeholder">GitHub ↗</a></nav></div></div>
+
+<section class="hero"><div class="wrap">
+  <div><span class="tag">Preview v0.1 · goal-oriented audio-visual pyramid</span>
+    <h1>Can a model follow <span>the goal</span>, not just the clip?</h1>
+    <p>SpaceTRACE examines multimodal models as in-role assistants. Every question traces back to a human-verified sub-goal of a real egocentric task, the model carries its own answers forward as memory, items are generated adaptively per model by an Examiner, and anything the model can answer without the video is voided.</p>
+    <div class="cta"><a class="btn pri" href="blog/introducing-spacetrace.html">Intro</a><a class="btn todo" href="#">Paper (soon)</a><a class="btn" href="#signature">Signature levels</a><a class="btn" href="#skills">24 skills</a><a class="btn" href="contribute.html">Contribute a task</a><a class="btn" href="#evaluate">Evaluate your model</a></div>
+    <div class="jump"><a href="#question">The question</a><a href="#partners">Partnership</a><a href="#advisors">Advisors</a><a href="#signature">Signature levels</a><a href="#skills">Skills</a><a href="#contribute">Contribute</a><a href="#evaluate">Evaluate</a></div></div>
+  <svg class="pyr" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg" aria-label="Four-level pyramid">
+    <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dbe8f7" stop-opacity=".9"/><stop offset="1" stop-color="#dbe8f7" stop-opacity="0"/></linearGradient></defs>
+    <rect width="460" height="330" fill="url(#sky)" rx="18"/>
+    <polygon points="230,30 300,120 160,120" fill="#1e3f73"/><polygon points="160,120 300,120 345,190 115,190" fill="#2b5aa0"/><polygon points="115,190 345,190 395,260 65,260" fill="#6f9fd3"/><polygon points="65,260 395,260 440,320 20,320" fill="#a9c7e9"/>
+    <g font-family="Inter,system-ui,sans-serif" font-weight="600" fill="#fff" text-anchor="middle"><text x="230" y="98" font-size="11">L4 · Goal-conditioned Planning</text><text x="230" y="160" font-size="12">L3 · Cross-event Reasoning</text><text x="230" y="230" font-size="12">L2 · Event Grounding</text><text x="230" y="295" font-size="12" fill="#17202a">L1 · Frame Perception</text></g>
+    <g font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="#5f6b78"><text x="20" y="22">whole goal</text><text x="20" y="150">adjacent sub-goals</text><text x="20" y="220">one sub-goal clip</text><text x="20" y="280">one frame</text></g>
+  </svg>
+</div></section>
+
+<section class="question tight" id="question"><div class="wrap">
+  <div class="eyebrow">The question</div>
+  <h2>What if the <em>goal</em> decided which questions get asked, and the model had to <em>remember</em> its own answers?</h2>
+  <p class="lede">Existing egocentric benchmarks sample questions from everything a clip contains and score them independently. A kitchen assistant must instead perceive, ground and reason about the events a specific goal requires, then infer what must have happened to make progress. SpaceTRACE builds that exam from the goal down.</p>
+  <div class="cards" id="sigcards"></div>
+  <p class="note">Numbers: v35_final, 20 tasks, rep 1 of the self protocol (blind-test voids removed). Mastery = (staircase boundary − 0.5)/4 per skill, averaged over tasks; the pyramid score sums the four level masteries (max 4).</p>
+  <div class="kpi" id="kpi"></div>
+</div></section>
+
+<section id="partners"><div class="wrap"><div class="eyebrow">Partnership</div><h2>Built with the egocentric-video community</h2>
+  <p class="lede">Data sources: <a href="https://hd-epic.github.io/">HD-EPIC</a> (recipe recordings, Aria glasses, 5-channel audio) and <a href="https://www.projectaria.com/datasets/aea/">Aria Everyday Activities</a> (household clips with MPS head trajectory). <span class="ph">[placeholder: partner institutions and logos]</span></p>
+  <div class="logos"><div class="logo">HD-EPIC</div><div class="logo">Project Aria · AEA</div><div class="logo">[institution]</div><div class="logo">[institution]</div><div class="logo">[institution]</div><div class="logo">[institution]</div></div>
+</div></section>
+
+<section id="advisors"><div class="wrap"><div class="eyebrow">Advisors</div><h2>Advisors <span class="serif" style="color:var(--mut);font-weight:500">(in alphabetical order)</span></h2>
+  <p class="lede"><span class="ph">[placeholder: advisor names, affiliations and homepages are filled from team.html]</span></p>
+  <div class="people" id="advisorlist"></div>
+</div></section>
+
+<section id="signature"><div class="wrap"><div class="eyebrow">Signature levels</div><h2>Three levels of the exam, with the evidence behind each design choice</h2>
+  <p class="lede">Each block shows one level of the pyramid as the model experiences it: what it receives, how the staircase moves, and what the result tells us. The "Why we designed it this way" notes answer the objections we got most often.</p>
+
+  <div class="sig"><div>
+    <span class="lvl" style="background:var(--l3)">L2 · Event Grounding</span><h3>Hear the tap, find the event</h3>
+    <p class="desc">The model sees one sub-goal clip under a modality condition (picture only, sound only, or both) and must localise the described action or sound, bind a sound to the action that made it, or order two actions. Difficulty moves on a 2-down-1-up staircase per skill, so the final tier is a threshold, not an accuracy.</p>
+    <div class="why"><details open><summary>Why a staircase instead of a fixed item set?</summary><p>A fixed pool gives every model the same items, so a strong model wastes most of the budget on easy items and a weak one never reaches its ceiling. The staircase spends items near each model's boundary and returns a per-skill tier that is comparable across models. Boundary = mean of the two reversal tiers; stop at the second reversal, at T4 or at the floor.</p></details>
+    <details><summary>Why void items the model can answer blind?</summary><p>Language-written items often leak the answer in the question. Every item is first asked twice without the video to the same model; if it answers correctly it is voided for that model, does not move the staircase, and the event is re-asked once at the same tier. Void shares differ by model, so guessability is measured per model rather than assumed away.</p></details>
+    <details><summary>Why does the Examiner never see the video?</summary><p>The Examiner (Gemini 3.1 Pro) works from annotation records only, so references derive from dataset annotations and human-verified sub-goals rather than from a second model's perception. Human annotators then audited reference quality (77.4% confirmed on the final roster).</p></details></div>
+    <div class="links"><a href="tasks.html#trace">full trace →</a><a href="faq.html">protocol FAQ →</a></div>
+  </div><div class="panel"><h4 id="tracetitle">Staircase trace</h4><div id="trace"></div><div class="scroll" id="tracetbl"></div><p class="cap" id="tracecap"></p></div></div>
+
+  <div class="sig"><div>
+    <span class="lvl" style="background:var(--l4)">L3 · Cross-event Reasoning</span><h3>Does memory help, and whose memory?</h3>
+    <p class="desc">L3 asks about several events across moments or adjacent sub-goals: where an object went, which way to turn to face something no longer in view, what state an appliance is in now, which earlier step a sub-goal depends on. The model's own earlier answers are its history. We replay identical L3 items under four history protocols: none, self, verified gold, and deliberately wrong.</p>
+    <div class="why"><details open><summary>Why compare self against gold history on identical items?</summary><p>If gold history helps while self history does not, the bottleneck is the model's own earlier perception, not its reasoning. If neither helps, the item does not need memory. Running both on the same staircase items removes item-difficulty differences from the comparison.</p></details>
+    <details><summary>Why include a "wrong" history arm?</summary><p>A model that ignores its history is unaffected by wrong history. A drop under wrong history shows the model does read it; a drop without a gain under gold shows it reads it uncritically. The two arms together separate "uses memory" from "benefits from memory".</p></details>
+    <details><summary>Why are the spatial-memory skills only on AEA?</summary><p>place_recall_direction and heading_change_integration need a ground-truth head trajectory. AEA ships the Aria MPS closed-loop trajectory; HD-EPIC does not, so those two skills are scored on AEA only and the 3D spatial skills on HD-EPIC only.</p></details></div>
+    <div class="links"><a href="tasks.html#skills">skill definitions →</a><a href="blog/introducing-spacetrace.html#memory">memory ablation write-up →</a></div>
+  </div><div class="panel"><h4>Accuracy on identical replay items by history protocol (pooled, final roster)</h4><div id="hist"></div><div class="scroll" id="memtbl"></div><p class="cap">Top: pooled L3 items per model. Table: the five skills with the largest history effects (paired items, accuracy %).</p></div></div>
+
+  <div class="sig"><div>
+    <span class="lvl" style="background:#0f1a2b">L4 · Goal-conditioned Planning</span><h3>Fill the hidden steps</h3>
+    <p class="desc">Only on L4 is the model told the goal. It sees two observed segments and must state the sub-goals hidden between them. Gaps are placed where the lower levels found weaknesses, items are built entirely by the program from human-verified sub-goals, and open answers are graded per hidden step and attribute.</p>
+    <div class="why"><details open><summary>Why is L4 so much lower than L1?</summary><p>L4 compounds everything below it: the model must have perceived the objects, grounded the events and tracked state across sub-goals before it can name a missing step. Gemini 4 reaches 0.24 mastery on HD-EPIC L4 against 0.80 on L1; the two open models stay near the floor.</p></details>
+    <details><summary>Why report filtered and unfiltered L4?</summary><p>The segment-1-only test and the option pre-screen remove L4 items answerable without the second segment. Filtering changes AEA scores a lot (few items, short clips) and HD-EPIC scores little, so both are shown and the filtered one is the headline.</p></details>
+    <details><summary>How stable is the whole protocol?</summary><p>Three independent repetitions of the self protocol with identical sub-goals and prompts: HD-EPIC accuracy SD ≤ 2.3 points on L1–L3 and pyramid SD ≤ 0.09; AEA is noisier (L4 SD 5–11 points) because each task has only 3–5 sub-goals.</p></details></div>
+    <div class="links"><a href="tasks.html#reps">run-to-run table →</a></div>
+  </div><div class="panel"><h4>L4 accuracy (filtered), mean ± SD over 3 repetitions</h4><div id="reps"></div><h4 style="margin-top:14px">Pyramid score by level (self, filtered) · HD-EPIC</h4><div id="pyrHD"></div><h4 style="margin-top:10px">AEA</h4><div id="pyrAEA"></div><p class="cap">Stacked = L1 → L4 mastery; Σ = pyramid score (max 4).</p></div></div>
+</div></section>
+
+<section id="skills"><div class="wrap"><div class="eyebrow">Skills</div><h2>24 skills in 9 groups, each with a four-tier difficulty ladder</h2>
+  <p class="lede">Group value = task-weighted mean of pooled skill mastery (%). Bars are the three evaluated models. Click a group for the skills and what each one asks.</p>
+  <div class="grid" id="groups"></div>
+  <p class="note">Tiers change the answer format, the search space and an annotation-measured margin (e.g. time gap, 3D distance, number of candidates). Full definitions on the <a href="tasks.html#skills">Tasks page</a>.</p>
+</div></section>
+
+<section id="contribute"><div class="wrap"><div class="eyebrow">Call for tasks</div><h2>Contribute a task: your recording, your goal, your sub-goals</h2>
+  <p class="lede">A SpaceTRACE task is one goal-directed egocentric recording with audio and dense annotations. The pipeline turns it into an exam in four stages; you supply the first two and review the third.</p>
+  <div class="steps"><div class="step"><b>1 · GOAL</b><p>One official task description (a recipe step, a protocol clip). Span 30 s to 40 min; one person; audio required.</p></div><div class="step"><b>2 · SUB-GOALS</b><p>Ordered sub-goals grounded to narration ids, reviewed on a per-sub-goal clip page. We fix grounding errors before any question is written.</p></div><div class="step"><b>3 · EVENT PLAN</b><p>A text-only planner lists the events each sub-goal must produce, enabling actions, sound cues and cross-sub-goal relations, grounded to annotations.</p></div><div class="step"><b>4 · EXAM</b><p>The Examiner generates items per model on the staircase; blind voiding, validation and grading run automatically. Results land in the index.</p></div></div>
+  <div class="links"><a class="btn pri" href="contribute.html">Contribute a task →</a><a class="btn" href="tasks.html">See the 20 current tasks</a></div>
+</div></section>
+
+<section id="evaluate"><div class="wrap"><div class="two"><div><div class="eyebrow">Call for models</div><h2>Evaluate your model</h2>
+  <p class="lede">A Solver is any endpoint that accepts a clip (video + audio) or a frame plus a text prompt and returns text. Three Solvers are in the index: Gemini 4 (API), Qwen3-Omni and AV-Flamingo (local servers). The protocol runs about 550 runs per model set and needs the Examiner (Gemini 3.1 Pro) and a Verifier for short answers.</p>
+  <div class="links"><a href="contribute.html#solver">Solver contract →</a><a href="faq.html">Compute and cost →</a></div></div>
+  <div class="panel"><h4>What a Solver must support</h4><table><tbody><tr><td>Input</td><td>mp4 clip with audio (L2–L4) or single frame (L1), plus system + user text</td></tr><tr><td>Visibility rules</td><td>never sees the goal on L1–L3; history is text it wrote itself</td></tr><tr><td>Determinism</td><td>temperature 0 where supported; blind test asks twice</td></tr><tr><td>Throughput</td><td>≈ 2,000 scored items per dataset per rep; ≤ 10 concurrent API chains</td></tr><tr><td>Contact</td><td><span class="ph">[placeholder: e-mail]</span></td></tr></tbody></table></div></div>
+</div></section>
+
+<footer><div class="wrap"><div><div class="brand">SpaceTRACE Index</div><p>Goal-oriented audio-visual pyramid benchmark over HD-EPIC and Aria Everyday Activities. Numbers on this page are generated from the v35_final result files by <code>build_data.py</code>.</p><p>© 2026 SpaceTRACE · Preview v0.1 · <span class="ph">[placeholder: license, venue]</span></p></div>
+<div><h5>Site</h5><a href="blog/introducing-spacetrace.html">Blog</a><a href="tasks.html">Tasks</a><a href="contribute.html">Contribute</a><a href="team.html">Team</a><a href="faq.html">FAQ</a></div>
+<div><h5>Project</h5><a href="#">GitHub [placeholder]</a><a href="#">Dataset on Hugging Face [placeholder]</a><a href="#">Paper [placeholder]</a><a href="https://hd-epic.github.io/">HD-EPIC</a><a href="https://www.projectaria.com/datasets/aea/">Aria Everyday Activities</a></div></div></footer>
+
+<script src="js/site.js"></script>
+<script>
+(async()=>{const D=await ST.loadData(); const P=D.pyramid, g4=P.filter(p=>p.model==="Gemini 4");
+  const hd=g4.find(p=>p.dataset==="HD-EPIC"), ae=g4.find(p=>p.dataset==="AEA");
+  $("#sigcards").innerHTML=[["HD-EPIC · 12 recipe steps","Gemini 4 pyramid score",hd.pyramid.toFixed(2),"/ 4",`${D.size.subgoals_hd} sub-goals · ${D.size.span_min_hd} min · ${D.tasks_hd.length} tasks from 9 recipes, 7 kitchens`],
+    ["AEA · 8 household clips","Gemini 4 pyramid score",ae.pyramid.toFixed(2),"/ 4",`${D.size.subgoals_aea} sub-goals · ${D.size.span_min_aea} min · head trajectory for spatial-memory skills`],
+    ["Scored items · rep 1","3 Solvers × 20 tasks",D.scored_items_rep1.toLocaleString(),"items",`${D.size.skills} skills · 4 levels · 4 tiers · blind-test voids removed`]].map(c=>`<div class="card"><div class="k">${c[0]}</div><div class="t">${c[1]}</div><div class="big">${c[2]}<small>${c[3]}</small></div><p>${c[4]}</p></div>`).join("");
+  const best=m=>P.filter(p=>p.model===m).map(p=>p.pyramid.toFixed(2)).join(" / ");
+  $("#kpi").innerHTML=[[D.size.hd_tasks+D.size.aea_tasks,"tasks"],[D.size.subgoals_hd+D.size.subgoals_aea,"human-verified sub-goals"],[D.size.actions.toLocaleString(),"narrated actions in span"],[D.size.sounds.toLocaleString(),"sound events in span"],[D.size.skills,"skills"],[best("Gemini 4"),"Gemini 4 pyramid HD / AEA"],[best("Qwen3-Omni"),"Qwen3-Omni"],[best("AV-Flamingo"),"AV-Flamingo"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  $("#advisorlist").innerHTML=Array.from({length:8},(_,i)=>`<div class="person"><div class="avatar"></div><div><b>[Advisor ${i+1}]</b><span>[affiliation]</span></div></div>`).join("");
+  // trace
+  const T=D.trace; $("#tracetitle").textContent=`Staircase trace · ${T.model} · ${T.task} · ${T.skill.replace(/_/g," ")}`; $("#trace").innerHTML=ST.staircase(T);
+  $("#tracetbl").innerHTML=`<table><thead><tr><th>#</th><th>turn</th><th>tier</th><th>modality</th><th>clip</th><th>result</th></tr></thead><tbody>${T.attempts.map((a,i)=>`<tr><td>Q${i+1}</td><td class="num">${a.turn}</td><td class="num">T${a.tier}</td><td>${a.modality||""}</td><td>${a.window||""}</td><td>${a.scored?(a.verdict==="correct"?"<b>correct</b>":"wrong"):"voided (blind)"}</td></tr>`).join("")}</tbody></table>`;
+  $("#tracecap").textContent=`${T.n_presented} items presented, ${T.n_scored} scored, ${T.n_excluded_blind} voided by the blind test; boundary T${T.boundary}. ${T.rule}`;
+  // history
+  const H=D.history.filter(h=>h.layer==="L3"); $("#hist").innerHTML=ST.groupedBars(H.map(h=>({label:h.model,sub:`n = ${h.n}`,none:h.none,self:h.self,gold:h.gold,wrong:h.wrong})),[{key:"none",label:"no history"},{key:"self",label:"self"},{key:"gold",label:"verified gold"},{key:"wrong",label:"wrong"}],{ymax:100,step:25,d:1});
+  const skills=[...new Set(D.memory.map(m=>m.skill))]; $("#memtbl").innerHTML=`<table><thead><tr><th>skill</th><th>model</th><th class="num">n</th><th class="num">none</th><th class="num">self</th><th class="num">gold</th><th class="num">wrong</th></tr></thead><tbody>${D.memory.map(m=>`<tr><td>${m.layer} · ${m.skill}</td><td style="color:${ST.MC[m.model]}">${m.model}</td><td class="num">${m.n}</td><td class="num">${m.none}</td><td class="num">${m.self}</td><td class="num">${m.gold}</td><td class="num">${m.wrong}</td></tr>`).join("")}</tbody></table>`;
+  // reps
+  $("#reps").innerHTML=ST.dotsErr(D.reps_acc.map(r=>({model:r.model,dataset:r.dataset,v:r.L4})),{ymax:100,step:25});
+  $("#pyrHD").innerHTML=ST.pyramidBars(P,"HD-EPIC"); $("#pyrAEA").innerHTML=ST.pyramidBars(P,"AEA");
+  // groups
+  const byskill=Object.fromEntries(D.skills.map(s=>[s.skill,s]));
+  $("#groups").innerHTML=D.groups.map(g=>`<details class="lt"><summary style="list-style:none;cursor:pointer"><div class="k">${g.skills.length} skill${g.skills.length>1?"s":""}</div><h4>${g.group}</h4><div class="sk">${g.skills.map(s=>s.replace(/_/g," ")).join(" · ")}</div><div class="bars">${ST.MODELS.map(m=>`<div class="bar"><span style="text-align:left;color:${ST.MC[m]}">${m}</span><i style="width:${Math.max(2,g[m]/80*100)}%;background:${ST.MC[m]}"></i><span>${g[m].toFixed(1)}</span></div>`).join("")}</div></summary><div style="margin-top:10px;font-size:13px;color:var(--mut)">${g.skills.map(s=>byskill[s]?`<p style="margin:6px 0"><b style="color:var(--fg)">${byskill[s].layer} ${s.replace(/_/g," ")}</b> · ${byskill[s].asks||""} <span style="white-space:nowrap">(mastery ${ST.MODELS.map(m=>byskill[s][m].toFixed(2)).join(" / ")})</span></p>`:"").join("")}</div></details>`).join("");
+})();
+</script></body></html>

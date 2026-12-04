@@ -1,0 +1,1577 @@
+{
+ "pyramid": [
+  {
+   "dataset": "HD-EPIC",
+   "model": "Gemini 4",
+   "L1": 0.8,
+   "L2": 0.43,
+   "L3": 0.27,
+   "L4": 0.24,
+   "L4_nofilt": 0.14,
+   "pyramid": 1.73,
+   "pyramid_nofilt": 1.63
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "Qwen3-Omni",
+   "L1": 0.53,
+   "L2": 0.15,
+   "L3": 0.18,
+   "L4": 0.04,
+   "L4_nofilt": 0.04,
+   "pyramid": 0.9,
+   "pyramid_nofilt": 0.9
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "AV-Flamingo",
+   "L1": 0.18,
+   "L2": 0.2,
+   "L3": 0.16,
+   "L4": 0.04,
+   "L4_nofilt": 0.08,
+   "pyramid": 0.58,
+   "pyramid_nofilt": 0.63
+  },
+  {
+   "dataset": "AEA",
+   "model": "Gemini 4",
+   "L1": 0.46,
+   "L2": 0.26,
+   "L3": 0.21,
+   "L4": 0.0,
+   "L4_nofilt": 0.34,
+   "pyramid": 0.91,
+   "pyramid_nofilt": 1.16
+  },
+  {
+   "dataset": "AEA",
+   "model": "Qwen3-Omni",
+   "L1": 0.35,
+   "L2": 0.21,
+   "L3": 0.13,
+   "L4": 0.07,
+   "L4_nofilt": 0.14,
+   "pyramid": 0.73,
+   "pyramid_nofilt": 0.82
+  },
+  {
+   "dataset": "AEA",
+   "model": "AV-Flamingo",
+   "L1": 0.27,
+   "L2": 0.24,
+   "L3": 0.01,
+   "L4": 0.0,
+   "L4_nofilt": 0.09,
+   "pyramid": 0.52,
+   "pyramid_nofilt": 0.61
+  }
+ ],
+ "skills": [
+  {
+   "layer": "L1",
+   "skill": "object_recognition",
+   "gt": "both",
+   "Gemini 4": 0.6,
+   "Qwen3-Omni": 0.38,
+   "AV-Flamingo": 0.32,
+   "asks": "\u5355\u5e27\uff1a\u624b\u91cc\u62ff\u7740 / \u6b63\u5728\u64cd\u4f5c\u7684\u662f\u4ec0\u4e48\u7269\u4f53"
+  },
+  {
+   "layer": "L1",
+   "skill": "object_box_choice",
+   "gt": "HD",
+   "Gemini 4": 0.91,
+   "Qwen3-Omni": 0.65,
+   "AV-Flamingo": 0.02,
+   "asks": "\u5355\u5e27\uff1a\u56db\u4e2a\u5b57\u6bcd\u6846\u91cc\u54ea\u4e2a\u6846\u4f4f\u4e86\u6307\u5b9a\u7269\u4f53"
+  },
+  {
+   "layer": "L2",
+   "skill": "action_recognition",
+   "gt": "both",
+   "Gemini 4": 0.6,
+   "Qwen3-Omni": 0.08,
+   "AV-Flamingo": 0.24,
+   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u63cf\u8ff0\u7684\u52a8\u4f5c\u53d1\u751f\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5"
+  },
+  {
+   "layer": "L2",
+   "skill": "event_object_role",
+   "gt": "both",
+   "Gemini 4": 0.69,
+   "Qwen3-Omni": 0.05,
+   "AV-Flamingo": 0.22,
+   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u5bf9\u6307\u5b9a\u7269\u4f53 / \u5de5\u5177 / \u53bb\u5904\u7684\u52a8\u4f5c\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5"
+  },
+  {
+   "layer": "L2",
+   "skill": "action_temporal_order",
+   "gt": "both",
+   "Gemini 4": 0.32,
+   "Qwen3-Omni": 0.23,
+   "AV-Flamingo": 0.18,
+   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u4e24\u4e2a\u52a8\u4f5c\u54ea\u4e2a\u5148\u53d1\u751f"
+  },
+  {
+   "layer": "L2",
+   "skill": "sound_localization",
+   "gt": "both",
+   "Gemini 4": 0.28,
+   "Qwen3-Omni": 0.25,
+   "AV-Flamingo": 0.2,
+   "asks": "\u53ea\u6709\u58f0\u97f3\u3001\u753b\u9762\u5168\u9ed1\uff1a\u63cf\u8ff0\u7684\u58f0\u97f3\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5\u51fa\u73b0"
+  },
+  {
+   "layer": "L2",
+   "skill": "sound_action_binding",
+   "gt": "both",
+   "Gemini 4": 0.18,
+   "Qwen3-Omni": 0.16,
+   "AV-Flamingo": 0.21,
+   "asks": "\u97f3\u753b\u90fd\u6709\uff1a\u53ea\u7ed9\u58f0\u97f3\uff0c\u54ea\u4e2a\u52a8\u4f5c / \u7269\u4f53\u53d1\u51fa\u4e86\u5b83"
+  },
+  {
+   "layer": "L2",
+   "skill": "sound_movement_binding",
+   "gt": "HD",
+   "Gemini 4": 0.18,
+   "Qwen3-Omni": 0.27,
+   "AV-Flamingo": 0.23,
+   "asks": "\u97f3\u753b\u90fd\u6709\uff1a\u53ea\u7ed9\u58f0\u97f3\uff0c\u54ea\u4e2a\u7269\u4f53\u7684\u79fb\u52a8\u4e0e\u5b83\u540c\u65f6"
+  },
+  {
+   "layer": "L3",
+   "skill": "spatial_near",
+   "gt": "HD",
+   "Gemini 4": 0.32,
+   "Qwen3-Omni": 0.15,
+   "AV-Flamingo": 0.27,
+   "asks": "\u7528\u4e8b\u4ef6\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u5019\u9009\u7269\u4f53\u4e2d\u54ea\u4e2a\u79bb\u53c2\u7167\u7269\u6700\u8fd1\uff083D\uff09"
+  },
+  {
+   "layer": "L3",
+   "skill": "spatial_side",
+   "gt": "HD",
+   "Gemini 4": 0.21,
+   "Qwen3-Omni": 0.2,
+   "AV-Flamingo": 0.0,
+   "asks": "\u7528\u4e8b\u4ef6\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u5019\u9009\u7269\u4f53\u4e2d\u54ea\u4e2a\u5728\u4f69\u6234\u8005\u89c6\u89d2\u6700\u5de6 / \u6700\u53f3"
+  },
+  {
+   "layer": "L3",
+   "skill": "sound_anchored_spatial_near",
+   "gt": "HD",
+   "Gemini 4": 0.28,
+   "Qwen3-Omni": 0.26,
+   "AV-Flamingo": 0.13,
+   "asks": "\u7528\u58f0\u97f3\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u79bb\u53c2\u7167\u7269\u6700\u8fd1"
+  },
+  {
+   "layer": "L3",
+   "skill": "sound_anchored_spatial_side",
+   "gt": "HD",
+   "Gemini 4": 0.23,
+   "Qwen3-Omni": 0.18,
+   "AV-Flamingo": 0.08,
+   "asks": "\u7528\u58f0\u97f3\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u5728\u6700\u5de6 / \u6700\u53f3"
+  },
+  {
+   "layer": "L3",
+   "skill": "spatial_change",
+   "gt": "HD",
+   "Gemini 4": 0.24,
+   "Qwen3-Omni": 0.14,
+   "AV-Flamingo": 0.22,
+   "asks": "\u4e24\u4e2a\u65f6\u523b\u4e4b\u95f4\u7269\u4f53\u7684 3D \u4f4d\u7f6e\u53d8\u5316\uff08\u4ece\u54ea\u5230\u54ea\uff09"
+  },
+  {
+   "layer": "L3",
+   "skill": "object_displacement_direction",
+   "gt": "HD",
+   "Gemini 4": 0.24,
+   "Qwen3-Omni": 0.21,
+   "AV-Flamingo": 0.27,
+   "asks": "\u4e24\u4e8b\u4ef6\u4e4b\u95f4\u7269\u4f53\u88ab\u79fb\u52a8\uff1a\u76f8\u5bf9\u4f69\u6234\u8005\u671d\u54ea\u4e2a\u65b9\u5411 / \u79bb\u67d0 fixture \u66f4\u8fd1\u8fd8\u662f\u66f4\u8fdc"
+  },
+  {
+   "layer": "L3",
+   "skill": "ego_direction_unseen",
+   "gt": "HD",
+   "Gemini 4": 0.24,
+   "Qwen3-Omni": 0.04,
+   "AV-Flamingo": 0.07,
+   "asks": "\u6b64\u523b\u4e00\u4e2a\u4e4b\u524d\u89c1\u8fc7\u3001\u73b0\u5728\u4e0d\u5728\u89c6\u91ce\u91cc\u7684\u7269\u4f53\u5728\u4f60\u7684\u54ea\u4e2a\u65b9\u4f4d\uff08\u524d\u5de6 / \u524d\u53f3 / \u540e\u5de6 / \u540e\u53f3\uff09"
+  },
+  {
+   "layer": "L3",
+   "skill": "turn_to_face",
+   "gt": "HD",
+   "Gemini 4": 0.16,
+   "Qwen3-Omni": 0.17,
+   "AV-Flamingo": 0.11,
+   "asks": "\u6b64\u523b\u8981\u9762\u5411\u4e00\u4e2a\u89c6\u91ce\u5916\u7269\u4f53\u9700\u600e\u6837\u8f6c\u8eab\uff08\u5de6 90 / \u53f3 90 / \u8f6c\u8eab / \u4e0d\u8f6c\uff09"
+  },
+  {
+   "layer": "L3",
+   "skill": "sound_object_location",
+   "gt": "HD",
+   "Gemini 4": 0.34,
+   "Qwen3-Omni": 0.18,
+   "AV-Flamingo": 0.14,
+   "asks": "\u94fe\u5f0f \u58f0\u97f3\u2192\u7269\u4f53\u2192\u5730\u70b9\uff1a\u53d1\u51fa\u8be5\u58f0\u97f3\u7684\u7269\u4f53\u5728 clip \u7ed3\u675f\u65f6\u5728\u54ea\u4e2a fixture \u4e0a / \u91cc"
+  },
+  {
+   "layer": "L3",
+   "skill": "sound_object_nearest",
+   "gt": "HD",
+   "Gemini 4": 0.04,
+   "Qwen3-Omni": 0.17,
+   "AV-Flamingo": 0.05,
+   "asks": "\u94fe\u5f0f \u58f0\u97f3\u2192\u7269\u4f53\u21923D\uff1a\u53d1\u51fa\u8be5\u58f0\u97f3\u7684\u7269\u4f53\u79bb\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u6700\u8fd1"
+  },
+  {
+   "layer": "L3",
+   "skill": "object_identity_continuity",
+   "gt": "HD",
+   "Gemini 4": 0.22,
+   "Qwen3-Omni": 0.19,
+   "AV-Flamingo": 0.06,
+   "asks": "\u540e\u4e00\u4e8b\u4ef6\u7528\u7684\u7269\u4f53\u4e0e\u524d\u4e00\u4e8b\u4ef6\u662f\u5426\u540c\u4e00\u4e2a\u5b9e\u4f8b / \u4e2d\u95f4\u653e\u4e0b\u8fc7\u51e0\u6b21"
+  },
+  {
+   "layer": "L3",
+   "skill": "hidden_state_inference",
+   "gt": "both",
+   "Gemini 4": 0.53,
+   "Qwen3-Omni": 0.24,
+   "AV-Flamingo": 0.38,
+   "asks": "clip \u5916\u66f4\u65e9\u53d1\u751f\u7684\u72b6\u6001\u53d8\u5316\uff1a\u73b0\u5728\u67d0\u7269\u4f53 / \u7535\u5668\u5904\u4e8e\u4ec0\u4e48\u72b6\u6001"
+  },
+  {
+   "layer": "L3",
+   "skill": "causal_prerequisite_reasoning",
+   "gt": "HD",
+   "Gemini 4": 0.25,
+   "Qwen3-Omni": 0.21,
+   "AV-Flamingo": 0.17,
+   "asks": "v36\uff1aclip \u91cc\u7684 sub-goal \u7269\u7406\u4e0a\u4f9d\u8d56\u54ea\u4e2a\u66f4\u65e9\u7684 sub-goal\uff08\u524d\u63d0\u6b65\u9aa4\u4e0d\u5728\u5386\u53f2\u91cc\uff09"
+  },
+  {
+   "layer": "L3",
+   "skill": "place_recall_direction",
+   "gt": "AEA",
+   "Gemini 4": 0.23,
+   "Qwen3-Omni": 0.1,
+   "AV-Flamingo": 0.0,
+   "asks": "\u5934\u90e8\u8f68\u8ff9\uff1a\u505a\u540e\u4e00\u4e8b\u4ef6\u65f6\uff0c\u4f60\u505a\u524d\u4e00\u4e8b\u4ef6\u65f6\u7ad9\u7684\u5730\u65b9\u5728\u4f60\u54ea\u4e2a\u65b9\u4f4d"
+  },
+  {
+   "layer": "L3",
+   "skill": "heading_change_integration",
+   "gt": "AEA",
+   "Gemini 4": 0.2,
+   "Qwen3-Omni": 0.12,
+   "AV-Flamingo": 0.02,
+   "asks": "\u5934\u90e8\u8f68\u8ff9\uff1a\u4e0e\u505a\u524d\u4e00\u4e8b\u4ef6\u65f6\u76f8\u6bd4\uff0c\u73b0\u5728\u51c0\u671d\u5411\u8f6c\u4e86\u591a\u5c11"
+  },
+  {
+   "layer": "L4",
+   "skill": "plan_gap_filling",
+   "gt": "both",
+   "Gemini 4": 0.2,
+   "Qwen3-Omni": 0.05,
+   "AV-Flamingo": 0.03,
+   "asks": "\u7ed9\u5b9a\u76ee\u6807 + \u524d\u540e\u4e24\u6bb5\uff1a\u4e2d\u95f4\u9690\u85cf\u7684 sub-goal \u5e8f\u5217\u662f\u54ea\u4e00\u4e2a\uff08\u95ed\u5408 / \u5f00\u653e gap\uff09"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Object Recognition",
+   "skills": [
+    "object_recognition",
+    "object_box_choice"
+   ],
+   "Gemini 4": 71.3,
+   "Qwen3-Omni": 48.2,
+   "AV-Flamingo": 20.5
+  },
+  {
+   "group": "Action Grounding",
+   "skills": [
+    "action_recognition",
+    "event_object_role",
+    "action_temporal_order"
+   ],
+   "Gemini 4": 53.9,
+   "Qwen3-Omni": 11.8,
+   "AV-Flamingo": 21.1
+  },
+  {
+   "group": "Sound Grounding",
+   "skills": [
+    "sound_localization",
+    "sound_action_binding",
+    "sound_movement_binding"
+   ],
+   "Gemini 4": 22.2,
+   "Qwen3-Omni": 22.0,
+   "AV-Flamingo": 21.1
+  },
+  {
+   "group": "Static Spatial",
+   "skills": [
+    "spatial_near",
+    "spatial_side",
+    "sound_anchored_spatial_near",
+    "sound_anchored_spatial_side"
+   ],
+   "Gemini 4": 25.7,
+   "Qwen3-Omni": 19.8,
+   "AV-Flamingo": 12.1
+  },
+  {
+   "group": "Spatial Change",
+   "skills": [
+    "spatial_change",
+    "object_displacement_direction"
+   ],
+   "Gemini 4": 24.0,
+   "Qwen3-Omni": 16.8,
+   "AV-Flamingo": 23.6
+  },
+  {
+   "group": "Egocentric Direction",
+   "skills": [
+    "ego_direction_unseen",
+    "turn_to_face",
+    "place_recall_direction",
+    "heading_change_integration"
+   ],
+   "Gemini 4": 20.4,
+   "Qwen3-Omni": 10.5,
+   "AV-Flamingo": 6.3
+  },
+  {
+   "group": "Sound-Object Chain",
+   "skills": [
+    "sound_object_location",
+    "sound_object_nearest"
+   ],
+   "Gemini 4": 23.4,
+   "Qwen3-Omni": 17.8,
+   "AV-Flamingo": 10.5
+  },
+  {
+   "group": "State & Causal",
+   "skills": [
+    "hidden_state_inference",
+    "causal_prerequisite_reasoning",
+    "object_identity_continuity"
+   ],
+   "Gemini 4": 31.8,
+   "Qwen3-Omni": 21.5,
+   "AV-Flamingo": 19.4
+  },
+  {
+   "group": "Plan Completion",
+   "skills": [
+    "plan_gap_filling"
+   ],
+   "Gemini 4": 20.5,
+   "Qwen3-Omni": 5.1,
+   "AV-Flamingo": 2.9
+  }
+ ],
+ "memory": [
+  {
+   "layer": "L2",
+   "skill": "Action Recognition",
+   "model": "Gemini 4",
+   "n": 210,
+   "none": 78.6,
+   "self": 78.1,
+   "gold": 78.1,
+   "wrong": 80.5
+  },
+  {
+   "layer": "L2",
+   "skill": "Action Recognition",
+   "model": "Qwen3-Omni",
+   "n": 200,
+   "none": 23.0,
+   "self": 20.0,
+   "gold": 20.0,
+   "wrong": 20.0
+  },
+  {
+   "layer": "L2",
+   "skill": "Action Recognition",
+   "model": "AV-Flamingo",
+   "n": 200,
+   "none": 55.5,
+   "self": 50.0,
+   "gold": 50.0,
+   "wrong": 46.5
+  },
+  {
+   "layer": "L2",
+   "skill": "Sound Localization",
+   "model": "Gemini 4",
+   "n": 131,
+   "none": 56.5,
+   "self": 67.9,
+   "gold": 63.4,
+   "wrong": 59.5
+  },
+  {
+   "layer": "L2",
+   "skill": "Sound Localization",
+   "model": "Qwen3-Omni",
+   "n": 122,
+   "none": 51.6,
+   "self": 54.1,
+   "gold": 54.1,
+   "wrong": 48.4
+  },
+  {
+   "layer": "L2",
+   "skill": "Sound Localization",
+   "model": "AV-Flamingo",
+   "n": 134,
+   "none": 47.0,
+   "self": 38.8,
+   "gold": 38.8,
+   "wrong": 40.3
+  },
+  {
+   "layer": "L3",
+   "skill": "Hidden State Inference",
+   "model": "Gemini 4",
+   "n": 26,
+   "none": 84.6,
+   "self": 92.3,
+   "gold": 92.3,
+   "wrong": 92.3
+  },
+  {
+   "layer": "L3",
+   "skill": "Hidden State Inference",
+   "model": "Qwen3-Omni",
+   "n": 40,
+   "none": 47.5,
+   "self": 70.0,
+   "gold": 62.5,
+   "wrong": 65.0
+  },
+  {
+   "layer": "L3",
+   "skill": "Hidden State Inference",
+   "model": "AV-Flamingo",
+   "n": 32,
+   "none": 59.4,
+   "self": 68.8,
+   "gold": 68.8,
+   "wrong": 65.6
+  },
+  {
+   "layer": "L3",
+   "skill": "Place Recall Direction",
+   "model": "Gemini 4",
+   "n": 24,
+   "none": 62.5,
+   "self": 50.0,
+   "gold": 58.3,
+   "wrong": 58.3
+  },
+  {
+   "layer": "L3",
+   "skill": "Place Recall Direction",
+   "model": "Qwen3-Omni",
+   "n": 29,
+   "none": 31.0,
+   "self": 24.1,
+   "gold": 24.1,
+   "wrong": 27.6
+  },
+  {
+   "layer": "L3",
+   "skill": "Place Recall Direction",
+   "model": "AV-Flamingo",
+   "n": 20,
+   "none": 10.0,
+   "self": 10.0,
+   "gold": 10.0,
+   "wrong": 15.0
+  },
+  {
+   "layer": "L3",
+   "skill": "Heading Change Integration",
+   "model": "Gemini 4",
+   "n": 41,
+   "none": 56.1,
+   "self": 51.2,
+   "gold": 58.5,
+   "wrong": 53.7
+  },
+  {
+   "layer": "L3",
+   "skill": "Heading Change Integration",
+   "model": "Qwen3-Omni",
+   "n": 37,
+   "none": 27.0,
+   "self": 40.5,
+   "gold": 40.5,
+   "wrong": 35.1
+  },
+  {
+   "layer": "L3",
+   "skill": "Heading Change Integration",
+   "model": "AV-Flamingo",
+   "n": 40,
+   "none": 12.5,
+   "self": 15.0,
+   "gold": 17.5,
+   "wrong": 17.5
+  }
+ ],
+ "history": [
+  {
+   "layer": "L2",
+   "model": "Gemini 4",
+   "n": 733,
+   "none": 68.486,
+   "self": 69.986,
+   "gold": 69.577,
+   "wrong": 70.532
+  },
+  {
+   "layer": "L2",
+   "model": "Qwen3-Omni",
+   "n": 792,
+   "none": 39.646,
+   "self": 37.753,
+   "gold": 37.879,
+   "wrong": 34.722
+  },
+  {
+   "layer": "L2",
+   "model": "AV-Flamingo",
+   "n": 834,
+   "none": 51.319,
+   "self": 47.482,
+   "gold": 47.482,
+   "wrong": 46.043
+  },
+  {
+   "layer": "L2",
+   "model": "Gemini 4",
+   "n": 733,
+   "none": 68.486,
+   "self": 69.986,
+   "gold": 69.577,
+   "wrong": 70.532
+  },
+  {
+   "layer": "L2",
+   "model": "Qwen3-Omni",
+   "n": 792,
+   "none": 39.646,
+   "self": 37.753,
+   "gold": 37.879,
+   "wrong": 34.722
+  },
+  {
+   "layer": "L2",
+   "model": "AV-Flamingo",
+   "n": 834,
+   "none": 51.319,
+   "self": 47.482,
+   "gold": 47.482,
+   "wrong": 46.043
+  },
+  {
+   "layer": "L3",
+   "model": "Gemini 4",
+   "n": 801,
+   "none": 54.182,
+   "self": 52.809,
+   "gold": 52.185,
+   "wrong": 52.684
+  },
+  {
+   "layer": "L3",
+   "model": "Qwen3-Omni",
+   "n": 804,
+   "none": 41.667,
+   "self": 42.537,
+   "gold": 42.91,
+   "wrong": 41.294
+  },
+  {
+   "layer": "L3",
+   "model": "AV-Flamingo",
+   "n": 943,
+   "none": 37.222,
+   "self": 38.282,
+   "gold": 38.388,
+   "wrong": 36.373
+  },
+  {
+   "layer": "L3",
+   "model": "Gemini 4",
+   "n": 781,
+   "none": 55.698,
+   "self": 55.698,
+   "gold": 54.417,
+   "wrong": 55.186
+  },
+  {
+   "layer": "L3",
+   "model": "Qwen3-Omni",
+   "n": 795,
+   "none": 45.283,
+   "self": 47.547,
+   "gold": 47.925,
+   "wrong": 46.541
+  },
+  {
+   "layer": "L3",
+   "model": "AV-Flamingo",
+   "n": 954,
+   "none": 41.195,
+   "self": 43.92,
+   "gold": 43.92,
+   "wrong": 42.034
+  },
+  {
+   "layer": "L4",
+   "model": "Gemini 4",
+   "n": 92,
+   "none": 43.478,
+   "self": 52.174,
+   "gold": 58.696,
+   "wrong": 52.174
+  },
+  {
+   "layer": "L4",
+   "model": "Qwen3-Omni",
+   "n": 102,
+   "none": 13.725,
+   "self": 9.804,
+   "gold": 13.725,
+   "wrong": 7.843
+  },
+  {
+   "layer": "L4",
+   "model": "AV-Flamingo",
+   "n": 105,
+   "none": 9.524,
+   "self": 8.571,
+   "gold": 7.619,
+   "wrong": 9.524
+  },
+  {
+   "layer": "L4",
+   "model": "Gemini 4",
+   "n": 92,
+   "none": 43.478,
+   "self": 52.174,
+   "gold": 58.696,
+   "wrong": 52.174
+  },
+  {
+   "layer": "L4",
+   "model": "Qwen3-Omni",
+   "n": 102,
+   "none": 13.725,
+   "self": 9.804,
+   "gold": 13.725,
+   "wrong": 7.843
+  },
+  {
+   "layer": "L4",
+   "model": "AV-Flamingo",
+   "n": 105,
+   "none": 9.524,
+   "self": 8.571,
+   "gold": 7.619,
+   "wrong": 9.524
+  }
+ ],
+ "reps_acc": [
+  {
+   "dataset": "HD-EPIC",
+   "model": "Gemini 4",
+   "L1": [
+    90.9,
+    1.2
+   ],
+   "L2": [
+    68.7,
+    1.6
+   ],
+   "L3": [
+    52.4,
+    1.8
+   ],
+   "L4": [
+    53.5,
+    3.6
+   ],
+   "L4_nofilt": [
+    51.1,
+    1.1
+   ]
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "Qwen3-Omni",
+   "L1": [
+    76.4,
+    0.9
+   ],
+   "L2": [
+    38.1,
+    2.3
+   ],
+   "L3": [
+    43.0,
+    0.3
+   ],
+   "L4": [
+    7.5,
+    2.1
+   ],
+   "L4_nofilt": [
+    24.7,
+    4.2
+   ]
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "AV-Flamingo",
+   "L1": [
+    58.2,
+    2.0
+   ],
+   "L2": [
+    49.9,
+    1.0
+   ],
+   "L3": [
+    38.9,
+    1.5
+   ],
+   "L4": [
+    6.5,
+    1.2
+   ],
+   "L4_nofilt": [
+    20.0,
+    2.3
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "Gemini 4",
+   "L1": [
+    68.5,
+    4.2
+   ],
+   "L2": [
+    62.6,
+    1.5
+   ],
+   "L3": [
+    50.9,
+    3.5
+   ],
+   "L4": [
+    57.9,
+    7.1
+   ],
+   "L4_nofilt": [
+    80.0,
+    4.9
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "Qwen3-Omni",
+   "L1": [
+    65.5,
+    2.8
+   ],
+   "L2": [
+    40.1,
+    1.6
+   ],
+   "L3": [
+    45.8,
+    8.2
+   ],
+   "L4": [
+    19.4,
+    5.9
+   ],
+   "L4_nofilt": [
+    22.4,
+    10.9
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "AV-Flamingo",
+   "L1": [
+    59.8,
+    5.2
+   ],
+   "L2": [
+    44.2,
+    2.9
+   ],
+   "L3": [
+    14.4,
+    3.5
+   ],
+   "L4": [
+    7.0,
+    6.7
+   ],
+   "L4_nofilt": [
+    23.9,
+    6.5
+   ]
+  }
+ ],
+ "reps_mastery": [
+  {
+   "dataset": "HD-EPIC",
+   "model": "Gemini 4",
+   "L1": [
+    0.75,
+    0.04
+   ],
+   "L2": [
+    0.44,
+    0.02
+   ],
+   "L3": [
+    0.25,
+    0.01
+   ],
+   "L4": [
+    0.19,
+    0.04
+   ],
+   "pyramid": [
+    1.63,
+    0.09
+   ]
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "Qwen3-Omni",
+   "L1": [
+    0.56,
+    0.03
+   ],
+   "L2": [
+    0.16,
+    0.02
+   ],
+   "L3": [
+    0.19,
+    0.0
+   ],
+   "L4": [
+    0.04,
+    0.0
+   ],
+   "pyramid": [
+    0.95,
+    0.05
+   ]
+  },
+  {
+   "dataset": "HD-EPIC",
+   "model": "AV-Flamingo",
+   "L1": [
+    0.17,
+    0.04
+   ],
+   "L2": [
+    0.19,
+    0.01
+   ],
+   "L3": [
+    0.16,
+    0.0
+   ],
+   "L4": [
+    0.04,
+    0.0
+   ],
+   "pyramid": [
+    0.56,
+    0.05
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "Gemini 4",
+   "L1": [
+    0.39,
+    0.08
+   ],
+   "L2": [
+    0.26,
+    0.01
+   ],
+   "L3": [
+    0.22,
+    0.0
+   ],
+   "L4": [
+    0.17,
+    0.15
+   ],
+   "pyramid": [
+    0.89,
+    0.07
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "Qwen3-Omni",
+   "L1": [
+    0.34,
+    0.04
+   ],
+   "L2": [
+    0.21,
+    0.0
+   ],
+   "L3": [
+    0.15,
+    0.08
+   ],
+   "L4": [
+    0.02,
+    0.04
+   ],
+   "pyramid": [
+    0.71,
+    0.1
+   ]
+  },
+  {
+   "dataset": "AEA",
+   "model": "AV-Flamingo",
+   "L1": [
+    0.31,
+    0.08
+   ],
+   "L2": [
+    0.2,
+    0.03
+   ],
+   "L3": [
+    0.02,
+    0.02
+   ],
+   "L4": [
+    0.0,
+    0.0
+   ],
+   "pyramid": [
+    0.53,
+    0.08
+   ]
+  }
+ ],
+ "tasks_hd": [
+  {
+   "name": "carrotsoup_s01",
+   "participant_recipe": "P01 \u00b7 Carrot Soup",
+   "goal": "Peel carrots and add chicken stock to the pan",
+   "subgoals": 8,
+   "span_s": 412,
+   "active_s": 404,
+   "actions": 104,
+   "sounds": 109,
+   "spatial": 15,
+   "type": "cold prep + stove (peel, pour stock)"
+  },
+  {
+   "name": "pastry_s03",
+   "participant_recipe": "P02 \u00b7 Raspberry and Lemon Curd Tarts",
+   "goal": "Prepare the puff pastry by unrolling it, cutting it into squares, and placing the squares into buttered muffin trays.",
+   "subgoals": 10,
+   "span_s": 609,
+   "active_s": 452,
+   "actions": 259,
+   "sounds": 438,
+   "spatial": 30,
+   "type": "baking prep (roll/cut/tray)"
+  },
+  {
+   "name": "stroganoff_s01",
+   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "goal": "Wash, peel, and cut the potatoes into cubes",
+   "subgoals": 18,
+   "span_s": 622,
+   "active_s": 598,
+   "actions": 217,
+   "sounds": 187,
+   "spatial": 42,
+   "type": "cold prep (wash/peel/cut)"
+  },
+  {
+   "name": "stroganoff_s03",
+   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "goal": "Weigh, wash, and slice the mushrooms",
+   "subgoals": 6,
+   "span_s": 216,
+   "active_s": 198,
+   "actions": 148,
+   "sounds": 61,
+   "spatial": 46,
+   "type": "cold prep (weigh/wash/slice)"
+  },
+  {
+   "name": "stroganoff_s04",
+   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "goal": "Peel and finely chop an onion",
+   "subgoals": 5,
+   "span_s": 130,
+   "active_s": 130,
+   "actions": 49,
+   "sounds": 32,
+   "spatial": 0,
+   "type": "cold prep (peel/chop)"
+  },
+  {
+   "name": "stroganoff_s12",
+   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "goal": "Drain the boiled potatoes, add butter and horseradish, and mash them together.",
+   "subgoals": 6,
+   "span_s": 288,
+   "active_s": 262,
+   "actions": 89,
+   "sounds": 80,
+   "spatial": 1,
+   "type": "hot cooking (drain/mash)"
+  },
+  {
+   "name": "tortilla",
+   "participant_recipe": "P03 \u00b7 Spanish Tortilla",
+   "goal": "Fry the potatoes in a pan with oil, stirring frequently, splitting chunks, and adding salt",
+   "subgoals": 15,
+   "span_s": 2183,
+   "active_s": 1038,
+   "actions": 753,
+   "sounds": 444,
+   "spatial": 88,
+   "type": "hot cooking (fry, stir)"
+  },
+  {
+   "name": "gingerprep_s02",
+   "participant_recipe": "P04 \u00b7 Peas Pulao",
+   "goal": "Prepare the ingredients by slicing the onion, slitting the green chillies, and peeling and chopping the ginger and garlic",
+   "subgoals": 12,
+   "span_s": 865,
+   "active_s": 357,
+   "actions": 378,
+   "sounds": 240,
+   "spatial": 38,
+   "type": "cold prep (slice/slit/peel/chop)"
+  },
+  {
+   "name": "risotto_s17",
+   "participant_recipe": "P07 \u00b7 Mushroom Risotto",
+   "goal": "Weigh butter and parsley, chop the remaining parsley, and stir the butter and cheese into the risotto",
+   "subgoals": 10,
+   "span_s": 354,
+   "active_s": 288,
+   "actions": 120,
+   "sounds": 63,
+   "spatial": 0,
+   "type": "hot cooking finish (weigh/chop/stir in)"
+  },
+  {
+   "name": "bolognese_veg_s04",
+   "participant_recipe": "P08 \u00b7 Spaghetti Bolognese",
+   "goal": "Wash, weigh and chop the celery, carrots, bell pepper and mushrooms into the bowl",
+   "subgoals": 14,
+   "span_s": 682,
+   "active_s": 592,
+   "actions": 223,
+   "sounds": 526,
+   "spatial": 63,
+   "type": "cold prep (wash/weigh/chop 4 vegetables)"
+  },
+  {
+   "name": "tunabowl_s02",
+   "participant_recipe": "P08 \u00b7 Tuna Pasta Salad",
+   "goal": "Chop the salad vegetables and add them, with the spinach, beans and tuna, to the salad bowl",
+   "subgoals": 16,
+   "span_s": 1387,
+   "active_s": 994,
+   "actions": 499,
+   "sounds": 407,
+   "spatial": 308,
+   "type": "cold assembly (10 ingredients into one bowl)"
+  },
+  {
+   "name": "chicken_s02",
+   "participant_recipe": "P09 \u00b7 Thai Red Curry",
+   "goal": "Cut the chicken breasts into chunks, boil them, and add them to the main dish",
+   "subgoals": 13,
+   "span_s": 1012,
+   "active_s": 259,
+   "actions": 582,
+   "sounds": 355,
+   "spatial": 306,
+   "type": "meat prep + boil (cut/boil/drain)"
+  }
+ ],
+ "tasks_aea": [
+  {
+   "name": "1v",
+   "clip": "loc1_script5_seq3_rec1__s0",
+   "location": "loc1",
+   "goal": "Unpack a suitcase",
+   "subgoals": 3,
+   "span_s": 81,
+   "actions": 26,
+   "sounds": 13,
+   "spatial_audio": 0.29,
+   "type": "unpacking"
+  },
+  {
+   "name": "2v",
+   "clip": "loc1_script4_seq4_rec1__s2",
+   "location": "loc1",
+   "goal": "Season the eggs",
+   "subgoals": 3,
+   "span_s": 45,
+   "actions": 19,
+   "sounds": 9,
+   "spatial_audio": 0.13,
+   "type": "kitchen (seasoning)"
+  },
+  {
+   "name": "3v",
+   "clip": "loc1_script1_seq6_rec1__s1",
+   "location": "loc1",
+   "goal": "Serve a plate of pretzels",
+   "subgoals": 4,
+   "span_s": 44,
+   "actions": 17,
+   "sounds": 12,
+   "spatial_audio": 0.16,
+   "type": "kitchen (serving)"
+  },
+  {
+   "name": "4v",
+   "clip": "loc2_script5_seq6_rec1__s0",
+   "location": "loc2",
+   "goal": "Fold a pile of laundry",
+   "subgoals": 5,
+   "span_s": 76,
+   "actions": 29,
+   "sounds": 22,
+   "spatial_audio": 0.14,
+   "type": "laundry (folding)"
+  },
+  {
+   "name": "5v",
+   "clip": "loc2_script5_seq2_rec1__s1",
+   "location": "loc2",
+   "goal": "Start a load of laundry",
+   "subgoals": 3,
+   "span_s": 26,
+   "actions": 8,
+   "sounds": 11,
+   "spatial_audio": 0.12,
+   "type": "laundry (machine)"
+  },
+  {
+   "name": "6v",
+   "clip": "loc2_script5_seq1_rec1__s0",
+   "location": "loc2",
+   "goal": "Bring luggage into the bedroom and open it",
+   "subgoals": 3,
+   "span_s": 34,
+   "actions": 10,
+   "sounds": 6,
+   "spatial_audio": 0.53,
+   "type": "luggage / moving"
+  },
+  {
+   "name": "10v",
+   "clip": "loc2_script1_seq3_rec1__s1",
+   "location": "loc2",
+   "goal": "Sweep the living room floor",
+   "subgoals": 3,
+   "span_s": 73,
+   "actions": 14,
+   "sounds": 4,
+   "spatial_audio": 0.66,
+   "type": "cleaning (sweeping)"
+  },
+  {
+   "name": "11v",
+   "clip": "loc3_script1_seq3_rec1__s0",
+   "location": "loc3",
+   "goal": "Tidy the couch",
+   "subgoals": 3,
+   "span_s": 38,
+   "actions": 12,
+   "sounds": 10,
+   "spatial_audio": 0.8,
+   "type": "cleaning (tidying)"
+  }
+ ],
+ "scored_items_rep1": 6451,
+ "items": [
+  {
+   "level": "L1 Frame Perception",
+   "skill": null,
+   "items": 1231
+  },
+  {
+   "level": "L1 Frame Perception",
+   "skill": "Object Recognition",
+   "items": 744
+  },
+  {
+   "level": "L1 Frame Perception",
+   "skill": "Object Box Choice",
+   "items": 487
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": null,
+   "items": 2361
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Action Recognition",
+   "items": 610
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Event Object Role",
+   "items": 571
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Sound Action Binding",
+   "items": 388
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Sound Localization",
+   "items": 387
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Sound Movement Binding",
+   "items": 254
+  },
+  {
+   "level": "L2 Event Grounding",
+   "skill": "Action Temporal Order",
+   "items": 151
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": null,
+   "items": 2557
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Spatial Change",
+   "items": 701
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Sound Object Location",
+   "items": 337
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Ego-Direction Unseen",
+   "items": 183
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Turn To Face",
+   "items": 181
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Sound Object Nearest",
+   "items": 158
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Sound Anchored Spatial Side",
+   "items": 130
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Causal Prerequisite Reasoning",
+   "items": 127
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Heading Change Integration",
+   "items": 118
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Spatial Side",
+   "items": 114
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Object Identity Continuity",
+   "items": 105
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Hidden State Inference",
+   "items": 98
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Spatial Near",
+   "items": 85
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Object Displacement Direction",
+   "items": 84
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Place Recall Direction",
+   "items": 73
+  },
+  {
+   "level": "L3 Cross-event Reasoning",
+   "skill": "Sound Anchored Spatial Near",
+   "items": 63
+  },
+  {
+   "level": "L4 Goal-conditioned Planning",
+   "skill": null,
+   "items": 302
+  },
+  {
+   "level": "L4 Goal-conditioned Planning",
+   "skill": "Plan Gap Filling",
+   "items": 302
+  }
+ ],
+ "trace": {
+  "model": "Gemini 4",
+  "task": "tortilla",
+  "skill": "sound_localization",
+  "rule": "2-down-1-up per skill: two consecutive correct answers at the same tier -> next tier up; one wrong -> next tier down (at T1 a wrong answer counts a floor hit, two floor hits = floor); stop at the second direction reversal (boundary = mean of the two reversal tiers), at ceiling (T4, 4.5) or floor (0.5). Blind-excluded candidates are not scored and do not move the staircase; the same (event unit, skill) is re-asked once at the same tier (unit_retries=1). After the stop, stair_min_items adds items at the boundary tier (stair_phase='verify', boundary unchanged).",
+  "boundary": 2,
+  "n_presented": 10,
+  "n_scored": 8,
+  "n_excluded_blind": 2,
+  "attempts": [
+   {
+    "turn": 16,
+    "tier": 2,
+    "verdict": "wrong",
+    "scored": true,
+    "question": "In the clip, when does the second 'pour' sound occur?",
+    "window": [
+     [
+      "18:39",
+      "25:52"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "D",
+    "reference": "C",
+    "excluded": null
+   },
+   {
+    "turn": 31,
+    "tier": 1,
+    "verdict": "wrong",
+    "scored": true,
+    "question": "In the clip, when does the second 'cut / chop' sound occur? (This happens as the wearer begins to stir the potatoes in the frying pan with a spatula.)",
+    "window": [
+     [
+      "25:50",
+      "27:09"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "C",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 44,
+    "tier": 1,
+    "verdict": "guessable",
+    "scored": false,
+    "question": "In the clip, when does the 'click' sound occur? (This happens as the wearer turns on the extractor fan.)",
+    "window": [
+     [
+      "25:50",
+      "27:09"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": null,
+    "reference": "B",
+    "excluded": "answered correctly twice without media (options re-ordered)"
+   },
+   {
+    "turn": 45,
+    "tier": 1,
+    "verdict": "correct",
+    "scored": true,
+    "question": "In the clip, when does the 'click' sound occur? (Event: Turn on the extractor fan.)",
+    "window": [
+     [
+      "25:50",
+      "27:09"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "B",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 49,
+    "tier": 1,
+    "verdict": "correct",
+    "scored": true,
+    "question": "In the clip, when does the 'stir / mix / whisk' sound occur?",
+    "window": [
+     [
+      "27:27",
+      "28:19"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "B",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 61,
+    "tier": 2,
+    "verdict": "correct",
+    "scored": true,
+    "question": "In the clip, when does the first 'stir / mix / whisk' sound occur? (Event: Remove the lid from the frying pan.)",
+    "window": [
+     [
+      "28:50",
+      "29:42"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "B",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 69,
+    "tier": 2,
+    "verdict": "correct",
+    "scored": true,
+    "question": "In the clip, when does the 'beep' sound occur? (Event: Remove the lid from the frying pan.)",
+    "window": [
+     [
+      "30:12",
+      "31:03"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "B",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 79,
+    "tier": 3,
+    "verdict": "correct",
+    "scored": true,
+    "question": "In the clip, when does the first 'stir / mix / whisk' sound occur?",
+    "window": [
+     [
+      "31:14",
+      "31:53"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "B",
+    "reference": "B",
+    "excluded": null
+   },
+   {
+    "turn": 130,
+    "tier": 3,
+    "verdict": "guessable",
+    "scored": false,
+    "question": "In the clip, when does the second 'stir / mix / whisk' sound occur?",
+    "window": [
+     [
+      "50:57",
+      "55:23"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": null,
+    "reference": "B",
+    "excluded": "answered correctly twice without media (options re-ordered)"
+   },
+   {
+    "turn": 131,
+    "tier": 3,
+    "verdict": "wrong",
+    "scored": true,
+    "question": "In the clip, when does the first 'stir / mix / whisk' sound occur? (Event: Stir the potatoes in the frying pan with a spatula.)",
+    "window": [
+     [
+      "50:57",
+      "55:23"
+     ]
+    ],
+    "modality": "aonly",
+    "answer": "D",
+    "reference": "A",
+    "excluded": null
+   }
+  ]
+ },
+ "size": {
+  "hd_tasks": 12,
+  "aea_tasks": 8,
+  "subgoals_hd": 133,
+  "subgoals_aea": 27,
+  "span_min_hd": 146,
+  "span_min_aea": 7.0,
+  "actions": 3556,
+  "sounds": 3029,
+  "skills": 24,
+  "levels": 4,
+  "tiers": 4,
+  "models": 3
+ }
+}
