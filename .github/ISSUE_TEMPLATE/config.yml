@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and feedback
+    url: https://github.com/wx83/SpaceTrace/discussions
+    about: Ask about the protocol, Solvers or results in Discussions.

@@ -1,0 +1,74 @@
+name: Task proposal
+description: Propose a new SpaceTRACE task (one goal-directed egocentric recording with audio). Signing the Contributor Agreement is required.
+title: "[task] <short name>: <goal>"
+labels: ["task-proposal", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a task. Please read the [Contributor Agreement](../blob/main/CONTRIBUTOR_AGREEMENT.md) first;
+        ticking the boxes below is your signature and is required before a proposal is reviewed.
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Contributor Agreement
+      options:
+        - label: I have read the SpaceTRACE Contributor Agreement and I agree to it for this and future contributions.
+          required: true
+        - label: I have the rights (or the permission of every rights holder) to contribute this recording and its annotations under the stated licenses.
+          required: true
+        - label: The contribution adds no personal data beyond what the source dataset's participants consented to publish.
+          required: true
+  - type: input
+    id: contributor
+    attributes:
+      label: Contributor name and affiliation
+      placeholder: "Jane Doe, University of X"
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Contact e-mail
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Data source
+      options: ["HD-EPIC (new recipe step)", "Aria Everyday Activities (new clip)", "My own recording (PATH A)", "Other public dataset"]
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License of the recording and annotations
+      placeholder: "CC BY-NC 4.0"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Official goal text
+      description: The task definition as written by the dataset or protocol (one recipe step, one chore).
+    validations:
+      required: true
+  - type: textarea
+    id: recording
+    attributes:
+      label: Recording and span
+      description: Recording id, start / end of the task in seconds, duration, audio channels, available annotations (narration, sounds, 3D, head trajectory).
+    validations:
+      required: true
+  - type: textarea
+    id: subgoals
+    attributes:
+      label: Draft sub-goals (optional)
+      description: Ordered list; we run the scope planner and the clip review with you if left empty.
+  - type: dropdown
+    id: compute
+    attributes:
+      label: Can you run the protocol on your own GPUs / API quota?
+      options: ["Yes, full protocol", "Partly (one Solver)", "No, please run it for me"]
+    validations:
+      required: true
