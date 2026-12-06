@@ -116,3 +116,5 @@ figure{margin:18px 0}figure img{width:100%;border:1px solid var(--line);border-r
 .prose table{display:block;overflow-x:auto}.prose code,.note code,td code{overflow-wrap:anywhere}
 @media (max-width:620px){.ladder{grid-template-columns:1fr 1fr!important}.flow{grid-template-columns:1fr!important}}li code,p code{overflow-wrap:anywhere}
 .kpi span:not(.chip){line-height:1.3;display:block}
+.ovg a{align-items:center}.ovg a:has(span:not(.chip)){align-items:flex-start}
+.people{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.person span{display:block;line-height:1.35}
