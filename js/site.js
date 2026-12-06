@@ -1,6 +1,6 @@
 /* SpaceTRACE index: shared chrome (nav, footer, icons, contribute window) and SVG charts. Numbers come from data/site.json (build_data.py). */
 const $=s=>document.querySelector(s); const MODELS=["Gemini 4","Qwen3-Omni","AV-Flamingo"]; const MC={"Gemini 4":"#3B6FB6","Qwen3-Omni":"#8A64B5","AV-Flamingo":"#459678"};
-const LC={L1:"#bfa8ee",L2:"#a487e3",L3:"#7d56cf",L4:"#4c2a94"}; const fmt=(v,d=1)=>v==null?"–":(+v).toFixed(d);
+const LC={L1:"#b9add3",L2:"#9484bd",L3:"#6a559f",L4:"#3d2670"}; const fmt=(v,d=1)=>v==null?"–":(+v).toFixed(d);
 const BASE=()=>document.body.dataset.base||""; const REPO="https://github.com/wx83/SpaceTrace"; const ISSUE=REPO+"/issues/new?template=task-proposal.yml";
 /* ---- icons: 24 px grid, stroke only. Use <i data-i="name"></i> in HTML or ic("name") in JS. */
 const IC={
@@ -106,7 +106,7 @@ function staircase(tr){
 /* grouped bars: rows = models, groups = conditions */
 function groupedBars(rows,conds,opts={}){
   const W=560,H=240,L=44,R=12,T=22,B=58; const n=rows.length,m=conds.length; const gw=(W-L-R)/n, bw=Math.min(26,(gw-18)/m); const ymax=opts.ymax||100; const ys=v=>T+(H-T-B)*(1-v/ymax);
-  const CC=opts.colors||["#cfc9da","#6b46c1","#2e7d4f","#b4382f"]; let s=svgOpen(W,H);
+  const CC=opts.colors||["#cfcdd6","#4b2e83","#2e7d4f","#b4382f"]; let s=svgOpen(W,H);
   for(let v=0;v<=ymax;v+=opts.step||25) s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/>`+txt(L-6,ys(v)+4,v,{a:"end",fs:10});
   rows.forEach((r,i)=>{const x0=L+gw*i+(gw-bw*m)/2; conds.forEach((c,j)=>{const v=r[c.key]; if(v==null)return; const x=x0+bw*j; s+=`<rect x="${x}" y="${ys(v)}" width="${bw-3}" height="${ys(0)-ys(v)}" fill="${CC[j]}" rx="2"/>`+txt(x+(bw-3)/2,ys(v)-4,fmt(v,opts.d==null?0:opts.d),{a:"middle",fs:9.5});});
     s+=txt(L+gw*i+gw/2,H-B+18,r.label,{a:"middle",fs:11,fw:600,fill:"var(--fg)"}); if(r.sub) s+=txt(L+gw*i+gw/2,H-B+32,r.sub,{a:"middle",fs:10});});
