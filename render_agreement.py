@@ -35,7 +35,7 @@ def render(md):
         if m:
             flush_p(); flush_l(); lv = len(m.group(1)); t = inline(m.group(2))
             aid = re.sub(r"[^a-z0-9]+", "-", re.sub(r"<.*?>", "", t).lower()).strip("-")
-            out.append(f'<h1 style="font-size:clamp(30px,4.2vw,44px)">{t}</h1>' if lv == 1 else f'<h{lv} id="{aid}">{t}</h{lv}>'); continue
+            out.append(f'<div class="eyebrow">{t}</div>' if lv == 1 else f'<h{lv} id="{aid}">{t}</h{lv}>'); continue  # page title is in the page head
         m = re.match(r"^(\d+)\. (.*)", ln) or re.match(r"^(-) (.*)", ln)
         if m:
             flush_p(); kind = "ol" if m.group(1) != "-" else "ul"
@@ -52,6 +52,6 @@ body = render(open(SRC).read())
 page = open(DST).read()
 head, rest = page.split('<section class="tight"><div class="wrap prose">', 1)
 _, tail = rest.split("</div></section>", 1)
-cta = f'<p style="margin-top:28px"><a class="btn pri" href="{ISSUE}">Sign &amp; propose a task ↗</a> <a class="btn" href="contribute.html">Back to Contribute</a></p>'
+cta = f'<div class="cta" style="margin-top:28px"><a class="btn pri" href="{ISSUE}">Sign and propose a task <i data-i="ext"></i></a><a class="btn" href="contribute.html">Back to Contribute</a></div>'
 open(DST, "w").write(head + '<section class="tight"><div class="wrap prose">' + body + cta + "</div></section>" + tail)
 print("wrote", DST, len(body), "chars")

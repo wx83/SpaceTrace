@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pipeline · SpaceTRACE Index</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pipeline · SpaceTRACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
 <style>
 .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}.flow .fb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;position:relative;font-size:13.5px}.flow .fb b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}.flow .fb small{display:block;color:var(--mut);margin-top:6px;font-size:12px}.flow .fb.loop{border-color:var(--acc);background:var(--soft)}
 @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
@@ -12,14 +12,20 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
 .side{display:grid;grid-template-columns:200px 1fr;gap:34px}@media(max-width:900px){.side{grid-template-columns:1fr}.toc{position:static;display:none}}
 </style></head>
 <body data-base="">
-<div class="nav"><div class="wrap"><a class="brand" href="index.html">SpaceTRACE Index<small>PREVIEW v0.1</small></a><button class="menu">Menu</button>
-<nav><a href="blog/introducing-spacetrace.html">Blog</a><a href="tasks.html">Tasks</a><a href="contribute.html">Contribute</a><a href="pipeline.html">Pipeline</a><a href="team.html">Team</a><a href="faq.html">FAQ</a><a href="https://github.com/wx83/SpaceTrace">GitHub ↗</a></nav></div></div>
+<div id="nav"></div>
+<section class="phead"><div class="wrap"><div class="row"><span class="chip"><i data-i="flow"></i></span><div><h1>Pipeline</h1><p>How one recording becomes an index entry: the stages, the commands to run, and what it costs.</p></div></div></div></section>
+<section class="ov"><div class="wrap"><div class="ovbox"><div class="ovh"><i data-i="list"></i> Overview</div><div class="ovg">
+  <a href="#task"><span class="chip sm"><i data-i="flag"></i></span><div><b>1 · Task and sub-goals</b><span>From a recording to a reviewed task.</span></div></a>
+  <a href="#events"><span class="chip sm"><i data-i="list"></i></span><div><b>2 · Event plan</b><span>What each sub-goal must produce.</span></div></a>
+  <a href="#skills"><span class="chip sm"><i data-i="grid"></i></span><div><b>3 · Skills and tiers</b><span>24 skills, four difficulty tiers.</span></div></a>
+  <a href="#loop"><span class="chip sm"><i data-i="loop"></i></span><div><b>4 · Closed loop</b><span>Draft, check, blind test, answer, grade.</span></div></a>
+  <a href="#trace"><span class="chip sm"><i data-i="stairs"></i></span><div><b>5 · Trace and score</b><span>From verdicts to a pyramid score.</span></div></a>
+  <a href="#run"><span class="chip sm"><i data-i="terminal"></i></span><div><b>6 · How to run</b><span>Commands and contract fields.</span></div></a>
+  <a href="#cost"><span class="chip sm"><i data-i="cost"></i></span><div><b>7 · Compute and cost</b><span>Measured tokens and a calculator.</span></div></a>
+  <a href="#checklist"><span class="chip sm"><i data-i="check"></i></span><div><b>Checklist</b><span>Before you submit.</span></div></a>
+</div></div></div></section>
 
-<section class="hero" style="padding-bottom:10px"><div class="wrap" style="grid-template-columns:1fr"><div><span class="tag">Contributor guide</span><h1 style="font-size:clamp(32px,4.6vw,50px)">The pipeline, end to end</h1>
-<p>Everything a contributor needs to turn one recording into an index entry: how a goal becomes sub-goals, how sub-goals become events, how events become skill items at four difficulty tiers, how the closed loop produces a per-skill trace, which commands to run, and what it costs in API tokens, GPU time and wall-clock hours.</p>
-<div class="jump"><a href="#overview">Overview</a><a href="#task">1 · Task &amp; sub-goals</a><a href="#events">2 · Event plan</a><a href="#skills">3 · Skills &amp; tiers</a><a href="#loop">4 · Closed loop</a><a href="#trace">5 · Trace &amp; score</a><a href="#run">6 · How to run</a><a href="#cost">7 · Compute &amp; cost</a><a href="#checklist">Checklist</a></div></div></div></section>
-
-<section class="tight" id="overview"><div class="wrap"><div class="eyebrow">Overview</div><h2>Seven stages, one closed loop</h2>
+<section class="tight" id="overview"><div class="wrap"><div class="sh"><span class="chip"><i data-i="flow"></i></span><div><div class="eyebrow">At a glance</div><h2>Seven stages, one closed loop</h2></div></div>
 <div class="flow">
 <div class="fb"><b>1 · Task</b>One goal-directed recording with audio, dense narration and (optionally) 3D object positions or head pose. The official goal text and a Method-E sub-goal decomposition, human-reviewed.<small>import_*_tasks.py → evidence store</small></div>
 <div class="fb"><b>2 · Event plan</b>A text-only planner reads goal + sub-goals and lists the events every sub-goal must produce, enabling actions and sound cues. Events are grounded to annotation records.<small>sg-dry → sgplan/</small></div>
@@ -215,7 +221,7 @@ python3 cli.py compare --self-run &lt;run&gt; --gold-run &lt;run&gt;; python3 cl
 <div class="links" style="margin-top:14px"><a class="btn pri" href="https://github.com/wx83/SpaceTrace/issues/new?template=task-proposal.yml">Propose a task ↗</a><a class="btn" href="contribute.html">Back to Contribute</a><a class="btn" href="tasks.html">Current tasks</a></div>
 </div></section>
 
-<footer><div class="wrap"><div><div class="brand">SpaceTRACE Index</div><p>© 2026 SpaceTRACE · Preview v0.1</p></div><div><h5>Site</h5><a href="index.html">Home</a><a href="tasks.html">Tasks</a><a href="contribute.html">Contribute</a><a href="pipeline.html">Pipeline</a><a href="faq.html">FAQ</a></div><div><h5>Project</h5><a href="https://github.com/wx83/SpaceTrace">GitHub</a><a href="#">Paper [placeholder]</a></div></div></footer>
+<div id="foot"></div>
 <script src="js/site.js"></script>
 <script>
 (async()=>{

@@ -38,7 +38,34 @@ ask = {}
 for tab in md_tables(R("results/figures/skill_radar/skill_summary.md")):
     if tab and tab[0][:2] == ["Layer", "Skill"]:
         for r in tab[1:]: ask.setdefault(r[1], r[2])
-for s in D["skills"]: s["asks"] = ask.get(s["skill"], "")
+# English one-liners shown on the site (skill_summary.md is written in Chinese; it stays the fallback for new skills)
+ASKS_EN = {
+ "object_recognition": "One frame: which object is being held or handled.",
+ "object_box_choice": "One frame: which of four lettered boxes encloses the named object.",
+ "action_recognition": "Silent sub-goal clip: in which time span does the described action happen.",
+ "event_object_role": "Silent sub-goal clip: in which time span is the named object, tool or destination acted on.",
+ "action_temporal_order": "Silent sub-goal clip: which of two actions happens first.",
+ "sound_localization": "Sound only, black picture: in which time span does the described sound occur.",
+ "sound_action_binding": "Sound and picture: given a sound, which action or object produced it.",
+ "sound_movement_binding": "Sound and picture: given a sound, which object's movement coincides with it.",
+ "spatial_near": "At a moment fixed by an event: which candidate object is nearest to the reference object (3D).",
+ "spatial_side": "At a moment fixed by an event: which candidate object is leftmost or rightmost for the wearer.",
+ "sound_anchored_spatial_near": "At a moment fixed by a sound: which candidate object is nearest to the reference object.",
+ "sound_anchored_spatial_side": "At a moment fixed by a sound: which candidate object is leftmost or rightmost.",
+ "spatial_change": "Between two moments: how the object's 3D position changed, from where to where.",
+ "object_displacement_direction": "Between two events: in which direction the object was moved relative to the wearer, or nearer to or farther from a fixture.",
+ "ego_direction_unseen": "Now: where an object seen earlier and now out of view lies (front-left, front-right, back-left, back-right).",
+ "turn_to_face": "Now: how to turn to face an object out of view (left 90°, right 90°, turn around, no turn).",
+ "sound_object_location": "Chain sound → object → place: on or in which fixture the object that made the sound is at the end of the clip.",
+ "sound_object_nearest": "Chain sound → object → 3D: which candidate object the object that made the sound is nearest to.",
+ "object_identity_continuity": "Whether a later event uses the same object instance as an earlier one, or how often it was put down in between.",
+ "hidden_state_inference": "A state change that happened before the clip: what state an object or appliance is in now.",
+ "causal_prerequisite_reasoning": "Which earlier sub-goal the sub-goal in the clip physically depends on (the prerequisite is not in the history).",
+ "place_recall_direction": "Head trajectory: during the later event, in which direction is the place where you stood during the earlier event.",
+ "heading_change_integration": "Head trajectory: how far your heading has turned in total since the earlier event.",
+ "plan_gap_filling": "Given the goal and two segments: which sequence of sub-goals is hidden in between (closed or open gap)."
+}
+for s in D["skills"]: s["asks"] = ASKS_EN.get(s["skill"]) or ask.get(s["skill"], "")
 # --- skill groups (VSI-style radar)
 t = md_tables(R("results/figures/skill_radar/skill_groups.md"))[0]
 D["groups"] = [{"group": r[0], "skills": [x.strip() for x in r[1].split(",")], "Gemini 4": float(r[2]), "Qwen3-Omni": float(r[3]), "AV-Flamingo": float(r[4])} for r in t[1:]]

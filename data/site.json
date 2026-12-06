@@ -75,7 +75,7 @@
    "Gemini 4": 0.6,
    "Qwen3-Omni": 0.38,
    "AV-Flamingo": 0.32,
-   "asks": "\u5355\u5e27\uff1a\u624b\u91cc\u62ff\u7740 / \u6b63\u5728\u64cd\u4f5c\u7684\u662f\u4ec0\u4e48\u7269\u4f53"
+   "asks": "One frame: which object is being held or handled."
   },
   {
    "layer": "L1",
@@ -84,7 +84,7 @@
    "Gemini 4": 0.91,
    "Qwen3-Omni": 0.65,
    "AV-Flamingo": 0.02,
-   "asks": "\u5355\u5e27\uff1a\u56db\u4e2a\u5b57\u6bcd\u6846\u91cc\u54ea\u4e2a\u6846\u4f4f\u4e86\u6307\u5b9a\u7269\u4f53"
+   "asks": "One frame: which of four lettered boxes encloses the named object."
   },
   {
    "layer": "L2",
@@ -93,7 +93,7 @@
    "Gemini 4": 0.6,
    "Qwen3-Omni": 0.08,
    "AV-Flamingo": 0.24,
-   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u63cf\u8ff0\u7684\u52a8\u4f5c\u53d1\u751f\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5"
+   "asks": "Silent sub-goal clip: in which time span does the described action happen."
   },
   {
    "layer": "L2",
@@ -102,7 +102,7 @@
    "Gemini 4": 0.69,
    "Qwen3-Omni": 0.05,
    "AV-Flamingo": 0.22,
-   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u5bf9\u6307\u5b9a\u7269\u4f53 / \u5de5\u5177 / \u53bb\u5904\u7684\u52a8\u4f5c\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5"
+   "asks": "Silent sub-goal clip: in which time span is the named object, tool or destination acted on."
   },
   {
    "layer": "L2",
@@ -111,7 +111,7 @@
    "Gemini 4": 0.32,
    "Qwen3-Omni": 0.23,
    "AV-Flamingo": 0.18,
-   "asks": "sub-goal clip\uff08\u65e0\u58f0\uff09\uff1a\u4e24\u4e2a\u52a8\u4f5c\u54ea\u4e2a\u5148\u53d1\u751f"
+   "asks": "Silent sub-goal clip: which of two actions happens first."
   },
   {
    "layer": "L2",
@@ -120,7 +120,7 @@
    "Gemini 4": 0.28,
    "Qwen3-Omni": 0.25,
    "AV-Flamingo": 0.2,
-   "asks": "\u53ea\u6709\u58f0\u97f3\u3001\u753b\u9762\u5168\u9ed1\uff1a\u63cf\u8ff0\u7684\u58f0\u97f3\u5728\u54ea\u4e2a\u65f6\u95f4\u6bb5\u51fa\u73b0"
+   "asks": "Sound only, black picture: in which time span does the described sound occur."
   },
   {
    "layer": "L2",
@@ -129,7 +129,7 @@
    "Gemini 4": 0.18,
    "Qwen3-Omni": 0.16,
    "AV-Flamingo": 0.21,
-   "asks": "\u97f3\u753b\u90fd\u6709\uff1a\u53ea\u7ed9\u58f0\u97f3\uff0c\u54ea\u4e2a\u52a8\u4f5c / \u7269\u4f53\u53d1\u51fa\u4e86\u5b83"
+   "asks": "Sound and picture: given a sound, which action or object produced it."
   },
   {
    "layer": "L2",
@@ -138,7 +138,7 @@
    "Gemini 4": 0.18,
    "Qwen3-Omni": 0.27,
    "AV-Flamingo": 0.23,
-   "asks": "\u97f3\u753b\u90fd\u6709\uff1a\u53ea\u7ed9\u58f0\u97f3\uff0c\u54ea\u4e2a\u7269\u4f53\u7684\u79fb\u52a8\u4e0e\u5b83\u540c\u65f6"
+   "asks": "Sound and picture: given a sound, which object's movement coincides with it."
   },
   {
    "layer": "L3",
@@ -147,7 +147,7 @@
    "Gemini 4": 0.32,
    "Qwen3-Omni": 0.15,
    "AV-Flamingo": 0.27,
-   "asks": "\u7528\u4e8b\u4ef6\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u5019\u9009\u7269\u4f53\u4e2d\u54ea\u4e2a\u79bb\u53c2\u7167\u7269\u6700\u8fd1\uff083D\uff09"
+   "asks": "At a moment fixed by an event: which candidate object is nearest to the reference object (3D)."
   },
   {
    "layer": "L3",
@@ -156,7 +156,7 @@
    "Gemini 4": 0.21,
    "Qwen3-Omni": 0.2,
    "AV-Flamingo": 0.0,
-   "asks": "\u7528\u4e8b\u4ef6\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u5019\u9009\u7269\u4f53\u4e2d\u54ea\u4e2a\u5728\u4f69\u6234\u8005\u89c6\u89d2\u6700\u5de6 / \u6700\u53f3"
+   "asks": "At a moment fixed by an event: which candidate object is leftmost or rightmost for the wearer."
   },
   {
    "layer": "L3",
@@ -165,7 +165,7 @@
    "Gemini 4": 0.28,
    "Qwen3-Omni": 0.26,
    "AV-Flamingo": 0.13,
-   "asks": "\u7528\u58f0\u97f3\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u79bb\u53c2\u7167\u7269\u6700\u8fd1"
+   "asks": "At a moment fixed by a sound: which candidate object is nearest to the reference object."
   },
   {
    "layer": "L3",
@@ -174,7 +174,7 @@
    "Gemini 4": 0.23,
    "Qwen3-Omni": 0.18,
    "AV-Flamingo": 0.08,
-   "asks": "\u7528\u58f0\u97f3\u5b9a\u4f4d\u65f6\u523b\uff1a\u6b64\u523b\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u5728\u6700\u5de6 / \u6700\u53f3"
+   "asks": "At a moment fixed by a sound: which candidate object is leftmost or rightmost."
   },
   {
    "layer": "L3",
@@ -183,7 +183,7 @@
    "Gemini 4": 0.24,
    "Qwen3-Omni": 0.14,
    "AV-Flamingo": 0.22,
-   "asks": "\u4e24\u4e2a\u65f6\u523b\u4e4b\u95f4\u7269\u4f53\u7684 3D \u4f4d\u7f6e\u53d8\u5316\uff08\u4ece\u54ea\u5230\u54ea\uff09"
+   "asks": "Between two moments: how the object's 3D position changed, from where to where."
   },
   {
    "layer": "L3",
@@ -192,7 +192,7 @@
    "Gemini 4": 0.24,
    "Qwen3-Omni": 0.21,
    "AV-Flamingo": 0.27,
-   "asks": "\u4e24\u4e8b\u4ef6\u4e4b\u95f4\u7269\u4f53\u88ab\u79fb\u52a8\uff1a\u76f8\u5bf9\u4f69\u6234\u8005\u671d\u54ea\u4e2a\u65b9\u5411 / \u79bb\u67d0 fixture \u66f4\u8fd1\u8fd8\u662f\u66f4\u8fdc"
+   "asks": "Between two events: in which direction the object was moved relative to the wearer, or nearer to or farther from a fixture."
   },
   {
    "layer": "L3",
@@ -201,7 +201,7 @@
    "Gemini 4": 0.24,
    "Qwen3-Omni": 0.04,
    "AV-Flamingo": 0.07,
-   "asks": "\u6b64\u523b\u4e00\u4e2a\u4e4b\u524d\u89c1\u8fc7\u3001\u73b0\u5728\u4e0d\u5728\u89c6\u91ce\u91cc\u7684\u7269\u4f53\u5728\u4f60\u7684\u54ea\u4e2a\u65b9\u4f4d\uff08\u524d\u5de6 / \u524d\u53f3 / \u540e\u5de6 / \u540e\u53f3\uff09"
+   "asks": "Now: where an object seen earlier and now out of view lies (front-left, front-right, back-left, back-right)."
   },
   {
    "layer": "L3",
@@ -210,7 +210,7 @@
    "Gemini 4": 0.16,
    "Qwen3-Omni": 0.17,
    "AV-Flamingo": 0.11,
-   "asks": "\u6b64\u523b\u8981\u9762\u5411\u4e00\u4e2a\u89c6\u91ce\u5916\u7269\u4f53\u9700\u600e\u6837\u8f6c\u8eab\uff08\u5de6 90 / \u53f3 90 / \u8f6c\u8eab / \u4e0d\u8f6c\uff09"
+   "asks": "Now: how to turn to face an object out of view (left 90°, right 90°, turn around, no turn)."
   },
   {
    "layer": "L3",
@@ -219,7 +219,7 @@
    "Gemini 4": 0.34,
    "Qwen3-Omni": 0.18,
    "AV-Flamingo": 0.14,
-   "asks": "\u94fe\u5f0f \u58f0\u97f3\u2192\u7269\u4f53\u2192\u5730\u70b9\uff1a\u53d1\u51fa\u8be5\u58f0\u97f3\u7684\u7269\u4f53\u5728 clip \u7ed3\u675f\u65f6\u5728\u54ea\u4e2a fixture \u4e0a / \u91cc"
+   "asks": "Chain sound → object → place: on or in which fixture the object that made the sound is at the end of the clip."
   },
   {
    "layer": "L3",
@@ -228,7 +228,7 @@
    "Gemini 4": 0.04,
    "Qwen3-Omni": 0.17,
    "AV-Flamingo": 0.05,
-   "asks": "\u94fe\u5f0f \u58f0\u97f3\u2192\u7269\u4f53\u21923D\uff1a\u53d1\u51fa\u8be5\u58f0\u97f3\u7684\u7269\u4f53\u79bb\u54ea\u4e2a\u5019\u9009\u7269\u4f53\u6700\u8fd1"
+   "asks": "Chain sound → object → 3D: which candidate object the object that made the sound is nearest to."
   },
   {
    "layer": "L3",
@@ -237,7 +237,7 @@
    "Gemini 4": 0.22,
    "Qwen3-Omni": 0.19,
    "AV-Flamingo": 0.06,
-   "asks": "\u540e\u4e00\u4e8b\u4ef6\u7528\u7684\u7269\u4f53\u4e0e\u524d\u4e00\u4e8b\u4ef6\u662f\u5426\u540c\u4e00\u4e2a\u5b9e\u4f8b / \u4e2d\u95f4\u653e\u4e0b\u8fc7\u51e0\u6b21"
+   "asks": "Whether a later event uses the same object instance as an earlier one, or how often it was put down in between."
   },
   {
    "layer": "L3",
@@ -246,7 +246,7 @@
    "Gemini 4": 0.53,
    "Qwen3-Omni": 0.24,
    "AV-Flamingo": 0.38,
-   "asks": "clip \u5916\u66f4\u65e9\u53d1\u751f\u7684\u72b6\u6001\u53d8\u5316\uff1a\u73b0\u5728\u67d0\u7269\u4f53 / \u7535\u5668\u5904\u4e8e\u4ec0\u4e48\u72b6\u6001"
+   "asks": "A state change that happened before the clip: what state an object or appliance is in now."
   },
   {
    "layer": "L3",
@@ -255,7 +255,7 @@
    "Gemini 4": 0.25,
    "Qwen3-Omni": 0.21,
    "AV-Flamingo": 0.17,
-   "asks": "v36\uff1aclip \u91cc\u7684 sub-goal \u7269\u7406\u4e0a\u4f9d\u8d56\u54ea\u4e2a\u66f4\u65e9\u7684 sub-goal\uff08\u524d\u63d0\u6b65\u9aa4\u4e0d\u5728\u5386\u53f2\u91cc\uff09"
+   "asks": "Which earlier sub-goal the sub-goal in the clip physically depends on (the prerequisite is not in the history)."
   },
   {
    "layer": "L3",
@@ -264,7 +264,7 @@
    "Gemini 4": 0.23,
    "Qwen3-Omni": 0.1,
    "AV-Flamingo": 0.0,
-   "asks": "\u5934\u90e8\u8f68\u8ff9\uff1a\u505a\u540e\u4e00\u4e8b\u4ef6\u65f6\uff0c\u4f60\u505a\u524d\u4e00\u4e8b\u4ef6\u65f6\u7ad9\u7684\u5730\u65b9\u5728\u4f60\u54ea\u4e2a\u65b9\u4f4d"
+   "asks": "Head trajectory: during the later event, in which direction is the place where you stood during the earlier event."
   },
   {
    "layer": "L3",
@@ -273,7 +273,7 @@
    "Gemini 4": 0.2,
    "Qwen3-Omni": 0.12,
    "AV-Flamingo": 0.02,
-   "asks": "\u5934\u90e8\u8f68\u8ff9\uff1a\u4e0e\u505a\u524d\u4e00\u4e8b\u4ef6\u65f6\u76f8\u6bd4\uff0c\u73b0\u5728\u51c0\u671d\u5411\u8f6c\u4e86\u591a\u5c11"
+   "asks": "Head trajectory: how far your heading has turned in total since the earlier event."
   },
   {
    "layer": "L4",
@@ -282,7 +282,7 @@
    "Gemini 4": 0.2,
    "Qwen3-Omni": 0.05,
    "AV-Flamingo": 0.03,
-   "asks": "\u7ed9\u5b9a\u76ee\u6807 + \u524d\u540e\u4e24\u6bb5\uff1a\u4e2d\u95f4\u9690\u85cf\u7684 sub-goal \u5e8f\u5217\u662f\u54ea\u4e00\u4e2a\uff08\u95ed\u5408 / \u5f00\u653e gap\uff09"
+   "asks": "Given the goal and two segments: which sequence of sub-goals is hidden in between (closed or open gap)."
   }
  ],
  "groups": [
@@ -994,7 +994,7 @@
  "tasks_hd": [
   {
    "name": "carrotsoup_s01",
-   "participant_recipe": "P01 \u00b7 Carrot Soup",
+   "participant_recipe": "P01 · Carrot Soup",
    "goal": "Peel carrots and add chicken stock to the pan",
    "subgoals": 8,
    "span_s": 412,
@@ -1006,7 +1006,7 @@
   },
   {
    "name": "pastry_s03",
-   "participant_recipe": "P02 \u00b7 Raspberry and Lemon Curd Tarts",
+   "participant_recipe": "P02 · Raspberry and Lemon Curd Tarts",
    "goal": "Prepare the puff pastry by unrolling it, cutting it into squares, and placing the squares into buttered muffin trays.",
    "subgoals": 10,
    "span_s": 609,
@@ -1018,7 +1018,7 @@
   },
   {
    "name": "stroganoff_s01",
-   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "participant_recipe": "P03 · Beef Stroganoff",
    "goal": "Wash, peel, and cut the potatoes into cubes",
    "subgoals": 18,
    "span_s": 622,
@@ -1030,7 +1030,7 @@
   },
   {
    "name": "stroganoff_s03",
-   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "participant_recipe": "P03 · Beef Stroganoff",
    "goal": "Weigh, wash, and slice the mushrooms",
    "subgoals": 6,
    "span_s": 216,
@@ -1042,7 +1042,7 @@
   },
   {
    "name": "stroganoff_s04",
-   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "participant_recipe": "P03 · Beef Stroganoff",
    "goal": "Peel and finely chop an onion",
    "subgoals": 5,
    "span_s": 130,
@@ -1054,7 +1054,7 @@
   },
   {
    "name": "stroganoff_s12",
-   "participant_recipe": "P03 \u00b7 Beef Stroganoff",
+   "participant_recipe": "P03 · Beef Stroganoff",
    "goal": "Drain the boiled potatoes, add butter and horseradish, and mash them together.",
    "subgoals": 6,
    "span_s": 288,
@@ -1066,7 +1066,7 @@
   },
   {
    "name": "tortilla",
-   "participant_recipe": "P03 \u00b7 Spanish Tortilla",
+   "participant_recipe": "P03 · Spanish Tortilla",
    "goal": "Fry the potatoes in a pan with oil, stirring frequently, splitting chunks, and adding salt",
    "subgoals": 15,
    "span_s": 2183,
@@ -1078,7 +1078,7 @@
   },
   {
    "name": "gingerprep_s02",
-   "participant_recipe": "P04 \u00b7 Peas Pulao",
+   "participant_recipe": "P04 · Peas Pulao",
    "goal": "Prepare the ingredients by slicing the onion, slitting the green chillies, and peeling and chopping the ginger and garlic",
    "subgoals": 12,
    "span_s": 865,
@@ -1090,7 +1090,7 @@
   },
   {
    "name": "risotto_s17",
-   "participant_recipe": "P07 \u00b7 Mushroom Risotto",
+   "participant_recipe": "P07 · Mushroom Risotto",
    "goal": "Weigh butter and parsley, chop the remaining parsley, and stir the butter and cheese into the risotto",
    "subgoals": 10,
    "span_s": 354,
@@ -1102,7 +1102,7 @@
   },
   {
    "name": "bolognese_veg_s04",
-   "participant_recipe": "P08 \u00b7 Spaghetti Bolognese",
+   "participant_recipe": "P08 · Spaghetti Bolognese",
    "goal": "Wash, weigh and chop the celery, carrots, bell pepper and mushrooms into the bowl",
    "subgoals": 14,
    "span_s": 682,
@@ -1114,7 +1114,7 @@
   },
   {
    "name": "tunabowl_s02",
-   "participant_recipe": "P08 \u00b7 Tuna Pasta Salad",
+   "participant_recipe": "P08 · Tuna Pasta Salad",
    "goal": "Chop the salad vegetables and add them, with the spinach, beans and tuna, to the salad bowl",
    "subgoals": 16,
    "span_s": 1387,
@@ -1126,7 +1126,7 @@
   },
   {
    "name": "chicken_s02",
-   "participant_recipe": "P09 \u00b7 Thai Red Curry",
+   "participant_recipe": "P09 · Thai Red Curry",
    "goal": "Cut the chicken breasts into chunks, boil them, and add them to the main dish",
    "subgoals": 13,
    "span_s": 1012,

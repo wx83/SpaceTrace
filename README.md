@@ -1,17 +1,19 @@
-# SpaceTRACE Index (static site)
+# SpaceTRACE (static site)
 
-Benchmark index site in the style of a foundation "index" page: hero, headline question, summary cards, partners, advisors,
-three signature-level blocks (chart + table + "Why we designed it this way"), a 9-group skill grid, contribute / evaluate calls,
-and sub-pages (Tasks, Contribute, FAQ, Team, Blog). Pure static HTML + CSS + JS; every number comes from `data/site.json`.
+Pure static HTML + CSS + JS. Every number comes from `data/site.json`.
 
 ## Layout
-- `index.html`, `tasks.html`, `contribute.html`, `faq.html`, `team.html`, `blog/introducing-spacetrace.html`
-- `css/site.css` (light/dark, mobile), `js/site.js` (loads `data/site.json`, draws SVG charts: staircase, grouped bars, dots ± SD, stacked pyramid)
-- `data/site.json` — built by `build_data.py` from the repo's result files (`results/cvpr/v35_final_cvpr_draft_20tasks.md` §6.2 / §6.2.1,
-  `results/cvpr/reps/reps_table.md`, `results/figures/{history_effects.csv,selected_trace.json,benchmark_stats.md}`,
-  `results/figures/skill_radar/{skill_groups,memory_skills,skill_summary}.md`, `av_eval/cvpr/dataset_20tasks.md`)
-- `assets/*.png` — copied from `repo/fig/`
-- Items marked `[placeholder]` (red) need real content: partners, advisors, team, GitHub / paper / dataset links, contacts, license.
+- `index.html`: hero, then Vision (with the definition of goal-oriented evaluation and key terms), Research questions, Highlights, Downstream applications, Explore.
+- `tasks.html` (nav label **Data**): task tables, question counts, skill definitions, and the **Contribute data** window.
+- `results.html`: scores, one block per level (staircase, memory, planning), skill groups, repeatability, a full example.
+- `pipeline.html`, `contribute.html`, `faq.html`, `team.html`, `agreement.html`, `blog/introducing-spacetrace.html`.
+- Every page starts with a page head and an **Overview** box (`.ov`) that links to its sections.
+- `js/site.js`: injects the nav and footer (`#nav`, `#foot`), renders icons (`<i data-i="name"></i>`, set `IC`), opens the contribute window
+  (any element with `data-contrib`; it prefills the GitHub proposal form through URL parameters, nothing is sent from the site), and draws the SVG charts.
+- `css/site.css`: light/dark, mobile.
+- `data/site.json`: built by `build_data.py` from the repo's result files. Skill one-liners are the English `ASKS_EN` in that script.
+- `agreement.html` body is generated: edit `CONTRIBUTOR_AGREEMENT.md`, then `python3 -I render_agreement.py`.
+- Items marked `[placeholder]` (red) need real content: partners, advisors, team, paper / dataset links, contacts, license.
 
 ## Rebuild the numbers
     python3 -I build_data.py
