@@ -1,9 +1,9 @@
 /* SpaceTRACE index. One sans family, icon chips, soft cards. Light and dark. */
-:root{--bg:#fafbfc;--fg:#16202b;--mut:#5d6977;--line:#e4e8ed;--card:#ffffff;--soft:#f2f5f8;--tint:#e9f0fa;--ink:#0f1a2b;--acc:#2b5aa0;--acc2:#1e3f73;
-  --l1:#dbe8f7;--l2:#a9c7e9;--l3:#6f9fd3;--l4:#2b5aa0;--g4:#3B6FB6;--qw:#8A64B5;--avf:#459678;--ok:#2e7d4f;--bad:#b4382f;--warn:#b9770e;
+:root{--bg:#fbfafd;--fg:#1c1830;--mut:#645e75;--line:#e8e3f0;--card:#ffffff;--soft:#f5f2fa;--tint:#efe9fb;--ink:#1c1830;--acc:#6b46c1;--acc2:#4c2a94;
+  --l1:#e6dcf8;--l2:#c9b5ef;--l3:#9f7fe0;--l4:#6b46c1;--g4:#3B6FB6;--qw:#8A64B5;--avf:#459678;--ok:#2e7d4f;--bad:#b4382f;--warn:#b9770e;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--serif:var(--sans);--r:14px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1216;--fg:#e8eaed;--mut:#9aa3ad;--line:#272c33;--card:#161a20;--soft:#14181d;--tint:#1a2636;--ink:#e8eaed;--acc:#7fa8e6;--acc2:#a9c4ef;--l1:#1b2b40;--l2:#234062;--l3:#2f5b8f;--l4:#4a7fc5}}
-:root[data-theme=dark]{--bg:#0f1216;--fg:#e8eaed;--mut:#9aa3ad;--line:#272c33;--card:#161a20;--soft:#14181d;--tint:#1a2636;--ink:#e8eaed;--acc:#7fa8e6;--acc2:#a9c4ef;--l1:#1b2b40;--l2:#234062;--l3:#2f5b8f;--l4:#4a7fc5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#110f17;--fg:#ebe8f2;--mut:#a39db3;--line:#2b2638;--card:#181520;--soft:#15121c;--tint:#261d3d;--ink:#ebe8f2;--acc:#b79cf2;--acc2:#d2c1f7;--l1:#2a2145;--l2:#3b2d66;--l3:#5a43a0;--l4:#8566d6}}
+:root[data-theme=dark]{--bg:#110f17;--fg:#ebe8f2;--mut:#a39db3;--line:#2b2638;--card:#181520;--soft:#15121c;--tint:#261d3d;--ink:#ebe8f2;--acc:#b79cf2;--acc2:#d2c1f7;--l1:#2a2145;--l2:#3b2d66;--l3:#5a43a0;--l4:#8566d6}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
@@ -76,7 +76,7 @@ svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;stroke:currentCo
 .callout h3{font-size:19px;margin:0 0 4px}.callout p{margin:0;color:var(--mut);font-size:14.5px}.callout .grow{flex:1}
 @media (max-width:700px){.callout{flex-direction:column;align-items:flex-start}}
 /* dialog */
-dialog.win{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--fg);box-shadow:0 24px 80px rgba(15,26,43,.28)}dialog.win::backdrop{background:rgba(15,26,43,.45)}
+dialog.win{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--fg);box-shadow:0 24px 80px rgba(40,20,90,.28)}dialog.win::backdrop{background:rgba(28,24,48,.45)}
 .win .wh{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.win .wh h3{margin:0;font-size:18px;flex:1}.win .x{background:none;border:0;color:var(--mut);cursor:pointer;padding:6px;border-radius:8px}.win .x:hover{background:var(--soft)}
 .win form{padding:16px 20px 20px;display:grid;gap:12px}.win label{display:grid;gap:5px;font-size:13px;font-weight:600}.win label small{font-weight:400;color:var(--mut)}
 .win input,.win select,.win textarea{font:inherit;font-weight:400;font-size:14.5px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);width:100%}.win textarea{min-height:64px;resize:vertical}

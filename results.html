@@ -41,7 +41,7 @@
   </div><div class="panel"><h4>Accuracy on identical questions by history, level 3</h4><div id="hist"></div><div class="scroll" id="memtbl" style="margin-top:8px"></div><p class="cap">Chart: all level 3 questions per model. Table: the five skills with the largest history effects, accuracy in %.</p></div></div>
 
   <div class="sig" id="l4"><div>
-    <span class="lvl" style="background:#0f1a2b"><i data-i="target"></i> Level 4 · Goal-conditioned Planning</span><h3>Fill the hidden steps</h3>
+    <span class="lvl" style="background:var(--acc2)"><i data-i="target"></i> Level 4 · Goal-conditioned Planning</span><h3>Fill the hidden steps</h3>
     <p class="desc">Only here is the model told the goal. It sees two segments and must state the sub-goals hidden between them. Gaps are placed where the lower levels found weaknesses, and open answers are graded per hidden step.</p>
     <div class="why"><details><summary>Why is level 4 so much lower than level 1?</summary><p>Level 4 builds on everything below it. The model must have perceived the objects, located the events and tracked state across sub-goals before it can name a missing step. Gemini 4 reaches 0.24 mastery on HD-EPIC level 4 against 0.80 on level 1. The two open models stay near the floor.</p></details>
     <details><summary>Why report filtered and unfiltered level 4?</summary><p>A first-segment-only test and an option pre-screen remove questions answerable without the second segment. Filtering changes AEA scores a lot (few questions, short clips) and HD-EPIC scores little. Both are reported and the filtered one is the headline.</p></details></div>
