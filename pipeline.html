@@ -13,8 +13,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
 </style></head>
 <body data-base="">
 <div id="nav"></div>
-<section class="phead"><div class="wrap"><div class="row"><span class="chip"><i data-i="flow"></i></span><div><h1>Pipeline</h1><p>How one recording becomes an index entry: the stages, the commands to run, and what it costs.</p></div></div></div></section>
+<section class="phead"><div class="wrap"><div class="row"><span class="chip"><i data-i="flow"></i></span><div><h1>Pipeline</h1><p>One pipeline for any dataset. If your recordings have video, audio and timestamped narration, the same stages, commands and scoring apply, with no dataset-specific code after the import step.</p></div></div></div></section>
 <section class="ov"><div class="wrap"><div class="ovbox"><div class="ovh"><i data-i="list"></i> Overview</div><div class="ovg">
+  <a href="#any"><span class="chip sm dark"><i data-i="database"></i></span><div><b>Bring any dataset</b><span>What it needs and the three things you do.</span></div></a>
   <a href="#task"><span class="chip sm"><i data-i="flag"></i></span><div><b>1 · Task and sub-goals</b><span>From a recording to a reviewed task.</span></div></a>
   <a href="#events"><span class="chip sm"><i data-i="list"></i></span><div><b>2 · Event plan</b><span>What each sub-goal must produce.</span></div></a>
   <a href="#skills"><span class="chip sm"><i data-i="grid"></i></span><div><b>3 · Skills and tiers</b><span>24 skills, four difficulty tiers.</span></div></a>
@@ -25,14 +26,54 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
   <a href="#checklist"><span class="chip sm"><i data-i="check"></i></span><div><b>Checklist</b><span>Before you submit.</span></div></a>
 </div></div></div></section>
 
+<section class="tight" id="any"><div class="wrap">
+<div class="sh"><span class="chip"><i data-i="database"></i></span><div><div class="eyebrow">Bring any dataset</div><h2>The same pipeline runs on any dataset</h2><p class="lede">Nothing below is tied to kitchens or to a particular camera. The pipeline reads one common record format. Once your annotations are in that format, planning, question generation, the closed loop and scoring run unchanged.</p></div></div>
+<div class="cards">
+<div class="card"><span class="chip"><i data-i="flow"></i></span><div class="k">1 · Map</div><h3>Put your annotations in the common format</h3><p>One small adapter per dataset writes your goal, narrations and any extra annotations as records. Two adapters ship as templates.</p></div>
+<div class="card"><span class="chip"><i data-i="doc"></i></span><div class="k">2 · Describe</div><h3>Write one contract</h3><p>A single JSON file names the recording, the task and the model under test. Every rule has a default.</p></div>
+<div class="card"><span class="chip"><i data-i="terminal"></i></span><div class="k">3 · Run</div><h3>Use the same commands</h3><p>Check, dry-run, run, score. The commands do not change from one dataset to the next.</p></div>
+</div>
+<div class="two" style="margin-top:22px">
+<div><h4 style="margin-bottom:8px">What your dataset needs</h4><div class="scroll"><table><thead><tr><th>Input</th><th>Needed</th><th>What it enables</th></tr></thead><tbody>
+<tr><td><b>Video with audio</b></td><td>yes</td><td>All four levels.</td></tr>
+<tr><td><b>A goal per recording</b></td><td>yes</td><td>The task definition.</td></tr>
+<tr><td><b>Timestamped narrations</b></td><td>yes</td><td>Sub-goals, events and most skills.</td></tr>
+<tr><td>Sound annotations</td><td>recommended</td><td>The sound skills.</td></tr>
+<tr><td>3D object positions</td><td>optional</td><td>The 3D spatial skills.</td></tr>
+<tr><td>Head or camera pose</td><td>optional</td><td>Direction and spatial-memory skills.</td></tr>
+<tr><td>Object masks or boxes</td><td>optional</td><td>Box-choice questions on level 1.</td></tr>
+</tbody></table></div><p class="note">A skill whose annotations your dataset does not have is simply not scored. Nothing else changes.</p></div>
+<div><h4 style="margin-bottom:8px">The common record format</h4><div class="scroll"><table><thead><tr><th>Record</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>task_segment</code></td><td>the task: goal text and time span</td></tr>
+<tr><td><code>task_step</code></td><td>one sub-goal with its span</td></tr>
+<tr><td><code>action_narration</code></td><td>one narrated action with timestamps</td></tr>
+<tr><td><code>sound_event</code></td><td>one annotated sound with timestamps</td></tr>
+<tr><td><code>object_visible_track</code>, <code>object_move</code></td><td>where an object is and when it was moved</td></tr>
+<tr><td><code>object_mask_anchor</code></td><td>an object mask or box on a frame</td></tr>
+<tr><td><code>gaze_fixation</code></td><td>where the wearer looked</td></tr>
+</tbody></table></div><p class="note">Records go into one file, <code>data/evidence.jsonl</code>, with a media list next to it. Spatial relations are derived by the pipeline.</p></div>
+</div>
+<pre style="margin-top:18px"><code># 1. map: your adapter writes records for one task (start from one of the two shipped adapters)
+python3 import_&lt;your_dataset&gt;_tasks.py --task &lt;reviewed_subgoals.json&gt; --video &lt;recording.mp4&gt; --dry-run
+
+# 2. describe: copy a contract, set run_id, dataset, videos, task_sample_id and the model under test
+
+# 3. run: identical for every dataset
+python3 cli.py preflight --contract C.json     # media, records, model reachability
+python3 cli.py sg-dry    --contract C.json     # event plan and grounding report, no calls to the model under test
+python3 cli.py run       --contract C.json --levels L1 L2 L3
+python3 pyramid_score.py $P2_ROOT/runs/&lt;run_id&gt;</code></pre>
+<p class="note">Datasets run so far: HD-EPIC (kitchen recipes) and Aria Everyday Activities (household clips). Their adapters are the templates, and the numbers on this page were measured on them.</p>
+</div></section>
+
 <section class="tight" id="overview"><div class="wrap"><div class="sh"><span class="chip"><i data-i="flow"></i></span><div><div class="eyebrow">At a glance</div><h2>Seven stages, one closed loop</h2></div></div>
 <div class="flow">
-<div class="fb"><b>1 · Task</b>One goal-directed recording with audio, dense narration and (optionally) 3D object positions or head pose. The official goal text and a Method-E sub-goal decomposition, human-reviewed.<small>import_*_tasks.py → evidence store</small></div>
+<div class="fb"><b>1 · Task</b>Any goal-directed recording with audio and timestamped narration, optionally 3D object positions or head pose. Its goal text and a sub-goal decomposition, reviewed by a person.<small>import_*_tasks.py → evidence store</small></div>
 <div class="fb"><b>2 · Event plan</b>A text-only planner reads goal + sub-goals and lists the events every sub-goal must produce, enabling actions and sound cues. Events are grounded to annotation records.<small>sg-dry → sgplan/</small></div>
 <div class="fb"><b>3 · Skills &amp; tiers</b>Program code turns grounded events into candidate items for 24 skills on 4 layers, each with a 4-tier ladder (format × clip length × a measured margin).<small>v24.py / sg.py / l3ext.py / l4gap.py</small></div>
 <div class="fb loop"><b>4 · Closed loop</b>Per item: Examiner drafts → format and leak checks → blind test on the Solver → Solver answers with media and its own history → grading → verdict.<small>cli.py run</small></div>
 <div class="fb"><b>5 · Trace &amp; score</b>A 2-down-1-up staircase per skill moves between tiers; the stop point is the skill boundary. Boundaries → mastery → level and pyramid scores.<small>history.jsonl → pyramid_score.py</small></div>
-<div class="fb"><b>6 · Index</b>Three repetitions, add-on runs (causal, place/heading, no-blind control, history arms) and a human reference audit; the task page shows per-skill boundaries and the trace.<small>build_data.py → this site</small></div>
+<div class="fb"><b>6 · Index</b>Three repetitions, add-on runs (causal, place/heading, no-blind control, history arms) and a human reference audit; the Results page shows per-skill boundaries and the trace.<small>build_data.py → this site</small></div>
 </div>
 <p class="note">Terminology used below. An <b>item</b> is one generated question. A <b>turn</b> is one pass of the loop (draft, checks, blind test, answer, grade). A <b>verdict</b> is the label the turn writes to the history. The <b>staircase</b> is the per-skill tier controller. <b>Scored</b> means verdict <code>correct</code> or <code>wrong</code>. The <b>Examiner</b> is the question-writing model, the <b>Solver</b> is the model under test, the <b>Verifier</b> (judge) grades short answers.</p>
 </div></section>
@@ -40,10 +81,10 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
 <section class="tight" id="task"><div class="wrap side"><div><div class="toc"><a href="#task">1 · Task &amp; sub-goals</a><a href="#events">2 · Event plan</a><a href="#skills">3 · Skills &amp; tiers</a><a href="#loop">4 · Closed loop</a><a href="#trace">5 · Trace &amp; score</a><a href="#run">6 · How to run</a><a href="#cost">7 · Compute &amp; cost</a><a href="#checklist">Checklist</a></div></div>
 <div class="prose">
 <div class="eyebrow">Stage 1</div><h2>From a recording to a task</h2>
-<p>A task is one <b>goal</b> over one continuous recording, decomposed into ordered <b>sub-goals</b>. Both datasets in the index use the same decomposition recipe (Method E, adapted from EgoPlan-Bench2); the prompts are in the repository under <code>results/cvpr/prompts/subgoal_prompts_method_e.md</code>.</p>
+<p>A task is one <b>goal</b> over one continuous recording, decomposed into ordered <b>sub-goals</b>. Every dataset uses the same decomposition recipe (Method E, adapted from EgoPlan-Bench2); the prompts are in the repository under <code>results/cvpr/prompts/subgoal_prompts_method_e.md</code>.</p>
 <table><thead><tr><th>Input</th><th>Required</th><th>What it unlocks</th></tr></thead><tbody>
 <tr><td>Video with audio (mp4)</td><td>yes</td><td>All layers. Clips are re-encoded to 288 px short side, 15 fps; L2 sound skills get black frames, silent skills get muted clips.</td></tr>
-<tr><td>Official goal text</td><td>yes</td><td>The task definition. The Method-E <i>overall goal</i> is more abstract than the official step text; the official text is kept in <code>value.official_goal</code>.</td></tr>
+<tr><td>Goal text</td><td>yes</td><td>The task definition. The Method-E <i>overall goal</i> is more abstract than the official step text; the official text is kept in <code>value.official_goal</code>.</td></tr>
 <tr><td>Timestamped narrations</td><td>yes</td><td>Sub-goal grounding, L1/L2 events, L3 relations. Without them every event would be written from scratch and could not be audited.</td></tr>
 <tr><td>Sound-event annotations</td><td>recommended</td><td>sound_localization, sound_action_binding, sound-anchored spatial skills, sound_object_*.</td></tr>
 <tr><td>3D object tracks / moves</td><td>optional</td><td>spatial_change, object_displacement_direction, object_identity_continuity, sound_object_location / nearest.</td></tr>
@@ -53,14 +94,17 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;paddin
 <h3>1.1 Sub-goal decomposition (Method E)</h3>
 <p>The planner model (Gemini 3.1 Pro, text only, temperature 0) reads the goal and the narrations inside the task window and writes 4–12 sub-goals, each with a time span and the narration ids it covers. Three optional passes can be switched on: <b>audio gaps</b> (sub-goals whose evidence is only audible), <b>enabling actions</b> (safety or prerequisite actions such as turning a hob off), and a <b>repeat rule</b> for recordings where the same step recurs.</p>
 <h3>1.2 Human review</h3>
-<p>Every sub-goal is reviewed on a clip page before anything is generated: stray actions are removed, wrong spans are fixed, the goal is rewritten to be abstract rather than a paraphrase of the official step. The corrections are recorded in the evidence record's <code>quality_flags</code>. The three tasks added late in cycle 1 (bolognese_veg_s04, chicken_s02, tunabowl_s02) went through exactly this review.</p>
+<p>Every sub-goal is reviewed on a clip page before anything is generated: stray actions are removed, wrong spans are fixed, the goal is rewritten to be abstract rather than a paraphrase of the official step. The corrections are recorded in the evidence record's <code>quality_flags</code>.</p>
 <h3>1.3 Import</h3>
-<p>Two importers exist today; a new dataset needs a third that writes the same record schema (<code>task_segment</code>, <code>task_step</code>, <code>action_narration</code>, <code>sound_event</code>, <code>object_visible_track</code>, <code>object_move</code>, <code>object_mask_anchor</code>, <code>gaze_fixation</code>, derived <code>spatial_relation</code>) into the evidence store (<code>$P2_ROOT/data/evidence.jsonl</code> and <code>media_manifest.jsonl</code>). Both importers are idempotent: existing records for the same video are replaced, files are written to a temp path and renamed.</p>
-<pre><code># HD-EPIC recipe step
+<p>The importer is the only dataset-specific part. It is a small adapter that writes your annotations in the common record format (<code>task_segment</code>, <code>task_step</code>, <code>action_narration</code>, <code>sound_event</code>, <code>object_visible_track</code>, <code>object_move</code>, <code>object_mask_anchor</code>, <code>gaze_fixation</code>, derived <code>spatial_relation</code>) into the evidence store (<code>$P2_ROOT/data/evidence.jsonl</code> and <code>media_manifest.jsonl</code>). Importers are idempotent: existing records for the same video are replaced, files are written to a temp path and renamed. Two adapters ship as templates for a new one.</p>
+<pre><code># your dataset: same arguments, your own annotation reader
+python3 import_&lt;your_dataset&gt;_tasks.py --task &lt;merged.json&gt; --video &lt;recording.mp4&gt; [--dry-run]
+
+# template 1: HD-EPIC recipe step
 python3 import_hdepic_e_tasks.py --annot &lt;HD-EPIC&gt;/annotations/data --hdepic-video-root &lt;HD-EPIC&gt;/video \
     --task &lt;merged.json&gt; &lt;step_id&gt; [--task ...] [--dry-run]
 
-# Aria Everyday Activities clip
+# template 2: Aria Everyday Activities clip
 P2_ROOT=&lt;root&gt; python3 import_aea_tasks.py --evidence &lt;evidence_aea.jsonl&gt; --merged &lt;merged.json&gt; \
     --task-input &lt;seg&gt;.input.json --video &lt;video_456px_20fps_stereo.mp4&gt; [--dry-run]</code></pre>
 <p class="note"><code>merged.json</code> is the reviewed Method-E output (goal, sub-goals, action ids). Run with <code>--dry-run</code> first: it prints the records it would write and the media rows it would replace.</p>
@@ -81,12 +125,12 @@ python3 cli.py scope  --contract &lt;contract.json&gt; --show      # per-skill e
 <tr><td><b>L4</b> Goal-conditioned planning</td><td>segment 1 + segment 2 around a hidden gap (open gaps: segment 1 only) plus the goal text</td><td>picture + sound</td><td>gaps ranked by the Solver's own L1–L3 weaknesses; options are program-built from recorded steps</td></tr>
 </tbody></table>
 <h3>3.1 How a skill is assigned</h3>
-<p>Skills are not chosen by the Examiner. Each grounded event or relation is turned into <b>candidates</b> (<code>candidates.jsonl</code>) by skill-specific builders: a narration event yields object_recognition (L1) and action_recognition / event_object_role (L2); a sound record yields sound_localization and the binding skills; a 3D object move yields spatial_change; two moves of the same object yield object_displacement_direction; pose plus an object out of view yields ego_direction_unseen and turn_to_face; adjacent sub-goals yield hidden_state_inference and causal_prerequisite_reasoning; every sub-goal boundary yields a plan_gap_filling gap. A skill with no candidates in a task is simply not scored there; the Tasks page lists which skills are scored on which dataset.</p>
+<p>Skills are not chosen by the Examiner. Each grounded event or relation is turned into <b>candidates</b> (<code>candidates.jsonl</code>) by skill-specific builders: a narration event yields object_recognition (L1) and action_recognition / event_object_role (L2); a sound record yields sound_localization and the binding skills; a 3D object move yields spatial_change; two moves of the same object yield object_displacement_direction; pose plus an object out of view yields ego_direction_unseen and turn_to_face; adjacent sub-goals yield hidden_state_inference and causal_prerequisite_reasoning; every sub-goal boundary yields a plan_gap_filling gap. A skill with no candidates in a task is simply not scored there, so a dataset without 3D or pose annotations still runs: it is scored on the remaining skills.</p>
 <h3>3.2 The tier ladder</h3>
 <div class="ladder"><div><b>Tier 1</b>Single choice, four options; the easiest band of the knob (distractors ≥ 10 s away, largest box, shortest clip).</div><div><b>Tier 2</b>Single choice; second band (distractors ≥ 5 s, clip back to the previous sub-goal, ≤ 120 s).</div><div><b>Tier 3</b>Single choice (multi-select for causal / L4); third band (distractors ≥ 2 s, 180 s clip, whole sub-goal).</div><div><b>Tier 4</b>Production: short answer or a written time span (IoU ≥ 0.3), hardest band; graded by rule or by the Verifier.</div></div>
-<p>Where a knob is measured (time gap, box area, 3D distance, bearing margin, number of competing narrations) the tier is its rank quartile among the candidates of the same skill in the same task. Program-built L3 relations use a clip-length ladder instead: tier 1 is the base clip, tier 2 starts at the previous sub-goal, tier 3 is 180 s ending at the asked moment, tier 4 is the same clip with a short answer. The complete per-skill table (24 rows with code references) is in supplementary section S1; the public summary is on the <a href="tasks.html#skills">Tasks page</a>.</p>
+<p>Where a knob is measured (time gap, box area, 3D distance, bearing margin, number of competing narrations) the tier is its rank quartile among the candidates of the same skill in the same task. Program-built L3 relations use a clip-length ladder instead: tier 1 is the base clip, tier 2 starts at the previous sub-goal, tier 3 is 180 s ending at the asked moment, tier 4 is the same clip with a short answer. The complete per-skill table (24 rows with code references) is in supplementary section S1; the public summary is on the <a href="tasks.html#skills">Data page</a>.</p>
 <h3>3.3 Adding a skill</h3>
-<p>A new skill needs (a) a candidate builder that reads records from the evidence store and emits clusters with a tier, a reference and the media window; (b) an Examiner prompt section describing what the question may and may not reveal; (c) a grader (letter, time span, set match, or Verifier rubric). Historically a skill is first run as an <b>add-on</b> (its own run id suffix, same L1–L2 history) so that it can be revised without touching the base runs: <code>__l3cz</code> (causal, v36) and <code>__l3pr</code> (place recall / heading, AEA) were added this way.</p>
+<p>A new skill needs (a) a candidate builder that reads records from the evidence store and emits clusters with a tier, a reference and the media window; (b) an Examiner prompt section describing what the question may and may not reveal; (c) a grader (letter, time span, set match, or Verifier rubric). A new skill is first run as an <b>add-on</b> (its own run id suffix, same L1–L2 history) so that it can be revised without touching the base runs. Two of the current skills were added this way.</p>
 
 <div class="eyebrow" id="loop" style="margin-top:38px">Stage 4</div><h2>The closed loop, one item at a time</h2>
 <ol>
@@ -108,7 +152,7 @@ python3 cli.py scope  --contract &lt;contract.json&gt; --show      # per-skill e
 <tr><td><code>env_failure</code></td><td>Examiner or Solver call raised on all attempts</td><td>no</td><td>no</td><td>no</td></tr>
 <tr><td><code>shortcut_head</code></td><td>L4 only: solved from segment 1 alone</td><td>no</td><td>no</td><td>no</td></tr>
 </tbody></table>
-<p class="note">In the cycle-1 Gemini 4 runs on HD-EPIC about 40 % of all turns end in a void verdict (mostly <code>guessable</code>). Those turns still cost Examiner and blind-test tokens, which is why the Examiner dominates the bill (Stage 7).</p>
+<p class="note">As a reference point, in our Gemini 4 runs on HD-EPIC about 40 % of all turns end in a void verdict (mostly <code>guessable</code>). Those turns still cost Examiner and blind-test tokens, which is why the Examiner dominates the bill (Stage 7).</p>
 
 <div class="eyebrow" id="trace" style="margin-top:38px">Stage 5</div><h2>From verdicts to a trace and a score</h2>
 <p>Each skill runs its own 2-down-1-up staircase, starting at tier 2. Two consecutive correct answers at the same tier move up, one wrong moves down, and the streak resets whenever the tier changes. A <b>reversal</b> is a move whose direction differs from the previous move. The skill stops at the second reversal with <b>boundary b</b> = mean of the two reversal tiers (so b ∈ {1.5, 2, 2.5, 3, 3.5}); at two correct on tier 4 (ceiling, b = 4.5); at two wrongs on tier 1 (floor, b = 0.5); or when the units run out (<code>events_exhausted</code>, flagged unconverged). After the stop, the remaining units are still asked at tier round(b) and L4 adds items until the skill has 10 scored items, but b does not change.</p>
@@ -126,14 +170,14 @@ python3 cli.py scope  --contract &lt;contract.json&gt; --show      # per-skill e
 <h3>6.1 Environment</h3>
 <table><thead><tr><th>Variable</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>P2_REPO</code></td><td>bundle root (code/, prompts/, pyramid_v2/, hd-epic/, output/); defaults to the repository root</td></tr>
-<tr><td><code>P2_ROOT</code></td><td>data + runs root (<code>data/evidence.jsonl</code>, <code>contracts/</code>, <code>runs/</code>); one per dataset (<code>pyramid_v2</code> for HD-EPIC, <code>pyramid_aea7</code> for AEA)</td></tr>
-<tr><td><code>HDEPIC_ROOT</code>, <code>P2_POSE_DIR</code></td><td>source videos and SLAM poses</td></tr>
+<tr><td><code>P2_ROOT</code></td><td>data + runs root (<code>data/evidence.jsonl</code>, <code>contracts/</code>, <code>runs/</code>); one per dataset</td></tr>
+<tr><td><code>HDEPIC_ROOT</code>, <code>P2_POSE_DIR</code></td><td>source videos and, where the dataset has them, camera poses (the names used by the HD-EPIC adapter)</td></tr>
 <tr><td><code>GEMINI_BACKEND</code> + API key</td><td>gateway for Examiner / Verifier / API Solvers (OpenRouter or an internal gateway)</td></tr>
 <tr><td>local Solver server</td><td>Qwen3-Omni and AV-Flamingo run as HTTP servers (<code>POST /ask</code> with media + prompt → text); the contract's <code>qwen_url</code> points at them</td></tr>
 </tbody></table>
 <h3>6.2 The contract</h3>
 <p>A run is defined by one JSON <b>contract</b> (examples in <code>results/cvpr/contracts/</code>). You copy the closest existing contract and change only the task fields; every rule knob is in the file so that two runs can be diffed.</p>
-<table><thead><tr><th>Field</th><th>v35_final value</th><th>Role</th></tr></thead><tbody>
+<table><thead><tr><th>Field</th><th>Default</th><th>Role</th></tr></thead><tbody>
 <tr><td><code>run_id</code>, <code>dataset</code>, <code>videos</code>, <code>task_sample_id</code></td><td>per task</td><td>which recording and which task segment</td></tr>
 <tr><td><code>examiner_model</code>, <code>judge_model</code>, <code>scope_model</code></td><td>gemini-3.1-pro-preview</td><td>text-only roles; <code>examiner_max_tokens</code> 16 384</td></tr>
 <tr><td><code>solver_model</code>, <code>solver_backend</code>, <code>solver_reps</code>, <code>solver_thinking</code></td><td>gemini-4-argon / gemini / 3 / off</td><td>the model under test; local servers use backend <code>qwen_http</code></td></tr>
@@ -142,7 +186,7 @@ python3 cli.py scope  --contract &lt;contract.json&gt; --show      # per-skill e
 <tr><td><code>blind_filter</code>, <code>blind_reps</code></td><td>true / 2</td><td>the blind test</td></tr>
 <tr><td><code>events_per_subgoal</code>, <code>event_unit_passes</code>, <code>l3_tier_mode</code></td><td>3 / 2 / window</td><td>L1–L3 unit loop</td></tr>
 <tr><td><code>l4_gap_ladder</code>, <code>l4_open_gaps</code>, <code>l4_head_only_filter</code>, <code>stair_min_items</code>, <code>l4_weak_from</code></td><td>v9 / true / true / 10 / other Solvers' runs</td><td>L4 gap construction (same gap set for all Solvers on a task)</td></tr>
-<tr><td><code>include_skills</code></td><td>per dataset</td><td>which of the 24 skills are asked</td></tr>
+<tr><td><code>include_skills</code></td><td>per dataset</td><td>which of the 24 skills are asked; leave out those your annotations cannot support</td></tr>
 <tr><td><code>turn_budget_per_layer</code>, <code>max_solver_errors</code>, <code>n_per_layer</code></td><td>300 / 40 / 200</td><td>hard stops</td></tr>
 </tbody></table>
 <h3>6.3 Commands</h3>
@@ -176,7 +220,7 @@ python3 cli.py compare --self-run &lt;run&gt; --gold-run &lt;run&gt;; python3 cl
 </div></div></section>
 
 <section class="tight" id="cost"><div class="wrap"><div class="eyebrow">Stage 7</div><h2>Compute and cost</h2>
-<p class="lede">All numbers below are read from the <code>usage.jsonl</code> files of the cycle-1 runs (rep 1, self history) and averaged per run. Tokens are as reported by the gateway; thinking tokens are listed separately. Prices are not fixed by the project: enter your provider's rates in the calculator.</p>
+<p class="lede">All numbers below were measured on the HD-EPIC and AEA runs (<code>usage.jsonl</code>, repetition 1, averaged per run). For a new dataset, cost grows with the number of sub-goals per task. Tokens are as reported by the gateway; thinking tokens are listed separately. Prices are not fixed by the project: enter your provider's rates in the calculator.</p>
 <div class="two"><div class="panel"><h4>Per-run token usage</h4>
 <label style="font-size:13.5px">Run family <select id="fam" style="margin-left:8px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit"></select></label>
 <div id="famtbl" style="margin-top:10px"></div><p class="cap" id="famnote" style="font-size:13px"></p></div>
@@ -214,7 +258,7 @@ python3 cli.py compare --self-run &lt;run&gt; --gold-run &lt;run&gt;; python3 cl
 <section class="tight" id="checklist"><div class="wrap"><div class="eyebrow">Before you submit</div><h2>Contributor checklist</h2>
 <div class="steps" style="grid-template-columns:repeat(4,1fr)">
 <div class="step"><b>1 · Agreement</b><p>Sign the <a href="agreement.html">Contributor Agreement</a> through the <a href="https://github.com/wx83/SpaceTrace/issues/new?template=task-proposal.yml">proposal form</a>. Choose your data license and participation level (P0 evaluate-only … P3 open data) on the form; confirm the upstream dataset license permits what you selected.</p></div>
-<div class="step"><b>2 · Task files</b><p>Recording (mp4 with audio), official goal, reviewed Method-E sub-goals (<code>merged.json</code>), narrations and sound events with timestamps, optional 3D / pose / masks, and the importer output of <code>--dry-run</code>.</p></div>
+<div class="step"><b>2 · Task files</b><p>Recording (mp4 with audio), goal text, reviewed sub-goals (<code>merged.json</code>), narrations and sound events with timestamps, optional 3D / pose / masks, and the importer output of <code>--dry-run</code>.</p></div>
 <div class="step"><b>3 · Dry runs</b><p>Attach the <code>sg-dry</code> grounding report and <code>preflight</code> output. Every sub-goal should have at least one grounded event; list the skills you expect to be scored.</p></div>
 <div class="step"><b>4 · Runs (optional)</b><p>If you ran the protocol yourself: the run directories without <code>contexts/</code> (they contain annotation text), the contracts, <code>score.json</code> and <code>usage.jsonl</code>. Otherwise we schedule the runs; expect about one week per task.</p></div>
 </div>
