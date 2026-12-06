@@ -10,7 +10,7 @@
 <section class="hero"><div class="wrap">
   <div><span class="tag"><i data-i="layers"></i> A goal-oriented multimodal exam</span>
     <h1>Can a model <span>sense, understand and act</span> to reach a goal?</h1>
-    <p>SpaceTRACE is a multimodal exam. It tests how a model uses different sensor inputs to understand the world and interact with it to complete its goal.</p>
+    <p>SpaceTRACE tests how a model uses different sensor inputs to understand the world and interact with it to complete its goal. Version 1 covers audio and video.</p>
     <div class="cta"><a class="btn pri" href="results.html"><i data-i="chart"></i> See the results</a><a class="btn" href="tasks.html"><i data-i="database"></i> Explore the data</a><a class="btn" href="#" data-contrib><i data-i="upload"></i> Contribute data</a></div></div>
   <svg class="pyr" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-level pyramid: frame perception, event grounding, cross-event reasoning, goal-conditioned planning">
     <polygon points="230,30 300,120 160,120" fill="#33206b"/><polygon points="160,120 300,120 345,190 115,190" fill="#4b2e83"/><polygon points="115,190 345,190 395,260 65,260" fill="#8f7fb5"/><polygon points="65,260 395,260 440,320 20,320" fill="#d5cee5"/>
@@ -19,82 +19,56 @@
 </div></section>
 
 <section class="ov"><div class="wrap"><div class="ovbox"><div class="ovh"><i data-i="list"></i> Overview</div><div class="ovg">
-  <a href="#vision"><span class="chip sm"><i data-i="compass"></i></span><div><b>Vision</b><span>From sensor input to a completed goal, and the definition we use.</span></div></a>
-  <a href="#questions"><span class="chip sm"><i data-i="help"></i></span><div><b>Research questions</b><span>Three questions the benchmark is built to answer.</span></div></a>
-  <a href="#highlights"><span class="chip sm"><i data-i="star"></i></span><div><b>Highlights</b><span>Size, scores and the design choices that matter.</span></div></a>
-  <a href="#applications"><span class="chip sm"><i data-i="zap"></i></span><div><b>Applications</b><span>What the scores and the data can be used for.</span></div></a>
+  <a href="#vision"><span class="chip sm"><i data-i="compass"></i></span><div><b>Vision</b></div></a>
+  <a href="#questions"><span class="chip sm"><i data-i="help"></i></span><div><b>Research questions</b></div></a>
+  <a href="#highlights"><span class="chip sm"><i data-i="star"></i></span><div><b>Highlights</b></div></a>
+  <a href="#applications"><span class="chip sm"><i data-i="zap"></i></span><div><b>Applications</b></div></a>
 </div></div></div></section>
 
 <section id="vision"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="compass"></i></span><div><div class="eyebrow">Vision</div><h2>From sensor input to a completed goal</h2><p class="lede">A model that helps in the real world has to do three things with what its sensors give it. We want one exam that tests all three, in order, on the same task.</p></div></div>
-  <div class="cards" style="margin-bottom:22px">
-    <div class="card"><span class="chip"><i data-i="eye"></i></span><div class="k">1 · Sense</div><h3>Use every sensor</h3><p>Camera and microphones today, and the design extends to other sensors. Some questions can be answered from sound only, some from the picture only, some need both.</p></div>
-    <div class="card"><span class="chip"><i data-i="globe"></i></span><div class="k">2 · Understand the world</div><h3>Build a picture of what is going on</h3><p>What happened and when, where things are now, what state they are in, including things that are no longer in view.</p></div>
-    <div class="card"><span class="chip"><i data-i="target"></i></span><div class="k">3 · Interact to reach the goal</div><h3>Decide what to do</h3><p>Which way to turn, where to reach, which step is still missing before the goal is complete.</p></div>
+  <div class="sh"><span class="chip"><i data-i="compass"></i></span><div><div class="eyebrow">Vision</div><h2>From sensor input to a completed goal</h2></div></div>
+  <div class="cards">
+    <div class="card"><span class="chip"><i data-i="eye"></i></span><div class="k">1 · Sense</div><h3>Use every sensor</h3></div>
+    <div class="card"><span class="chip"><i data-i="globe"></i></span><div class="k">2 · Understand</div><h3>Know what is going on</h3></div>
+    <div class="card"><span class="chip"><i data-i="target"></i></span><div class="k">3 · Interact</div><h3>Decide the next step</h3></div>
   </div>
-  <div class="two">
-    <div><p style="color:var(--mut)">A kitchen assistant shows why all three matter. It has to hear the tap being turned on, notice that the mushrooms were weighed before they were washed, know where the chopped vegetables went after it stopped looking, and then say what must happen next.</p>
-      <p style="color:var(--mut)">Most benchmarks test one sensor or one isolated question at a time. SpaceTRACE starts from the goal and follows one task from raw sensor input to a decision.</p>
-      <p class="note">This first version focuses on audio-visual (<a href="blog/introducing-spacetrace.html#v1">see the blog</a>): the model's inputs are egocentric video and audio. Head trajectory and 3D object positions are used as ground truth. Interaction is tested as decisions about the next step, not yet as actions carried out in the world.</p></div>
-    <div class="def"><div class="k">Definition</div><h3>Goal-oriented multimodal exam</h3><p>An exam is goal-oriented and multimodal when all four hold.</p>
-      <ul><li><span class="chip sm"><i data-i="sound"></i></span><div><b>Every sensor is tested.</b><span>Each one alone and in combination, so we know which input the model really uses.</span></div></li>
-      <li><span class="chip sm"><i data-i="flag"></i></span><div><b>The goal decides what is asked.</b><span>Only events that a step of the goal must produce are examined.</span></div></li>
-      <li><span class="chip sm"><i data-i="history"></i></span><div><b>The model is examined in role.</b><span>It follows one task, and its own earlier answers become its memory.</span></div></li>
-      <li><span class="chip sm"><i data-i="target"></i></span><div><b>It ends in a decision.</b><span>The top level asks which steps are still missing to reach the goal.</span></div></li></ul></div>
-  </div>
-  <div class="terms">
-    <div class="term"><span class="chip sm"><i data-i="flag"></i></span><div><b>Task and sub-goal</b><span>A task is one goal over one recording. Sub-goals are its ordered steps, checked by a person.</span></div></div>
-    <div class="term"><span class="chip sm"><i data-i="bot"></i></span><div><b>Solver</b><span>The model under test. It sees video and audio, never the goal on levels 1 to 3.</span></div></div>
-    <div class="term"><span class="chip sm"><i data-i="pen"></i></span><div><b>Examiner</b><span>The model that writes the questions. It reads annotations only, never the video.</span></div></div>
-    <div class="term"><span class="chip sm"><i data-i="stairs"></i></span><div><b>Staircase</b><span>Per skill, difficulty goes up after two correct answers and down after one wrong.</span></div></div>
-    <div class="term"><span class="chip sm"><i data-i="eye"></i></span><div><b>Blind test</b><span>Each question is first asked without the video. If the model still gets it right, it is voided.</span></div></div>
-    <div class="term"><span class="chip sm"><i data-i="layers"></i></span><div><b>Pyramid score</b><span>Mastery of each of the four levels, summed. The maximum is 4.</span></div></div>
-  </div>
+  <div class="def" style="margin-top:22px"><div class="k">Definition</div><h3>Goal-oriented multimodal exam</h3><p>One exam that follows a single task from raw sensor input to a decision: every sensor is tested, the goal decides what is asked, and it ends with the steps still missing.</p></div>
+  <div class="links"><a href="blog/introducing-spacetrace.html">Read the blog <i data-i="arrow"></i></a></div>
 </div></section>
 
 <section class="alt" id="questions"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="help"></i></span><div><div class="eyebrow">Research questions</div><h2>Three questions the benchmark answers</h2></div></div>
+  <div class="sh"><span class="chip"><i data-i="help"></i></span><div><div class="eyebrow">Research questions</div><h2>Three questions, three answers</h2></div></div>
   <div class="cards">
-    <div class="card"><div class="k">RQ1 · Capability</div><h3>How far can a model get from sensor input to a goal?</h3><p>From sensing one frame, to understanding events, to deciding the missing steps.</p><div class="find" id="f1"></div></div>
-    <div class="card"><div class="k">RQ2 · Memory</div><h3>Does the model's own memory help it reason across events?</h3><p>The same questions are replayed with no history, its own, a verified one and a wrong one.</p><div class="find">History helps a few skills a lot and most skills little. A verified history rarely beats the model's own, so the limit is what it perceived earlier.</div></div>
-    <div class="card"><div class="k">RQ3 · Fairness</div><h3>Does the exam have to be built per model?</h3><p>Every model gets questions at its own level, checked blind on that same model.</p><div class="find">Yes. How many questions can be guessed without the video depends on the model, so one shared question set would favour the strongest language model.</div></div>
+    <div class="card"><div class="k">RQ1 · Capability</div><h3>How far can a model get from sensor input to a goal?</h3><div class="find" id="f1"></div></div>
+    <div class="card"><div class="k">RQ2 · Memory</div><h3>Does its own memory help it reason across events?</h3><div class="find">Only for a few skills. The limit is what it perceived earlier.</div></div>
+    <div class="card"><div class="k">RQ3 · Fairness</div><h3>Does the exam have to be built per model?</h3><div class="find">Yes. What can be guessed without the video differs by model.</div></div>
   </div>
-  <div class="links"><a href="results.html">Evidence for each answer <i data-i="arrow"></i></a></div>
+  <div class="links"><a href="results.html">See the evidence <i data-i="arrow"></i></a></div>
 </div></section>
 
 <section id="highlights"><div class="wrap">
   <div class="sh"><span class="chip"><i data-i="star"></i></span><div><div class="eyebrow">Highlights</div><h2>The benchmark at a glance</h2></div></div>
   <div class="kpi" id="kpi"></div>
   <div class="two" style="margin-top:22px">
-    <div class="panel"><h4>Pyramid score by level · HD-EPIC</h4><div id="pyrHD"></div><h4 style="margin-top:12px">Aria Everyday Activities</h4><div id="pyrAEA"></div><p class="cap">Each bar stacks the mastery of levels 1 to 4. Σ is the pyramid score, maximum 4.</p></div>
+    <div class="panel"><h4>Pyramid score · HD-EPIC</h4><div id="pyrHD"></div><h4 style="margin-top:12px">Pyramid score · AEA</h4><div id="pyrAEA"></div></div>
     <ul class="ticks">
-      <li><span class="chip sm"><i data-i="stairs"></i></span><div><b>Adaptive per model</b><span>A staircase per skill spends questions near each model's limit and returns a difficulty tier, not an accuracy.</span></div></li>
-      <li><span class="chip sm"><i data-i="eye"></i></span><div><b>No guessable questions</b><span>Anything a model answers without the video is removed for that model.</span></div></li>
-      <li><span class="chip sm"><i data-i="sound"></i></span><div><b>Each sensor on its own</b><span>Questions come as picture only, sound only, or both. Sounds are cues inside the task: a tap, a scale beep, a zip.</span></div></li>
-      <li><span class="chip sm"><i data-i="shield"></i></span><div><b>Checked by people</b><span>Sub-goals are reviewed by hand. Annotators confirmed 77.4% of the audited reference answers.</span></div></li>
-      <li><span class="chip sm"><i data-i="loop"></i></span><div><b>Repeatable</b><span>Three independent repetitions. On HD-EPIC the pyramid score varies by at most 0.09.</span></div></li>
+      <li><span class="chip sm"><i data-i="stairs"></i></span><div><b>Adaptive per model</b></div></li>
+      <li><span class="chip sm"><i data-i="eye"></i></span><div><b>No guessable questions</b></div></li>
+      <li><span class="chip sm"><i data-i="sound"></i></span><div><b>Each sensor tested on its own</b></div></li>
+      <li><span class="chip sm"><i data-i="shield"></i></span><div><b>Checked by people</b></div></li>
+      <li><span class="chip sm"><i data-i="loop"></i></span><div><b>Repeatable across three runs</b></div></li>
     </ul>
   </div>
+  <div class="links"><a href="https://witneyww-spacetrace-qa-glance.static.hf.space/" target="_blank" rel="noopener">QA at a glance <i data-i="arrow"></i></a></div>
 </div></section>
 
 <section class="alt" id="applications"><div class="wrap">
   <div class="sh"><span class="chip"><i data-i="zap"></i></span><div><div class="eyebrow">Downstream applications</div><h2>What it is for</h2></div></div>
   <div class="cards c4">
-    <div class="card"><span class="chip"><i data-i="glasses"></i></span><h3>Wearable assistants</h3><p>Check whether a model behind smart glasses can keep track of a cooking or household task as it unfolds.</p></div>
-    <div class="card"><span class="chip"><i data-i="bot"></i></span><h3>Embodied agents</h3><p>Spatial-memory skills ask where an object went and which way to turn to face something no longer in view.</p></div>
-    <div class="card"><span class="chip"><i data-i="pulse"></i></span><h3>Model diagnosis</h3><p>A per-skill difficulty limit shows where a model breaks: perception, grounding, memory or planning.</p></div>
-    <div class="card"><span class="chip"><i data-i="loop"></i></span><h3>Training signal</h3><p>Level 4 scores can reward an agent that learns what to look at and what to remember. This is planned work.</p></div>
-  </div>
-</div></section>
-
-<section id="explore"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="grid"></i></span><div><div class="eyebrow">Explore</div><h2>Where to go next</h2></div></div>
-  <div class="cards c5">
-    <a class="card" href="tasks.html"><span class="chip"><i data-i="database"></i></span><h3>Data</h3><p>The 20 tasks, their sub-goals and the 24 skills.</p><span class="go">Open <i data-i="arrow"></i></span></a>
-    <a class="card" href="results.html"><span class="chip"><i data-i="chart"></i></span><h3>Results</h3><p>Scores by level, the memory test and repeatability.</p><span class="go">Open <i data-i="arrow"></i></span></a>
-    <a class="card" href="challenge.html"><span class="chip"><i data-i="award"></i></span><h3>Challenge</h3><p>The leaderboard and how to enter your model.</p><span class="go">Open <i data-i="arrow"></i></span></a>
-    <a class="card" href="pipeline.html"><span class="chip"><i data-i="flow"></i></span><h3>Pipeline</h3><p>How a recording becomes an exam, with commands and cost.</p><span class="go">Open <i data-i="arrow"></i></span></a>
-    <a class="card" href="contribute.html"><span class="chip"><i data-i="upload"></i></span><h3>Contribute</h3><p>Bring a task or a model. You choose the license.</p><span class="go">Open <i data-i="arrow"></i></span></a>
+    <div class="card"><span class="chip"><i data-i="glasses"></i></span><h3>Wearable assistants</h3></div>
+    <div class="card"><span class="chip"><i data-i="bot"></i></span><h3>Embodied agents</h3></div>
+    <div class="card"><span class="chip"><i data-i="pulse"></i></span><h3>Model diagnosis</h3></div>
+    <div class="card"><span class="chip"><i data-i="loop"></i></span><h3>Training signal</h3></div>
   </div>
 </div></section>
 
@@ -103,7 +77,7 @@
 <script>
 (async()=>{const D=await ST.loadData(); const P=D.pyramid, ic=ST.ic;
   const hd=P.find(p=>p.model==="Gemini 4"&&p.dataset==="HD-EPIC");
-  $("#f1").innerHTML=`Not far. Every model drops steeply from level 1 to level 4. The best one, Gemini 4, goes from <b>${hd.L1.toFixed(2)}</b> to <b>${hd.L4.toFixed(2)}</b> mastery on HD-EPIC.`;
+  $("#f1").innerHTML=`Not far. Gemini 4 falls from <b>${hd.L1.toFixed(2)}</b> at level 1 to <b>${hd.L4.toFixed(2)}</b> at level 4.`;
   $("#kpi").innerHTML=[["flag",D.size.hd_tasks+D.size.aea_tasks,"tasks"],["check",D.size.subgoals_hd+D.size.subgoals_aea,"sub-goals"],["grid",D.size.skills,"skills"],["layers",D.size.levels,"levels"],["help",D.scored_items_rep1.toLocaleString(),"questions"],["bot",D.size.models,"models"]].map(k=>`<div><span class="chip sm">${ic(k[0])}</span><div><b>${k[1]}</b><span>${k[2]}</span></div></div>`).join("");
   $("#pyrHD").innerHTML=ST.pyramidBars(P,"HD-EPIC"); $("#pyrAEA").innerHTML=ST.pyramidBars(P,"AEA");
 })();
