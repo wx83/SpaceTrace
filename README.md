@@ -6,6 +6,7 @@ Pure static HTML + CSS + JS. Every number comes from `data/site.json`.
 - `index.html`: hero, then Vision (with the definition of goal-oriented evaluation and key terms), Research questions, Highlights, Downstream applications, Explore.
 - `tasks.html` (nav label **Data**): task tables, question counts, skill definitions, and the **Contribute data** window.
 - `results.html`: scores, one block per level (staircase, memory, planning), skill groups, repeatability, a full example.
+- `challenge.html`: leaderboard (Overall / per-dataset tabs, sortable, from `data/site.json`), tracks, how to enter, rules, timeline.
 - `pipeline.html`, `contribute.html`, `faq.html`, `team.html`, `agreement.html`, `blog/introducing-spacetrace.html`.
 - Every page starts with a page head and an **Overview** box (`.ov`) that links to its sections.
 - `js/site.js`: injects the nav and footer (`#nav`, `#foot`), renders icons (`<i data-i="name"></i>`, set `IC`), opens the contribute window

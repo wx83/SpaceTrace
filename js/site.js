@@ -51,7 +51,7 @@ const IC={
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.target}</svg>`;
 function icons(root){(root||document).querySelectorAll("i[data-i]").forEach(e=>{e.outerHTML=ic(e.dataset.i);});}
 /* ---- nav and footer, the same on every page */
-const NAV=[["index.html","Home"],["tasks.html","Data"],["results.html","Results"],["pipeline.html","Pipeline"],["contribute.html","Contribute"],["blog/introducing-spacetrace.html","Blog"],["team.html","Team"],["faq.html","FAQ"]];
+const NAV=[["index.html","Home"],["tasks.html","Data"],["results.html","Results"],["challenge.html","Challenge"],["pipeline.html","Pipeline"],["contribute.html","Contribute"],["blog/introducing-spacetrace.html","Blog"],["team.html","Team"],["faq.html","FAQ"]];
 function chrome(){
   const b=BASE(), path=location.pathname, here=/\/$/.test(path)?"index.html":NAV.map(n=>n[0]).find(h=>path.endsWith("/"+h))||(path.endsWith("agreement.html")?"contribute.html":"");
   const n=$("#nav"); if(n) n.innerHTML=`<div class="nav"><div class="wrap"><a class="brand" href="${b}index.html"><span class="chip dark">${ic("layers")}</span>SpaceTRACE<small>PREVIEW</small></a><button class="menu" aria-label="Menu">Menu</button><nav>${NAV.map(([h,t])=>`<a href="${b}${h}"${h===here?' class="on"':""}>${t}</a>`).join("")}<a class="gh" href="${REPO}">GitHub ${ic("ext")}</a></nav></div></div>`;
