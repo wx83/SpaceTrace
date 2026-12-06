@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SpaceTRACE</title>
-<meta name="description" content="SpaceTRACE: a goal-oriented audio-visual exam for multimodal models that act as assistants. Four levels from frame perception to goal-conditioned planning, generated adaptively per model.">
+<meta name="description" content="SpaceTRACE: a multimodal exam. It tests how a model uses different sensor inputs to understand the world and interact with it to complete a goal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css"></head>
 <body data-base="">
 <div id="nav"></div>
 
 <section class="hero"><div class="wrap">
-  <div><span class="tag"><i data-i="layers"></i> Goal-oriented audio-visual exam</span>
-    <h1>Can a model follow <span>the goal</span>, not just the clip?</h1>
-    <p>SpaceTRACE examines multimodal models the way an assistant is used: one real task, one goal, and questions only about what that goal needs.</p>
+  <div><span class="tag"><i data-i="layers"></i> A goal-oriented multimodal exam</span>
+    <h1>Can a model <span>sense, understand and act</span> to reach a goal?</h1>
+    <p>SpaceTRACE is a multimodal exam. It tests how a model uses different sensor inputs to understand the world and interact with it to complete its goal.</p>
     <div class="cta"><a class="btn pri" href="results.html"><i data-i="chart"></i> See the results</a><a class="btn" href="tasks.html"><i data-i="database"></i> Explore the data</a><a class="btn" href="#" data-contrib><i data-i="upload"></i> Contribute data</a></div></div>
   <svg class="pyr" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-level pyramid: frame perception, event grounding, cross-event reasoning, goal-conditioned planning">
     <polygon points="230,30 300,120 160,120" fill="#1e3f73"/><polygon points="160,120 300,120 345,190 115,190" fill="#2b5aa0"/><polygon points="115,190 345,190 395,260 65,260" fill="#6f9fd3"/><polygon points="65,260 395,260 440,320 20,320" fill="#a9c7e9"/>
@@ -19,21 +19,28 @@
 </div></section>
 
 <section class="ov"><div class="wrap"><div class="ovbox"><div class="ovh"><i data-i="list"></i> Overview</div><div class="ovg">
-  <a href="#vision"><span class="chip sm"><i data-i="compass"></i></span><div><b>Vision</b><span>What we think an assistant should be tested on, and the definition we use.</span></div></a>
+  <a href="#vision"><span class="chip sm"><i data-i="compass"></i></span><div><b>Vision</b><span>From sensor input to a completed goal, and the definition we use.</span></div></a>
   <a href="#questions"><span class="chip sm"><i data-i="help"></i></span><div><b>Research questions</b><span>Three questions the benchmark is built to answer.</span></div></a>
   <a href="#highlights"><span class="chip sm"><i data-i="star"></i></span><div><b>Highlights</b><span>Size, scores and the design choices that matter.</span></div></a>
   <a href="#applications"><span class="chip sm"><i data-i="zap"></i></span><div><b>Applications</b><span>What the scores and the data can be used for.</span></div></a>
 </div></div></div></section>
 
 <section id="vision"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="compass"></i></span><div><div class="eyebrow">Vision</div><h2>Test an assistant on what the goal needs</h2></div></div>
+  <div class="sh"><span class="chip"><i data-i="compass"></i></span><div><div class="eyebrow">Vision</div><h2>From sensor input to a completed goal</h2><p class="lede">A model that helps in the real world has to do three things with what its sensors give it. We want one exam that tests all three, in order, on the same task.</p></div></div>
+  <div class="cards" style="margin-bottom:22px">
+    <div class="card"><span class="chip"><i data-i="eye"></i></span><div class="k">1 · Sense</div><h3>Use every sensor</h3><p>Camera and microphones today, and the design extends to other sensors. Some questions can be answered from sound only, some from the picture only, some need both.</p></div>
+    <div class="card"><span class="chip"><i data-i="globe"></i></span><div class="k">2 · Understand the world</div><h3>Build a picture of what is going on</h3><p>What happened and when, where things are now, what state they are in, including things that are no longer in view.</p></div>
+    <div class="card"><span class="chip"><i data-i="target"></i></span><div class="k">3 · Interact to reach the goal</div><h3>Decide what to do</h3><p>Which way to turn, where to reach, which step is still missing before the goal is complete.</p></div>
+  </div>
   <div class="two">
-    <div><p class="lede" style="margin-bottom:14px">A kitchen assistant is useful only if it tracks what matters for the person's goal. It has to notice that the mushrooms were weighed before they were washed, hear the tap being turned on, and know where the chopped vegetables went after it stopped looking.</p>
-      <p style="color:var(--mut)">Most egocentric benchmarks ask isolated questions about whatever a clip contains. We want an exam that starts from the goal: perceive, ground and reason about the events the goal requires, then work out what must have happened to make progress.</p></div>
-    <div class="def"><div class="k">Definition</div><h3>Goal-oriented evaluation</h3><p>An evaluation is goal-oriented when all three hold.</p>
-      <ul><li><span class="chip sm"><i data-i="flag"></i></span><div><b>The goal decides what is asked.</b><span>Only events that a sub-goal must produce are examined.</span></div></li>
+    <div><p style="color:var(--mut)">A kitchen assistant shows why all three matter. It has to hear the tap being turned on, notice that the mushrooms were weighed before they were washed, know where the chopped vegetables went after it stopped looking, and then say what must happen next.</p>
+      <p style="color:var(--mut)">Most benchmarks test one sensor or one isolated question at a time. SpaceTRACE starts from the goal and follows one task from raw sensor input to a decision.</p>
+      <p class="note">In this preview the model's inputs are egocentric video and audio. Head trajectory and 3D object positions are used as ground truth. Interaction is tested as decisions about the next step, not yet as actions carried out in the world.</p></div>
+    <div class="def"><div class="k">Definition</div><h3>Goal-oriented multimodal exam</h3><p>An exam is goal-oriented and multimodal when all four hold.</p>
+      <ul><li><span class="chip sm"><i data-i="sound"></i></span><div><b>Every sensor is tested.</b><span>Each one alone and in combination, so we know which input the model really uses.</span></div></li>
+      <li><span class="chip sm"><i data-i="flag"></i></span><div><b>The goal decides what is asked.</b><span>Only events that a step of the goal must produce are examined.</span></div></li>
       <li><span class="chip sm"><i data-i="history"></i></span><div><b>The model is examined in role.</b><span>It follows one task, and its own earlier answers become its memory.</span></div></li>
-      <li><span class="chip sm"><i data-i="target"></i></span><div><b>The hierarchy ends in a decision.</b><span>The top level asks which steps are missing between two observed moments.</span></div></li></ul></div>
+      <li><span class="chip sm"><i data-i="target"></i></span><div><b>It ends in a decision.</b><span>The top level asks which steps are still missing to reach the goal.</span></div></li></ul></div>
   </div>
   <div class="terms">
     <div class="term"><span class="chip sm"><i data-i="flag"></i></span><div><b>Task and sub-goal</b><span>A task is one goal over one recording. Sub-goals are its ordered steps, checked by a person.</span></div></div>
@@ -48,7 +55,7 @@
 <section class="alt" id="questions"><div class="wrap">
   <div class="sh"><span class="chip"><i data-i="help"></i></span><div><div class="eyebrow">Research questions</div><h2>Three questions the benchmark answers</h2></div></div>
   <div class="cards">
-    <div class="card"><div class="k">RQ1 · Capability</div><h3>How far up the pyramid can a model follow a goal?</h3><p>From one frame, to one event, to several events, to the whole goal.</p><div class="find" id="f1"></div></div>
+    <div class="card"><div class="k">RQ1 · Capability</div><h3>How far can a model get from sensor input to a goal?</h3><p>From sensing one frame, to understanding events, to deciding the missing steps.</p><div class="find" id="f1"></div></div>
     <div class="card"><div class="k">RQ2 · Memory</div><h3>Does the model's own memory help it reason across events?</h3><p>The same questions are replayed with no history, its own, a verified one and a wrong one.</p><div class="find">History helps a few skills a lot and most skills little. A verified history rarely beats the model's own, so the limit is what it perceived earlier.</div></div>
     <div class="card"><div class="k">RQ3 · Fairness</div><h3>Does the exam have to be built per model?</h3><p>Every model gets questions at its own level, checked blind on that same model.</p><div class="find">Yes. How many questions can be guessed without the video depends on the model, so one shared question set would favour the strongest language model.</div></div>
   </div>
@@ -63,7 +70,7 @@
     <ul class="ticks">
       <li><span class="chip sm"><i data-i="stairs"></i></span><div><b>Adaptive per model</b><span>A staircase per skill spends questions near each model's limit and returns a difficulty tier, not an accuracy.</span></div></li>
       <li><span class="chip sm"><i data-i="eye"></i></span><div><b>No guessable questions</b><span>Anything a model answers without the video is removed for that model.</span></div></li>
-      <li><span class="chip sm"><i data-i="sound"></i></span><div><b>Audio matters</b><span>Sounds are cues inside the task: a tap, a scale beep, a zip. Some questions are sound only.</span></div></li>
+      <li><span class="chip sm"><i data-i="sound"></i></span><div><b>Each sensor on its own</b><span>Questions come as picture only, sound only, or both. Sounds are cues inside the task: a tap, a scale beep, a zip.</span></div></li>
       <li><span class="chip sm"><i data-i="shield"></i></span><div><b>Checked by people</b><span>Sub-goals are reviewed by hand. Annotators confirmed 77.4% of the audited reference answers.</span></div></li>
       <li><span class="chip sm"><i data-i="loop"></i></span><div><b>Repeatable</b><span>Three independent repetitions. On HD-EPIC the pyramid score varies by at most 0.09.</span></div></li>
     </ul>
