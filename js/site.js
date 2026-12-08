@@ -1,8 +1,3 @@
-/* SpaceTRACE index: shared chrome (nav, footer, icons, contribute window) and SVG charts. Numbers come from data/site.json (build_data.py). */
-const $=s=>document.querySelector(s); const MODELS=["Gemini 4","Qwen3-Omni","AV-Flamingo"]; const MC={"Gemini 4":"#3B6FB6","Qwen3-Omni":"#8A64B5","AV-Flamingo":"#459678"};
-const LC={L1:"#b9add3",L2:"#9484bd",L3:"#6a559f",L4:"#3d2670"}; const fmt=(v,d=1)=>v==null?"–":(+v).toFixed(d);
-const BASE=()=>document.body.dataset.base||""; const REPO="https://github.com/wx83/SpaceTrace"; const ISSUE=REPO+"/issues/new?template=task-proposal.yml";
-/* ---- icons: 24 px grid, stroke only. Use <i data-i="name"></i> in HTML or ic("name") in JS. */
 const IC={
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -46,88 +41,126 @@ const IC={
  kitchen:'<path d="M6 3v8"/><path d="M4 3v4a2 2 0 0 0 4 0V3"/><path d="M6 11v10"/><path d="M17 3c-2 1-3 3.5-3 6s1 3 3 3v9"/>',
  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
  scale:'<path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0z"/>',
- award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/>'
+ award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/>',
+ quote:'<path d="M5 17c0-5 1.5-8 5-10"/><path d="M14 17c0-5 1.5-8 5-10"/><circle cx="6.5" cy="16.5" r="2"/><circle cx="15.5" cy="16.5" r="2"/>',
+ building:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ route:'<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6.5"/>',
+ text:'<path d="M4 6h16"/><path d="M4 11h16"/><path d="M4 16h10"/>',
+ hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M11 10V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7s-5-2-6.500-5L3 13.500a1.500 1.500 0 0 1 2.600-1.500L8 14"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>'
 };
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.target}</svg>`;
-function icons(root){(root||document).querySelectorAll("i[data-i]").forEach(e=>{e.outerHTML=ic(e.dataset.i);});}
-/* ---- nav and footer, the same on every page */
-const NAV=[["index.html","Home"],["tasks.html","Data"],["results.html","Results"],["challenge.html","Challenge"],["pipeline.html","Pipeline"],["contribute.html","Contribute"],["blog/introducing-spacetrace.html","Blog"],["team.html","Team"],["faq.html","FAQ"]];
-function chrome(){
-  const b=BASE(), path=location.pathname, here=/\/$/.test(path)?"index.html":NAV.map(n=>n[0]).find(h=>path.endsWith("/"+h))||(path.endsWith("agreement.html")?"contribute.html":"");
-  const n=$("#nav"); if(n) n.innerHTML=`<div class="nav"><div class="wrap"><a class="brand" href="${b}index.html"><span class="chip dark">${ic("layers")}</span>SpaceTRACE<small>PREVIEW</small></a><button class="menu" aria-label="Menu">Menu</button><nav>${NAV.map(([h,t])=>`<a href="${b}${h}"${h===here?' class="on"':""}>${t}</a>`).join("")}<a class="gh" href="${REPO}">GitHub ${ic("ext")}</a></nav></div></div>`;
-  const f=$("#foot"); if(f) f.innerHTML=`<footer><div class="wrap"><div><div class="brand"><span class="chip dark">${ic("layers")}</span>SpaceTRACE</div><p style="margin-top:10px">A multimodal exam: how a model uses different sensor inputs to understand the world and interact with it to complete a goal. Built on HD-EPIC and Aria Everyday Activities. Numbers are generated from the v35_final result files.</p><p>© 2026 SpaceTRACE · Preview v0.1 · <span class="ph">[placeholder: license, venue]</span></p></div>
-<div><h5>Site</h5>${NAV.map(([h,t])=>`<a href="${b}${h}">${t}</a>`).join("")}</div>
-<div><h5>Project</h5><a href="${REPO}">GitHub</a><a href="${b}agreement.html">Contributor Agreement</a><a href="#">Dataset on Hugging Face [placeholder]</a><a href="#">Paper [placeholder]</a><a href="https://hd-epic.github.io/">HD-EPIC</a><a href="https://www.projectaria.com/datasets/aea/">Aria Everyday Activities</a></div></div></footer>`;
-  const m=$(".menu"); if(m) m.onclick=()=>$(".nav nav").classList.toggle("open");
-}
-/* ---- contribute window: collects the basics, then opens the GitHub proposal form prefilled. Nothing is sent from this page. */
-const SRC_OPTS=["HD-EPIC (new recipe step)","Aria Everyday Activities (new clip)","My own recording (PATH A)","Other public dataset"];
-const LIC_OPTS=["CC BY 4.0 (anyone, any purpose, attribution)","CC BY-SA 4.0 (attribution, share-alike)","CC BY-NC 4.0 (non-commercial; matches HD-EPIC / AEA)","CC BY-NC-SA 4.0 (non-commercial, share-alike)","Same as the upstream dataset","Research-only, custom: items and timestamps only, no clip hosting"];
-const PART_OPTS=["P0 · Evaluate only: scores and traces published; recording, clips, items and references stay private","P1 · Held-out benchmark: items and references available to developers on request, no-training clause; clips stay private","P2 · Public benchmark: clips, items and references in the public release under my license; evaluation only","P3 · Open data: public release, and the Project may use the task in training / fine-tuning splits"];
-function proposalUrl(v){const q=new URLSearchParams(); q.set("template","task-proposal.yml"); if(v.goal) q.set("title","[Task] "+v.goal.slice(0,70)); ["contributor","source","data_license","participation","goal","recording"].forEach(k=>{if(v[k]) q.set(k,v[k]);}); return REPO+"/issues/new?"+q.toString();}
-function contribWindow(){
-  if($("#cwin")) return $("#cwin"); const d=document.createElement("dialog"); d.id="cwin"; d.className="win"; const opt=a=>a.map(o=>`<option>${o}</option>`).join("");
-  d.innerHTML=`<div class="wh"><span class="chip">${ic("upload")}</span><h3>Contribute your data</h3><button class="x" type="button" aria-label="Close">${ic("x")}</button></div>
-<form><div class="steps3"><span class="on">${ic("pen")} 1 · Describe it here</span><span>${ic("shield")} 2 · Sign the agreement on GitHub</span><span>${ic("users")} 3 · We review together</span></div>
-<label>Data source<select name="source">${opt(SRC_OPTS)}</select></label>
-<label>Goal of the task <small>one sentence, the official task text if there is one</small><textarea name="goal" placeholder="e.g. Peel carrots and add chicken stock to the pan" required></textarea></label>
-<label>Recording and span <small>dataset id, clip name or link, start and end time</small><input name="recording" placeholder="e.g. P01-20240202-110250, 03:10 to 10:02"></label>
-<label>Data license you choose<select name="data_license">${LIC_OPTS.map(o=>`<option${/^Same as/.test(o)?" selected":""}>${o}</option>`).join("")}</select></label>
-<label>How far your data takes part<select name="participation">${opt(PART_OPTS)}</select></label>
-<label>Your name and affiliation<input name="contributor" placeholder="Name, institution"></label>
-<p class="fine">Nothing is uploaded from this page. The button opens the proposal form on GitHub with these answers filled in. There you confirm the <a href="${BASE()}agreement.html">Contributor Agreement</a> and submit. The default participation level keeps your recording private.</p>
-<div class="cta" style="margin-top:4px"><button class="btn pri" type="submit">Continue on GitHub ${ic("ext")}</button><a class="btn" href="${BASE()}contribute.html">How contributing works</a></div></form>`;
-  document.body.appendChild(d); d.querySelector(".x").onclick=()=>d.close(); d.addEventListener("click",e=>{if(e.target===d) d.close();});
-  d.querySelector("form").addEventListener("submit",e=>{e.preventDefault(); const v=Object.fromEntries(new FormData(e.target).entries()); window.open(proposalUrl(v),"_blank","noopener");});
-  return d;
-}
-function wire(){document.querySelectorAll("[data-contrib]").forEach(b=>{b.addEventListener("click",e=>{e.preventDefault(); const d=contribWindow(); d.showModal?d.showModal():(location.href=ISSUE);});});}
-document.addEventListener("DOMContentLoaded",()=>{chrome(); icons(); wire(); if(location.hash==="#contribute-window"&&$("[data-contrib]")) $("[data-contrib]").click();});
-async function loadData(){const base=document.body.dataset.base||""; return fetch(base+"data/site.json").then(r=>r.json());}
-/* ---- svg helpers */
-const svgOpen=(w,h)=>`<svg class="chart" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
-const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||11}" fill="${o.fill||"var(--mut)"}" text-anchor="${o.a||"start"}" font-weight="${o.fw||400}" dominant-baseline="${o.db||"auto"}">${s}</text>`;
-/* staircase: x = attempt order, y = tier */
-function staircase(tr){
-  const W=560,H=250,L=56,R=16,T=18,B=46; const A=tr.attempts; const xs=i=>L+(W-L-R)*(i+0.5)/A.length, ys=t=>T+(H-T-B)*(4-t)/3;
-  let s=svgOpen(W,H);
-  for(let t=1;t<=4;t++) s+=`<line x1="${L}" x2="${W-R}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--line)"/>`+txt(L-8,ys(t)+4,"T"+t,{a:"end",fw:600});
-  s+=`<line x1="${L}" x2="${W-R}" y1="${ys(tr.boundary)}" y2="${ys(tr.boundary)}" stroke="var(--acc)" stroke-dasharray="5 4"/>`+txt(W-R,ys(tr.boundary)-6,`boundary = T${tr.boundary}`,{a:"end",fill:"var(--acc)",fw:600});
-  const sc=A.filter(a=>a.scored); let path="";
-  sc.forEach((a,k)=>{const i=A.indexOf(a); path+=(k?"L":"M")+xs(i)+" "+ys(a.tier)+" ";}); s+=`<path d="${path}" fill="none" stroke="var(--fg)" stroke-width="1.5" opacity=".5"/>`;
-  A.forEach((a,i)=>{const x=xs(i),y=ys(a.tier);
-    if(!a.scored) s+=`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--mut)" stroke-dasharray="2 2"/>`+txt(x,y-12,"void",{a:"middle",fs:9.5});
-    else if(a.verdict==="correct") s+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--ok)"/>`;
-    else s+=`<line x1="${x-6}" x2="${x+6}" y1="${y-6}" y2="${y+6}" stroke="var(--bad)" stroke-width="2.5"/><line x1="${x-6}" x2="${x+6}" y1="${y+6}" y2="${y-6}" stroke="var(--bad)" stroke-width="2.5"/>`;
-    s+=txt(x,H-B+16,"Q"+(i+1),{a:"middle",fs:10.5,fw:600})+txt(x,H-B+30,"turn "+a.turn,{a:"middle",fs:9.5});});
-  s+=txt(L,H-4,"● correct   ✕ wrong   ◌ voided by the blind test (re-asked once at the same tier, does not move the staircase)",{fs:10.5});
-  return s+"</svg>";
-}
-/* grouped bars: rows = models, groups = conditions */
-function groupedBars(rows,conds,opts={}){
-  const W=560,H=240,L=44,R=12,T=22,B=58; const n=rows.length,m=conds.length; const gw=(W-L-R)/n, bw=Math.min(26,(gw-18)/m); const ymax=opts.ymax||100; const ys=v=>T+(H-T-B)*(1-v/ymax);
-  const CC=opts.colors||["#cfcdd6","#4b2e83","#2e7d4f","#b4382f"]; let s=svgOpen(W,H);
-  for(let v=0;v<=ymax;v+=opts.step||25) s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/>`+txt(L-6,ys(v)+4,v,{a:"end",fs:10});
-  rows.forEach((r,i)=>{const x0=L+gw*i+(gw-bw*m)/2; conds.forEach((c,j)=>{const v=r[c.key]; if(v==null)return; const x=x0+bw*j; s+=`<rect x="${x}" y="${ys(v)}" width="${bw-3}" height="${ys(0)-ys(v)}" fill="${CC[j]}" rx="2"/>`+txt(x+(bw-3)/2,ys(v)-4,fmt(v,opts.d==null?0:opts.d),{a:"middle",fs:9.5});});
-    s+=txt(L+gw*i+gw/2,H-B+18,r.label,{a:"middle",fs:11,fw:600,fill:"var(--fg)"}); if(r.sub) s+=txt(L+gw*i+gw/2,H-B+32,r.sub,{a:"middle",fs:10});});
-  conds.forEach((c,j)=>{const x=L+j*118; s+=`<rect x="${x}" y="${H-14}" width="11" height="11" fill="${CC[j]}" rx="2"/>`+txt(x+16,H-5,c.label,{fs:10.5});});
-  return s+"</svg>";
-}
-/* dots with error bars: value ± sd */
-function dotsErr(rows,opts={}){
-  const W=560,H=250,L=44,R=12,T=18,B=54; const n=rows.length; const gw=(W-L-R)/n; const ymax=opts.ymax||100; const ys=v=>T+(H-T-B)*(1-v/ymax); let s=svgOpen(W,H);
-  for(let v=0;v<=ymax;v+=opts.step||25) s+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/>`+txt(L-6,ys(v)+4,v,{a:"end",fs:10});
-  rows.forEach((r,i)=>{const x=L+gw*i+gw/2; const [v,sd]=r.v; const c=MC[r.model]; s+=`<line x1="${x}" x2="${x}" y1="${ys(v-sd)}" y2="${ys(v+sd)}" stroke="${c}" stroke-width="2"/><line x1="${x-7}" x2="${x+7}" y1="${ys(v-sd)}" y2="${ys(v-sd)}" stroke="${c}" stroke-width="2"/><line x1="${x-7}" x2="${x+7}" y1="${ys(v+sd)}" y2="${ys(v+sd)}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${ys(v)}" r="6" fill="${c}"/>`+txt(x,ys(v+sd)-7,`${fmt(v)} ± ${fmt(sd)}`,{a:"middle",fs:9.5});
-    s+=txt(x,H-B+18,r.model,{a:"middle",fs:10.5,fw:600,fill:"var(--fg)"})+txt(x,H-B+32,r.dataset,{a:"middle",fs:10});});
-  return s+"</svg>";
-}
-/* stacked pyramid bars per model */
-function pyramidBars(P,ds){
-  const rows=P.filter(p=>p.dataset===ds); const W=560,H=150,L=100,R=70,T=14,rh=34; let s=svgOpen(W,T+rows.length*(rh+10)+10); const xs=v=>L+(W-L-R)*v/2;
-  rows.forEach((r,i)=>{const y=T+i*(rh+10); let x=L; ["L1","L2","L3","L4"].forEach(k=>{const w=xs(r[k])-L; s+=`<rect x="${x}" y="${y}" width="${w}" height="${rh}" fill="${LC[k]}"/>`; if(w>24) s+=txt(x+w/2,y+rh/2+4,r[k].toFixed(2),{a:"middle",fs:10,fill:"#fff",fw:600}); x+=w;});
-    s+=txt(L-8,y+rh/2+4,r.model,{a:"end",fs:12,fw:600,fill:"var(--fg)"})+txt(x+8,y+rh/2+4,"Σ "+r.pyramid.toFixed(2),{fs:12.5,fw:700,fill:"var(--acc2)"});});
-  for(let v=0;v<=2;v+=0.5) s+=txt(xs(v),T+rows.length*(rh+10)+6,v.toFixed(1),{a:"middle",fs:9.5});
-  return s+"</svg>";
+const MODELS=["Gemini 4","Qwen3-Omni","AV-Flamingo"], MC={"Gemini 4":"#3B6FB6","Qwen3-Omni":"#8A64B5","AV-Flamingo":"#459678"};
+const LV=["L1","L2","L3","L4"], LN={L1:"Frame Perception",L2:"Event Grounding",L3:"Cross-event Reasoning",L4:"Planning"}, LC={L1:"#a394c9",L2:"#806cb4",L3:"#5e4699",L4:"#3d2670"};
+const GLANCE="https://witneyww-spacetrace-qa-glance.static.hf.space/";
+const nice=s=>s.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+const ease=t=>1-Math.pow(1-t,3);
+function tween(ms,fn,done){const t0=performance.now(); (function f(t){const k=Math.min(1,(t-t0)/ms); fn(ease(k)); if(k<1) requestAnimationFrame(f); else done&&done();})(t0);}
+function onSee(el,fn,th){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect(); fn();}}),{threshold:th||.25}); o.observe(el);}
+
+/* ---------- nav: icons jump to sections */
+const NAV=[["top","layers","Pyramid"],["partners","building","Partners"],["data","database","Data"],["results","stairs","Results"],["pipeline","flow","Pipeline"],["leaderboard","award","Leaderboard"],["cite","quote","Cite"]];
+function nav(){
+  $("#nav").innerHTML=`<div class="wrap"><a class="brand" href="#top"><span class="mark">${ic("layers")}</span>SpaceTRACE</a><nav>${NAV.map(n=>`<a href="#${n[0]}" data-s="${n[0]}" title="${n[2]}">${ic(n[1])}<span>${n[2]}</span></a>`).join("")}</nav></div>`;
+  const links=$$("#nav nav a"); const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));}),{rootMargin:"-45% 0px -50% 0px"});
+  NAV.forEach(n=>{const s=document.getElementById(n[0]); s&&spy.observe(s);});
 }
 
-window.ST={loadData,staircase,groupedBars,dotsErr,pyramidBars,MODELS,MC,fmt,ic,icons,proposalUrl,contribWindow,ISSUE,REPO};
+/* ---------- hero pyramid: 4 levels, 4 tiers inside each, filled to a model's mastery */
+const PY={cx:500,top:20,base:440,hw:300,gap:8,tg:3};
+function pyramid(D){
+  const {cx,top,base,hw,gap,tg}=PY, H=base-top, bh=(H-3*gap)/4, th=(bh-3*tg)/4, w=y=>hw*(y-top)/H; let s="",defs="";
+  LV.forEach((L,li)=>{const yb=base-li*(bh+gap), ymid=yb-bh/2; let g="";
+    for(let t=0;t<4;t++){const y1=yb-t*(th+tg), y0=y1-th, id=`c${li}${t}`; const pts=`${cx-w(y0)},${y0} ${cx+w(y0)},${y0} ${cx+w(y1)},${y1} ${cx-w(y1)},${y1}`;
+      defs+=`<clipPath id="${id}"><rect x="${cx-w(y1)}" y="${y0-1}" width="0" height="${th+2}" data-full="${2*w(y1)}"/></clipPath>`;
+      const lab=2*w((y0+y1)/2)>70?`T${t+1}`:"";
+      g+=`<g class="tier" style="--d:${(li*4+t)*45}ms"><polygon points="${pts}" fill="#ebe7f3"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl">${lab}</text>`:""}<g clip-path="url(#${id})"><polygon points="${pts}" fill="${LC[L]}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl w">${lab}</text>`:""}</g></g>`;}
+    s+=`<g class="lvl" data-l="${L}">${g}<rect x="${cx-w(yb)}" y="${yb-bh}" width="${2*w(yb)}" height="${bh}" fill="transparent"/>
+      <text x="${cx-w(ymid)-26}" y="${ymid-2}" class="ll">${L}</text><text x="${cx-w(ymid)-26}" y="${ymid+17}" class="ln">${LN[L]}</text>
+      <text x="${cx+w(ymid)+26}" y="${ymid+8}" class="lv" id="pv${li}">0.00</text></g>`;});
+  $("#pyr").innerHTML=`<svg viewBox="${innerWidth<620?"150 0 710 460":"0 0 1000 460"}" role="img" aria-label="SpaceTRACE pyramid: four levels, four difficulty tiers inside each"><defs>${defs}</defs>${s}</svg>`;
+  const cur=[0,0,0,0]; let ds="HD-EPIC", m=MODELS[0], auto=true, timer;
+  function set(){const p=D.pyramid.find(x=>x.model===m&&x.dataset===ds); const from=[...cur], to=LV.map(L=>p[L]);
+    LV.forEach((L,li)=>setTimeout(()=>tween(900,k=>{const v=cur[li]=from[li]+(to[li]-from[li])*k; $("#pv"+li).textContent=v.toFixed(2);
+      for(let t=0;t<4;t++){const r=$(`#c${li}${t} rect`); r.setAttribute("width",Math.max(0,Math.min(1,v*4-t))*r.dataset.full);}}),li*260));
+    $("#psum").innerHTML=`<b style="color:${MC[m]}">${m}</b> on ${ds} · pyramid score <b>${p.pyramid.toFixed(2)}</b> / 4`;
+    $$("#pm button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); $$("#pd button").forEach(b=>b.classList.toggle("on",b.dataset.d===ds));}
+  $("#pm").innerHTML=MODELS.map(x=>`<button data-m="${x}"><i style="background:${MC[x]}"></i>${x}</button>`).join("");
+  $("#pd").innerHTML=["HD-EPIC","AEA"].map(x=>`<button data-d="${x}">${x}</button>`).join("");
+  const stop=()=>{auto=false; clearInterval(timer);};
+  $$("#pm button").forEach(b=>b.onclick=()=>{stop(); m=b.dataset.m; set();}); $$("#pd button").forEach(b=>b.onclick=()=>{stop(); ds=b.dataset.d; set();});
+  const n={}; D.skills.forEach(k=>n[k.layer]=(n[k.layer]||0)+1);
+  $$("#pyr .lvl").forEach(g=>{g.onmouseenter=()=>{$("#phint").innerHTML=`<b>${g.dataset.l} · ${LN[g.dataset.l]}</b> ${n[g.dataset.l]} skill${n[g.dataset.l]>1?"s":""} · 4 tiers of difficulty`;}; g.onmouseleave=()=>{$("#phint").textContent="Each level holds 4 tiers of difficulty. The fill shows how far a model climbs.";};});
+  setTimeout(set,900); timer=setInterval(()=>{if(auto){m=MODELS[(MODELS.indexOf(m)+1)%MODELS.length]; set();}},4200);
+}
+
+/* ---------- partners and clip wall (marquees) */
+function partners(){const L=[["uw","University of Washington"],["stanford","Stanford University"],["apple","Apple"]]; const one=L.map(l=>`<span class="logo"><img src="assets/logos/${l[0]}.svg" alt="${l[1]}"><em>${l[1]}</em></span>`).join("");
+  $("#logos").innerHTML=`<div class="track">${one.repeat(8)}</div>`;}
+async function wall(){const C=await fetch("data/clips.json").then(r=>r.json()); const half=Math.ceil(C.length/2);
+  const row=(a,rev)=>{const one=a.map(c=>`<figure><video src="assets/clips/${c.f}" muted loop playsinline preload="none"></video><figcaption>${c.ds}</figcaption></figure>`).join(""); return `<div class="track${rev?" rev":""}">${one}${one}</div>`;};
+  $("#wall").innerHTML=row(C.slice(0,half))+row(C.slice(half),1);
+  onSee($("#wall"),()=>$$("#wall video").forEach(v=>{v.preload="auto"; v.play().catch(()=>{});}),.05);}
+function stats(D){const z=D.size; const S=[["flag",z.hd_tasks+z.aea_tasks,"tasks"],["check",z.subgoals_hd+z.subgoals_aea,"sub-goals"],["clock",Math.round(z.span_min_hd+z.span_min_aea),"minutes"],["hand",z.actions,"actions"],["sound",z.sounds,"sound events"],["help",D.scored_items_rep1,"questions"],["grid",z.skills,"skills"]];
+  $("#stats").innerHTML=S.map(s=>`<div>${ic(s[0])}<b data-n="${s[1]}">0</b><span>${s[2]}</span></div>`).join("");
+  onSee($("#stats"),()=>$$("#stats b").forEach(b=>tween(1400,k=>b.textContent=Math.round(b.dataset.n*k).toLocaleString())));}
+
+/* ---------- results: the exam of one task, replayed question by question */
+async function climb(){
+  const C=await fetch("data/climb.json").then(r=>r.json()); const W=1000,H=452,L=190,R=24,T=10,lh=100,lg=10; let m=MODELS[0], raf=0;
+  const laneY=li=>T+(3-li)*(lh+lg), ty=(li,t)=>laneY(li)+lh-16-(t-1)*(lh-32)/3;
+  $("#cm").innerHTML=MODELS.map(x=>`<button data-m="${x}"><i style="background:${MC[x]}"></i>${x}</button>`).join("")+`<button id="replay" class="ghost">${ic("loop")} Replay</button>`;
+  $("#ctask").innerHTML=`${ic("kitchen")} <b>${C.task}</b> · ${C.dataset} · “${C.goal}”`;
+  function run(){cancelAnimationFrame(raf); const A=C.models[m], N=A.length, nl=[0,0,0,0], kl=[0,0,0,0]; A.forEach(a=>nl[a[0]]++); const x=(li,k)=>L+(k+.5)*(W-L-R)/nl[li]; let s="";
+    LV.forEach((Lv,li)=>{const y=laneY(li); s+=`<rect x="${L-8}" y="${y}" width="${W-L-R+16}" height="${lh}" rx="10" fill="#f4f2f8"/>`;
+      for(let t=1;t<=4;t++) s+=`<line x1="${L}" x2="${W-R}" y1="${ty(li,t)}" y2="${ty(li,t)}" stroke="#dcd6ea" stroke-dasharray="2 5"/><text x="${L-16}" y="${ty(li,t)+3.5}" class="ct">T${t}</text>`;
+      s+=`<text x="8" y="${y+lh/2-2}" class="cl" fill="${LC[Lv]}">${Lv}</text><text x="8" y="${y+lh/2+15}" class="cn">${LN[Lv]}</text><g id="cd${li}"></g><path id="cp${li}" fill="none" stroke="${LC[Lv]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="ch${li}" r="6" fill="${LC[Lv]}" stroke="#fff" stroke-width="2" opacity="0"/>`;});
+    $("#climb").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Animated exam trace">${s}</svg>`;
+    const st=LV.map(()=>({sk:{},d:"",dots:""})), cnt=[0,0,0]; let i=0, acc=0; const per=N/(60*10);
+    $$("#cm button[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+    (function frame(){acc+=per; let last=null;
+      while(i<N&&acc>=1){acc--; const [li,sk,t,v]=A[i], S=st[li], px=x(li,kl[li]++); cnt[v===1?0:v===0?1:2]++;
+        if(v!==2){S.sk[sk]=t; } else if(!(sk in S.sk)) S.sk[sk]=t;
+        const vals=Object.values(S.sk), mean=vals.reduce((a,b)=>a+b,0)/vals.length, py=ty(li,mean);
+        S.d+=(S.d?`H${px.toFixed(1)}V${py.toFixed(1)}`:`M${px.toFixed(1)} ${py.toFixed(1)}`); S.x=px; S.y=py;
+        S.dots+=v===1?`<circle cx="${px.toFixed(1)}" cy="${ty(li,t)}" r="3.2" fill="${LC[LV[li]]}" opacity=".55"/>`:v===0?`<circle cx="${px.toFixed(1)}" cy="${ty(li,t)}" r="3" fill="#fff" stroke="#c0554d" stroke-width="1.6"/>`:`<circle cx="${px.toFixed(1)}" cy="${ty(li,t)}" r="2" fill="#b7b3c4" opacity=".7"/>`;
+        last=A[i]; i++;}
+      if(last){st.forEach((S,li)=>{if(S.d){$("#cp"+li).setAttribute("d",S.d); $("#cd"+li).innerHTML=S.dots; const h=$("#ch"+li); h.setAttribute("cx",S.x); h.setAttribute("cy",S.y); h.setAttribute("opacity",1);}});
+        $("#cstat").innerHTML=`<span class="q">Q <b>${i}</b> / ${N}</span><span class="ok">${ic("check")} ${cnt[0]}</span><span class="bad">${ic("x")} ${cnt[1]}</span><span class="vd">${ic("eye")} ${cnt[2]} voided</span><span class="now"><em style="background:${LC[LV[last[0]]]}">${LV[last[0]]}</em>${nice(C.skills[last[1]])} · T${last[2]}</span>`;}
+      if(i<N) raf=requestAnimationFrame(frame);})();}
+  $$("#cm button[data-m]").forEach(b=>b.onclick=()=>{m=b.dataset.m; run();}); $("#replay").onclick=run; onSee($("#climb"),run,.3);
+}
+
+/* ---------- pipeline: stages light up in turn */
+function pipeline(){
+  const P=(i,t)=>`<span class="pill">${ic(i)}${t}</span>`;
+  const S=[["Input","any recording",P("video","Video")+P("sound","Audio")+P("compass","Other sensors")+P("flag","Goal")],
+    ["Annotate","tools and models",P("text","Descriptions + time")+P("box","Object tracks")+P("route","SLAM · depth")+P("hand","Hand · body pose")+P("tag","Existing labels")],
+    ["Generate","questions by level",`<div class="mini">${LV.map((l,i)=>`<span style="background:${LC[l]};margin-left:${i*14}px">${l} · ${LN[l]}</span>`).join("")}</div>`+P("shield","Ground-truth labels")],
+    ["Evaluate","model under test",P("history","Memory")+P("video","Clip")+P("help","Question")+`<div class="mut">${ic("bot")}Model<span class="ans">${ic("check")}answer</span></div><div class="next">${ic("loop")}next level</div>`]];
+  $("#flow").innerHTML=S.map((s,i)=>`<div class="stage" data-i="${i}"><div class="sth"><span>${i+1}</span><div><b>${s[0]}</b><em>${s[1]}</em></div></div><div class="pills">${s[2]}</div></div>`+(i<3?`<div class="conn"><i></i><i></i><i></i></div>`:"")).join("");
+  let k=0; const tick=()=>{$$("#flow .stage").forEach((e,i)=>e.classList.toggle("on",i===k)); $$("#flow .conn").forEach((e,i)=>e.classList.toggle("on",i===k)); k=(k+1)%4;}; tick(); setInterval(tick,1700);
+}
+
+/* ---------- leaderboard */
+function board(D){
+  const DS=["HD-EPIC","AEA"], ACC={"Gemini 4":"API","Qwen3-Omni":"open weights","AV-Flamingo":"open weights"}; let view="Overall";
+  const row=m=>{const ps=(view==="Overall"?DS:[view]).map(d=>D.pyramid.find(p=>p.model===m&&p.dataset===d)); const lv=LV.map(L=>ps.reduce((s,p)=>s+p[L],0)/ps.length); return {m,lv,score:ps.reduce((s,p)=>s+p.pyramid,0)/ps.length};};
+  function draw(){const rows=MODELS.map(row).sort((a,b)=>b.score-a.score), max=2;
+    $("#lbt").innerHTML=["Overall",...DS].map(v=>`<button class="${v===view?"on":""}" data-v="${v}">${v}</button>`).join("");
+    $("#lb").innerHTML=rows.map((r,i)=>`<div class="lr${i?"":" top"}"><span class="rk">${i+1}</span><div class="nm"><b style="color:${MC[r.m]}">${r.m}</b><em>${ACC[r.m]}</em></div><div class="bar">${r.lv.map((v,j)=>`<i style="background:${LC[LV[j]]}" data-w="${100*v/max}" title="${LV[j]} ${v.toFixed(2)}"><s>${v>=.12?v.toFixed(2):""}</s></i>`).join("")}</div><span class="sc">${r.score.toFixed(2)}</span></div>`).join("");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#lb .bar i").forEach(e=>e.style.width=e.dataset.w+"%")));
+    $$("#lbt button").forEach(b=>b.onclick=()=>{view=b.dataset.v; draw();});}
+  $("#lbk").innerHTML=LV.map(l=>`<span><i style="background:${LC[l]}"></i>${l} ${LN[l]}</span>`).join(""); onSee($("#lb"),draw,.2);
+}
+
+function cite(){$("#copy").innerHTML=ic("copy")+" Copy"; $("#copy").onclick=()=>navigator.clipboard.writeText($("#bib").textContent).then(()=>{$("#copy").innerHTML=ic("check")+" Copied"; setTimeout(()=>$("#copy").innerHTML=ic("copy")+" Copy",1500);});}
+
+document.addEventListener("DOMContentLoaded",async()=>{
+  nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); cite();
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); rv.unobserve(e.target);}}),{threshold:.12}); $$(".rv").forEach(e=>rv.observe(e));
+  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); climb();
+});

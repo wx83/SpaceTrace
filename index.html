@@ -1,84 +1,69 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SpaceTRACE</title>
-<meta name="description" content="SpaceTRACE: a multimodal exam. It tests how a model uses different sensor inputs to understand the world and interact with it to complete a goal.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="SpaceTRACE: a goal-oriented multimodal exam. How far can a model climb from sensing to planning?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css"></head>
-<body data-base="">
-<div id="nav"></div>
+<body>
+<header id="nav"></header>
 
-<section class="hero"><div class="wrap">
-  <div><span class="tag"><i data-i="layers"></i> A goal-oriented multimodal exam</span>
-    <h1>Can a model <span>sense, understand and act</span> to reach a goal?</h1>
-    <p>SpaceTRACE tests how a model uses different sensor inputs to understand the world and interact with it to complete its goal. Version 1 covers audio and video.</p>
-    <div class="cta"><a class="btn pri" href="results.html"><i data-i="chart"></i> See the results</a><a class="btn" href="tasks.html"><i data-i="database"></i> Explore the data</a><a class="btn" href="#" data-contrib><i data-i="upload"></i> Contribute data</a></div></div>
-  <svg class="pyr" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-level pyramid: frame perception, event grounding, cross-event reasoning, goal-conditioned planning">
-    <polygon points="230,30 300,120 160,120" fill="#33206b"/><polygon points="160,120 300,120 345,190 115,190" fill="#4b2e83"/><polygon points="115,190 345,190 395,260 65,260" fill="#8f7fb5"/><polygon points="65,260 395,260 440,320 20,320" fill="#d5cee5"/>
-    <g font-family="Inter,system-ui,sans-serif" fill="#fff" text-anchor="middle"><text x="230" y="92" font-size="12" font-weight="700">L4</text><text x="230" y="107" font-size="10" font-weight="600">Planning</text><text x="230" y="152" font-size="11" font-weight="700">L3 · Cross-event Reasoning</text><text x="230" y="169" font-size="10.5" opacity=".85">several events</text><text x="230" y="222" font-size="12.5" font-weight="700">L2 · Event Grounding</text><text x="230" y="239" font-size="10.5" opacity=".9">one sub-goal clip</text><text x="230" y="288" font-size="12.5" font-weight="700" fill="#1d1b26">L1 · Frame Perception</text><text x="230" y="305" font-size="10.5" fill="#1d1b26" opacity=".8">one frame</text></g>
-  </svg>
+<section class="hero" id="top"><div class="wrap">
+  <h1>Space<span>TRACE</span></h1>
+  <p class="tag">A goal-oriented multimodal exam. How far can a model climb?</p>
+  <div id="pyr" class="pyr"></div>
+  <div class="ctl"><div class="seg" id="pm"></div><div class="seg sm" id="pd"></div></div>
+  <p class="psum" id="psum">&nbsp;</p>
+  <p class="phint" id="phint">Each level holds 4 tiers of difficulty. The fill shows how far a model climbs.</p>
 </div></section>
 
-<section class="ov"><div class="wrap"><div class="ovbox"><div class="ovh"><i data-i="list"></i> Overview</div><div class="ovg">
-  <a href="#vision"><span class="chip sm"><i data-i="compass"></i></span><div><b>Vision</b></div></a>
-  <a href="#questions"><span class="chip sm"><i data-i="help"></i></span><div><b>Research questions</b></div></a>
-  <a href="#highlights"><span class="chip sm"><i data-i="star"></i></span><div><b>Highlights</b></div></a>
-  <a href="#applications"><span class="chip sm"><i data-i="zap"></i></span><div><b>Applications</b></div></a>
-</div></div></div></section>
+<section class="partners" id="partners">
+  <div class="eyebrow c">Partnership</div>
+  <div class="marq" id="logos"></div>
+</section>
 
-<section id="vision"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="compass"></i></span><div><div class="eyebrow">Vision</div><h2>From sensor input to a completed goal</h2></div></div>
-  <div class="cards">
-    <div class="card"><span class="chip"><i data-i="eye"></i></span><div class="k">1 · Sense</div><h3>Use every sensor</h3></div>
-    <div class="card"><span class="chip"><i data-i="globe"></i></span><div class="k">2 · Understand</div><h3>Know what is going on</h3></div>
-    <div class="card"><span class="chip"><i data-i="target"></i></span><div class="k">3 · Interact</div><h3>Decide the next step</h3></div>
-  </div>
-  <div class="def" style="margin-top:22px"><div class="k">Definition</div><h3>Goal-oriented multimodal exam</h3><p>One exam that follows a single task from raw sensor input to a decision: every sensor is tested, the goal decides what is asked, and it ends with the steps still missing.</p></div>
-  <div class="links"><a href="blog/introducing-spacetrace.html">Read the blog <i data-i="arrow"></i></a></div>
-</div></section>
-
-<section class="alt" id="questions"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="help"></i></span><div><div class="eyebrow">Research questions</div><h2>Three questions, three answers</h2></div></div>
-  <div class="cards">
-    <div class="card"><div class="k">RQ1 · Capability</div><h3>How far can a model get from sensor input to a goal?</h3><div class="find" id="f1"></div></div>
-    <div class="card"><div class="k">RQ2 · Memory</div><h3>Does its own memory help it reason across events?</h3><div class="find">Only for a few skills. The limit is what it perceived earlier.</div></div>
-    <div class="card"><div class="k">RQ3 · Fairness</div><h3>Does the exam have to be built per model?</h3><div class="find">Yes. What can be guessed without the video differs by model.</div></div>
-  </div>
-  <div class="links"><a href="results.html">See the evidence <i data-i="arrow"></i></a></div>
-</div></section>
-
-<section id="highlights"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="star"></i></span><div><div class="eyebrow">Highlights</div><h2>The benchmark at a glance</h2></div></div>
-  <div class="kpi" id="kpi"></div>
-  <div class="two" style="margin-top:22px">
-    <div class="panel"><h4>Pyramid score · HD-EPIC</h4><div id="pyrHD"></div><h4 style="margin-top:12px">Pyramid score · AEA</h4><div id="pyrAEA"></div></div>
-    <ul class="ticks">
-      <li><span class="chip sm"><i data-i="stairs"></i></span><div><b>Adaptive per model</b></div></li>
-      <li><span class="chip sm"><i data-i="eye"></i></span><div><b>No guessable questions</b></div></li>
-      <li><span class="chip sm"><i data-i="sound"></i></span><div><b>Each sensor tested on its own</b></div></li>
-      <li><span class="chip sm"><i data-i="shield"></i></span><div><b>Checked by people</b></div></li>
-      <li><span class="chip sm"><i data-i="loop"></i></span><div><b>Repeatable across three runs</b></div></li>
-    </ul>
-  </div>
-  <div class="links"><a href="https://witneyww-spacetrace-qa-glance.static.hf.space/" target="_blank" rel="noopener">QA at a glance <i data-i="arrow"></i></a></div>
-</div></section>
-
-<section class="alt" id="applications"><div class="wrap">
-  <div class="sh"><span class="chip"><i data-i="zap"></i></span><div><div class="eyebrow">Downstream applications</div><h2>What it is for</h2></div></div>
-  <div class="cards c4">
-    <div class="card"><span class="chip"><i data-i="glasses"></i></span><h3>Wearable assistants</h3></div>
-    <div class="card"><span class="chip"><i data-i="bot"></i></span><h3>Embodied agents</h3></div>
-    <div class="card"><span class="chip"><i data-i="pulse"></i></span><h3>Model diagnosis</h3></div>
-    <div class="card"><span class="chip"><i data-i="loop"></i></span><h3>Training signal</h3></div>
+<section id="data"><div class="wrap">
+  <div class="sh rv"><span class="chip"><i data-i="database"></i></span><div><div class="eyebrow">Data</div><h2>Many sensors, dense labels</h2></div>
+    <a class="btn" href="https://witneyww-spacetrace-qa-glance.static.hf.space/" target="_blank" rel="noopener"><i data-i="eye"></i> QA at a glance</a></div>
+</div>
+  <div class="marq wall" id="wall"></div>
+<div class="wrap">
+  <div class="stats rv" id="stats"></div>
+  <div class="mods rv">
+    <div class="mod"><div class="viz v-video"><i></i><i></i><i></i></div><b>Video</b><em>input</em></div>
+    <div class="mod"><div class="viz v-audio"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Audio</b><em>input</em></div>
+    <div class="mod"><div class="viz v-spatial"><i></i><i></i><i></i><u></u></div><b>Spatial audio</b><em>input</em></div>
+    <div class="mod"><div class="viz v-traj"><svg viewBox="0 0 120 60"><path d="M8 50C30 50 26 14 50 16s14 30 34 28 14-26 28-34"/><circle r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M8 50C30 50 26 14 50 16s14 30 34 28 14-26 28-34"/></circle></svg></div><b>Head trajectory</b><em>ground truth</em></div>
+    <div class="mod"><div class="viz v-3d"><i></i><i></i><i></i></div><b>3D object positions</b><em>ground truth</em></div>
+    <div class="mod"><div class="viz v-text"><i></i><i></i><i></i></div><b>Narrations</b><em>ground truth</em></div>
   </div>
 </div></section>
 
-<div id="foot"></div>
+<section class="alt" id="results"><div class="wrap">
+  <div class="sh rv"><span class="chip"><i data-i="stairs"></i></span><div><div class="eyebrow">Results</div><h2>Watch a model climb</h2></div><div class="seg" id="cm"></div></div>
+  <div class="panel rv"><p class="ctask" id="ctask"></p><div id="climb" class="climb"></div><div class="cstat" id="cstat">&nbsp;</div>
+    <p class="key"><span><i class="k-line"></i>current tier, averaged over the level's skills</span><span><i class="k-ok"></i>correct</span><span><i class="k-bad"></i>wrong</span><span><i class="k-vd"></i>voided, guessable without the clip</span></p></div>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <div class="sh rv"><span class="chip"><i data-i="flow"></i></span><div><div class="eyebrow">Pipeline</div><h2>Any dataset in, an exam out</h2></div></div>
+  <div class="flow rv" id="flow"></div>
+</div></section>
+
+<section class="alt" id="leaderboard"><div class="wrap">
+  <div class="sh rv"><span class="chip"><i data-i="award"></i></span><div><div class="eyebrow">Leaderboard</div><h2>Pyramid score</h2></div><div class="seg" id="lbt"></div></div>
+  <div class="panel rv"><div id="lb" class="lb"></div><p class="key" id="lbk"></p><p class="cap">Score = sum of the four level masteries, maximum 4. Overall = mean over datasets.</p></div>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <div class="sh rv"><span class="chip"><i data-i="quote"></i></span><div><div class="eyebrow">Citation</div><h2>Cite SpaceTRACE</h2></div></div>
+  <div class="bib rv"><button id="copy" class="btn"></button><pre id="bib">@misc{xu2026spacetrace,
+  title  = {SpaceTRACE: A Goal-Oriented Multimodal Exam},
+  author = {Xu, Weihan and Chen, Mingfei and Liu, Xiulong and Hong, Yining and Shlizerman, Eli},
+  year   = {2026},
+  url    = {https://wx83.github.io/SpaceTrace/}
+}</pre></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 SpaceTRACE · <a href="https://github.com/wx83/SpaceTrace">GitHub</a> · Clips from HD-EPIC (CC BY-NC 4.0) and Aria Everyday Activities</div></footer>
 <script src="js/site.js"></script>
-<script>
-(async()=>{const D=await ST.loadData(); const P=D.pyramid, ic=ST.ic;
-  const hd=P.find(p=>p.model==="Gemini 4"&&p.dataset==="HD-EPIC");
-  $("#f1").innerHTML=`Not far. Gemini 4 falls from <b>${hd.L1.toFixed(2)}</b> at level 1 to <b>${hd.L4.toFixed(2)}</b> at level 4.`;
-  $("#kpi").innerHTML=[["flag",D.size.hd_tasks+D.size.aea_tasks,"tasks"],["check",D.size.subgoals_hd+D.size.subgoals_aea,"sub-goals"],["grid",D.size.skills,"skills"],["layers",D.size.levels,"levels"],["help",D.scored_items_rep1.toLocaleString(),"questions"],["bot",D.size.models,"models"]].map(k=>`<div><span class="chip sm">${ic(k[0])}</span><div><b>${k[1]}</b><span>${k[2]}</span></div></div>`).join("");
-  $("#pyrHD").innerHTML=ST.pyramidBars(P,"HD-EPIC"); $("#pyrAEA").innerHTML=ST.pyramidBars(P,"AEA");
-})();
-</script></body></html>
+</body></html>

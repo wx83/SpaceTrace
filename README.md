@@ -3,21 +3,20 @@
 Pure static HTML + CSS + JS. Every number comes from `data/site.json`.
 
 ## Layout
-- `index.html`: hero, then Vision (with the definition of goal-oriented evaluation and key terms), Research questions, Highlights, Downstream applications, Explore.
-- `tasks.html` (nav label **Data**): task tables, question counts, skill definitions, and the **Contribute data** window.
-- `results.html`: scores, one block per level (staircase, memory, planning), skill groups, repeatability, a full example.
-- `challenge.html`: leaderboard (Overall / per-dataset tabs, sortable, from `data/site.json`), tracks, how to enter, rules, timeline.
-- `pipeline.html`, `contribute.html`, `faq.html`, `team.html`, `agreement.html`, `blog/introducing-spacetrace.html`.
-- Every page starts with a page head and an **Overview** box (`.ov`) that links to its sections.
-- `js/site.js`: injects the nav and footer (`#nav`, `#foot`), renders icons (`<i data-i="name"></i>`, set `IC`), opens the contribute window
-  (any element with `data-contrib`; it prefills the GitHub proposal form through URL parameters, nothing is sent from the site), and draws the SVG charts.
-- `css/site.css`: light/dark, mobile.
-- `data/site.json`: built by `build_data.py` from the repo's result files. Skill one-liners are the English `ASKS_EN` in that script.
-- `agreement.html` body is generated: edit `CONTRIBUTOR_AGREEMENT.md`, then `python3 -I render_agreement.py`.
-- Items marked `[placeholder]` (red) need real content: partners, advisors, team, paper / dataset links, contacts, license.
+One page, `index.html`. The nav icons jump to its sections; there are no other pages.
+- **Pyramid** (`#top`): title and the pyramid, four levels with four tiers inside each, filled to a model's mastery.
+- **Partners** (`#partners`): scrolling logos from `assets/logos/`.
+- **Data** (`#data`): scrolling wall of silent clip loops (`assets/clips/`, `data/clips.json`), counters, modality tiles, link to QA at a glance.
+- **Results** (`#results`): one task's exam replayed question by question (`data/climb.json`).
+- **Pipeline** (`#pipeline`): four animated stages.
+- **Leaderboard** (`#leaderboard`): pyramid score per model, Overall and per dataset.
+- **Cite** (`#cite`): BibTeX.
+- `js/site.js` draws everything; `css/site.css` styles it.
+- `data/site.json` is built by `build_data.py`; `data/climb.json`, `data/clips.json` and the clips by `build_home.py`.
 
 ## Rebuild the numbers
     python3 -I build_data.py
+    python3 build_home.py
 
 ## Preview locally
 `fetch()` of `data/site.json` needs an HTTP server (not file://):
