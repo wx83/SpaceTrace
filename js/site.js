@@ -62,7 +62,7 @@ function tween(ms,fn,done){const t0=performance.now(); (function f(t){const k=Ma
 function onSee(el,fn,th){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect(); fn();}}),{threshold:th||.25}); o.observe(el);}
 
 /* ---------- nav: icons jump to sections */
-const NAV=[["top","layers","Pyramid"],["partners","building","Partners"],["data","database","Data"],["results","stairs","Results"],["pipeline","flow","Pipeline"],["leaderboard","award","Leaderboard"],["cite","quote","Cite"]];
+const NAV=[["top","layers","Pyramid"],["partners","building","Partners"],["data","database","Data"],["results","stairs","Results"],["pipeline","flow","Pipeline"],["leaderboard","award","Leaderboard"],["team","users","Team"],["cite","quote","Cite"]];
 function nav(){
   $("#nav").innerHTML=`<div class="wrap"><a class="brand" href="#top"><span class="mark">${ic("layers")}</span>SpaceTRACE</a><nav>${NAV.map(n=>`<a href="#${n[0]}" data-s="${n[0]}" title="${n[2]}">${ic(n[1])}<span>${n[2]}</span></a>`).join("")}</nav></div>`;
   const links=$$("#nav nav a"); const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));}),{rootMargin:"-45% 0px -50% 0px"});
@@ -231,10 +231,36 @@ function board(D){
   $("#lbk").innerHTML=LV.map(l=>`<span><i style="background:${LC[l]}"></i>${l} ${LN[l]}</span>`).join(""); onSee($("#lb"),draw,.2);
 }
 
+
+/* ---------- team */
+function team(){
+  const P=[["Weihan Xu","uw","University of Washington","core"],["Mingfei Chen","uw","University of Washington","core"],["Xiulong Liu","apple","Apple","core"],["Yining Hong","stanford","Stanford University","advisor"],["Eli Shlizerman","uw","University of Washington","advisor"]];
+  const one=p=>`<div class="tm"><span class="av">${p[0].split(" ").map(w=>w[0]).join("")}</span><b>${p[0]}</b><span class="in"><img src="assets/logos/${p[1]}.svg" alt="">${p[2]}</span></div>`;
+  $("#team-grid").innerHTML=[["Core team","core"],["Advisors","advisor"]].map(g=>`<div class="tg"><div class="eyebrow">${g[0]}</div><div class="tms">${P.filter(p=>p[3]===g[1]).map(one).join("")}</div></div>`).join("");
+}
+
+/* ---------- contribute: a pop-up with the ground rules, then GitHub */
+const REPO="https://github.com/wx83/SpaceTrace";
+function contribute(){
+  const N=[["video","What to bring","A first-person recording with a clear goal. Video is required. Audio, touch, IMU or 3D are welcome."],
+    ["lock","Private by default","You choose how far your data takes part, from evaluate-only to fully public."],
+    ["scale","Your license","You keep the copyright and pick the license. It cannot be more open than the source dataset allows."],
+    ["shield","Your rights","Only contribute data you have the right to share, with no personal information beyond the original consent."],
+    ["users","Review and credit","We review each proposal with you and run the pipeline. Accepted contributors are credited."]];
+  const d=document.createElement("dialog"); d.id="cwin"; d.className="win";
+  d.innerHTML=`<div class="wh"><span class="chip">${ic("upload")}</span><div><div class="eyebrow">Contribute data</div><h3>Before you contribute</h3></div><button class="x" type="button" aria-label="Close">${ic("x")}</button></div>
+    <ul class="wn">${N.map(n=>`<li><span class="chip sm">${ic(n[0])}</span><div><b>${n[1]}</b><span>${n[2]}</span></div></li>`).join("")}</ul>
+    <div class="ws"><span>${ic("pen")} 1 · Propose on GitHub</span><span>${ic("shield")} 2 · Confirm the agreement</span><span>${ic("users")} 3 · Review together</span></div>
+    <div class="wf"><a class="btn pri" href="${REPO}/issues/new?template=task-proposal.yml" target="_blank" rel="noopener">Continue on GitHub ${ic("ext")}</a><a class="btn" href="${REPO}/blob/main/CONTRIBUTOR_AGREEMENT.md" target="_blank" rel="noopener">${ic("doc")} Contributor Agreement</a></div>`;
+  document.body.appendChild(d); d.querySelector(".x").onclick=()=>d.close(); d.addEventListener("click",e=>{if(e.target===d) d.close();});
+  $$("[data-contrib]").forEach(b=>b.onclick=e=>{e.preventDefault(); d.showModal();});
+  if(location.hash==="#contribute") d.showModal();
+}
+
 function cite(){$("#copy").innerHTML=ic("copy")+" Copy"; $("#copy").onclick=()=>navigator.clipboard.writeText($("#bib").textContent).then(()=>{$("#copy").innerHTML=ic("check")+" Copied"; setTimeout(()=>$("#copy").innerHTML=ic("copy")+" Copy",1500);});}
 
 document.addEventListener("DOMContentLoaded",async()=>{
-  nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); cite();
+  nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); team(); contribute(); cite();
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); rv.unobserve(e.target);}}),{threshold:.12}); $$(".rv").forEach(e=>rv.observe(e));
   const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); samples(); climb();
 });
