@@ -27,3 +27,31 @@ for c in json.load(open(f"{GL}/data.json"))["cards"]:
     if r.returncode == 0 and os.path.getsize(dst) > 5000: seen.add(c["task"]); n += 1; meta.append({"f": os.path.basename(dst), "ds": c["ds"], "task": c["task"]})
 json.dump(meta, open(f"{HERE}/data/clips.json", "w"))
 print(n, "clips", sum(os.path.getsize(f"{HERE}/assets/clips/{m['f']}") for m in meta) // 1024, "KB", collections.Counter(m["ds"] for m in meta))
+
+# ---- one real annotated moment for the Data section (data/anno.json + assets/anno_frame.jpg)
+import glob, struct, shutil
+T0 = 1667.833; LO = 3.0; HI = 9.0; MED = f"{AV}/hf_upload_v35/media/hd"; vid = d["meta"]["video"]; ev = {}
+for c in d["cards"]:
+    for e in c["ev"]: ev[e["id"]] = e
+E = list(ev.values()); f = lambda e, k: float(e[k]); inwin = lambda e: f(e, "t1") >= T0 - LO and f(e, "t0") <= T0 + HI
+mask = next(e for e in E if e["kind"] == "object_mask_anchor" and abs(f(e, "t0") - T0) < .05); mr = json.loads(mask["raw"])
+mv = next(e for e in E if e["kind"] in ("object_move", "object_location_transition") and json.loads(e["raw"]).get("object_name") == mr["name"] and f(e, "t0") - 2 <= T0 <= f(e, "t1") + 2); mvr = json.loads(mv["raw"])
+sg = next(e for e in E if e["kind"] == "task_step" and f(e, "t0") <= T0 <= f(e, "t1"))
+seg = lambda e: {"t0": round(f(e, "t0") - T0, 2), "t1": round(f(e, "t1") - T0, 2), "text": e["text"].replace("sound: ", "")}
+an = {"task": d["meta"]["name"], "t": T0, "lo": -LO, "hi": HI, "frame": "assets/anno_frame.jpg", "goal": d["meta"]["goal"],
+      "object": {"name": mr["name"], "bbox": [round(v / 1408, 4) for v in mr["bbox_1408"]], "fixture": mr["fixture_kind"], "xyz": [round(v, 2) for v in mr["xyz"]]},
+      "move": {"from": mvr["from_fixture_kind"], "to": mv["text"].split("→")[-1].strip(" ]"), "start": [round(v, 2) for v in mvr["start_xyz"]], "end": [round(v, 2) for v in mvr["end_xyz"]], "t0": round(f(mv, "t0") - T0, 2), "t1": round(f(mv, "t1") - T0, 2)},
+      "subgoal": seg(sg), "narr": sorted([seg(e) for e in E if e["kind"] == "action_narration" and inwin(e)], key=lambda s: s["t0"]),
+      "sound": sorted([seg(e) for e in E if e["kind"] == "sound_event" and inwin(e)], key=lambda s: s["t0"]),
+      "track": [seg(e) for e in E if e["kind"] == "object_visible_track" and inwin(e) and mr["name"] in e["text"]][:1]}
+shutil.copyfile(f"{MED}/frames/{vid}/{int(round(T0 * 1000))}_raw.jpg", f"{HERE}/assets/anno_frame.jpg")
+clip = None
+for p in glob.glob(f"{MED}/hdepic_e/{vid}/*.mp4"):
+    b = os.path.basename(p)[:-4].split("_")
+    if len(b) == 2 and b[0].isdigit() and b[1].isdigit() and int(b[0]) / 1000 <= T0 - LO and int(b[1]) / 1000 >= T0 + HI: clip = (p, int(b[0]) / 1000); break
+if clip:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(T0 - LO - clip[1]), "-t", str(LO + HI), "-i", clip[0], "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True).stdout
+    s = struct.unpack(f"<{len(raw) // 2}h", raw); n = 160; k = max(1, len(s) // n); pk = [max(abs(v) for v in s[i * k:(i + 1) * k] or [0]) for i in range(n)]; mx = max(pk) or 1
+    an["wave"] = [round(v / mx, 3) for v in pk]
+json.dump(an, open(f"{HERE}/data/anno.json", "w"), ensure_ascii=False)
+print(json.dumps({k: v for k, v in an.items() if k != "wave"}, ensure_ascii=False)[:1800], "wave", len(an.get("wave", [])))

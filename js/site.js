@@ -70,13 +70,13 @@ function nav(){
 }
 
 /* ---------- hero pyramid: 4 levels, 4 tiers inside each, filled to a model's mastery */
-const PY={cx:500,top:20,base:440,hw:300,gap:8,tg:3};
+const PY={cx:500,top:20,base:440,hw:300,hw0:52,gap:8,tg:3};
 function pyramid(D){
-  const {cx,top,base,hw,gap,tg}=PY, H=base-top, bh=(H-3*gap)/4, th=(bh-3*tg)/4, w=y=>hw*(y-top)/H; let s="",defs="";
+  const {cx,top,base,hw,hw0,gap,tg}=PY, H=base-top, bh=(H-3*gap)/4, th=(bh-3*tg)/4, w=y=>hw0+(hw-hw0)*(y-top)/H; let s="",defs="";
   LV.forEach((L,li)=>{const yb=base-li*(bh+gap), ymid=yb-bh/2; let g="";
     for(let t=0;t<4;t++){const y1=yb-t*(th+tg), y0=y1-th, id=`c${li}${t}`; const pts=`${cx-w(y0)},${y0} ${cx+w(y0)},${y0} ${cx+w(y1)},${y1} ${cx-w(y1)},${y1}`;
       defs+=`<clipPath id="${id}"><rect x="${cx-w(y1)}" y="${y0-1}" width="0" height="${th+2}" data-full="${2*w(y1)}"/></clipPath>`;
-      const lab=2*w((y0+y1)/2)>70?`T${t+1}`:"";
+      const lab=`T${t+1}`;
       g+=`<g class="tier" style="--d:${(li*4+t)*45}ms"><polygon points="${pts}" fill="#ebe7f3"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl">${lab}</text>`:""}<g clip-path="url(#${id})"><polygon points="${pts}" fill="${LC[L]}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl w">${lab}</text>`:""}</g></g>`;}
     s+=`<g class="lvl" data-l="${L}">${g}<rect x="${cx-w(yb)}" y="${yb-bh}" width="${2*w(yb)}" height="${bh}" fill="transparent"/>
       <text x="${cx-w(ymid)-26}" y="${ymid-2}" class="ll">${L}</text><text x="${cx-w(ymid)-26}" y="${ymid+17}" class="ln">${LN[L]}</text>
@@ -107,6 +107,46 @@ async function wall(){const C=await fetch("data/clips.json").then(r=>r.json()); 
 function stats(D){const z=D.size; const S=[["flag",z.hd_tasks+z.aea_tasks,"tasks"],["check",z.subgoals_hd+z.subgoals_aea,"sub-goals"],["clock",Math.round(z.span_min_hd+z.span_min_aea),"minutes"],["hand",z.actions,"actions"],["sound",z.sounds,"sound events"],["help",D.scored_items_rep1,"questions"],["grid",z.skills,"skills"]];
   $("#stats").innerHTML=S.map(s=>`<div>${ic(s[0])}<b data-n="${s[1]}">0</b><span>${s[2]}</span></div>`).join("");
   onSee($("#stats"),()=>$$("#stats b").forEach(b=>tween(1400,k=>b.textContent=Math.round(b.dataset.n*k).toLocaleString())));}
+
+
+/* ---------- data: one real moment, its annotations pulled out along lines and magnified */
+async function anno(){
+  const A=await fetch("data/anno.json").then(r=>r.json()); const FX=300,FY=16,FS=400, o=A.object, b=o.bbox;
+  const bx=FX+b[0]*FS, by=FY+b[1]*FS, bw=(b[2]-b[0])*FS, bh=(b[3]-b[1])*FS, bcx=bx+bw/2, bcy=by+bh/2;
+  const tm=s=>{const v=A.t+s, m=Math.floor(v/60); return m+":"+(v-m*60).toFixed(1).padStart(4,"0");};
+  const TX=300,TW=400,TY=456, tx=s=>TX+TW*(Math.max(A.lo,Math.min(A.hi,s))-A.lo)/(A.hi-A.lo);
+  const rows=[["Sub-goal",[A.subgoal],"#3d2670"],["Sound",A.sound.filter(s=>s.t0>A.lo-1),"#806cb4"],["Object track",A.track,"#a394c9"],["Narration",A.narr,"#5e4699"]];
+  let tl=""; rows.forEach((r,i)=>{const y=TY+i*20; tl+=`<text x="${TX-10}" y="${y+10}" class="at">${r[0]}</text><rect x="${TX}" y="${y}" width="${TW}" height="13" rx="6.500" fill="#ece8f3"/>`;
+    r[1].forEach((s,j)=>{tl+=`<rect class="tseg" style="--d:${.5+i*.15}s" x="${tx(s.t0)}" y="${y}" width="${Math.max(6,tx(s.t1)-tx(s.t0)-2)}" height="13" rx="6.500" fill="${r[2]}" opacity="${j%2?.7:1}"/>`;});});
+  const wv=A.wave||[], wy=TY+1*20+6.500; const wave=wv.map((v,i)=>{const x=TX+TW*(i+.5)/wv.length; return `<line x1="${x}" x2="${x}" y1="${wy-v*5}" y2="${wy+v*5}"/>`;}).join("");
+  const now=tx(0); const LCX=135, LCY=110, LR=92, z=Math.min(3.2,2*LR*.82/Math.max(bw,bh));
+  const card=(x,y,w,h,k,icn,body)=>`<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="ac"><div class="ak">${ic(icn)}${k}</div>${body}</div></foreignObject>`;
+  const wbig=wv.map((v,i)=>`<i style="height:${Math.max(6,v*100)}%"></i>`).join("");
+  const nar=A.narr[0], snd=rows[1][1][0];
+  const ln=(d,dl)=>`<path class="al" style="--d:${dl}s" pathLength="1" d="${d}"/>`;
+  $("#anno").innerHTML=`<svg viewBox="0 0 1000 575" role="img" aria-label="One real annotated moment">
+    <defs><clipPath id="afr"><rect x="${FX}" y="${FY}" width="${FS}" height="${FS}" rx="16"/></clipPath><clipPath id="alens"><circle cx="${LCX}" cy="${LCY}" r="${LR}"/></clipPath></defs>
+    <image href="${A.frame}" x="${FX}" y="${FY}" width="${FS}" height="${FS}" clip-path="url(#afr)" preserveAspectRatio="xMidYMid slice"/>
+    <rect class="abox" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3"/>
+    ${ln(`M${bx} ${bcy} C${bx-70} ${bcy} ${LCX+LR+50} ${LCY+60} ${LCX+LR*.72} ${LCY+LR*.7}`,.2)}
+    ${ln(`M${bcx} ${by+bh} C${bcx} ${by+bh+60} 280 350 262 350`,.5)}
+    ${ln(`M${TX+TW} ${TY+6} C722 ${TY+6} 716 110 738 70`,.8)}
+    ${ln(`M${TX+TW} ${TY+26} C730 ${TY+26} 712 300 738 250`,1.1)}
+    ${ln(`M${tx((nar.t0+nar.t1)/2)} ${TY+73} C${tx(.5)} ${TY+108} 700 ${TY+112} 738 420`,1.4)}
+    <g clip-path="url(#alens)"><image href="${A.frame}" x="${LCX-(b[0]+b[2])/2*FS*z}" y="${LCY-(b[1]+b[3])/2*FS*z}" width="${FS*z}" height="${FS*z}"/><rect class="abox" x="${LCX-bw*z/2}" y="${LCY-bh*z/2}" width="${bw*z}" height="${bh*z}" rx="6"/></g>
+    <circle class="alc" cx="${LCX}" cy="${LCY}" r="${LR}"/>
+    ${card(10,212,250,56,"Object box","box",`<b>${o.name}</b>`)}
+    ${card(10,290,252,120,"3D position","route",`<b>on the ${o.fixture}</b><code>x ${o.xyz[0]} · y ${o.xyz[1]} · z ${o.xyz[2]} m</code><span>moves ${A.move.from} → ${A.move.to}, tracked ${(A.move.t1-A.move.t0).toFixed(0)} s</span>`)}
+    ${card(738,16,254,104,"Sub-goal","flag",`<b>${A.subgoal.text.replace(/^sub-goal \d+: /,"")}</b><span>step ${A.subgoal.text.match(/\d+/)[0]} of the goal</span>`)}
+    ${card(738,142,254,150,"Sound event","sound",`<b>${snd.text}</b><div class="aw">${wbig}</div><span>${tm(snd.t0)} – ${tm(snd.t1)}</span>`)}
+    ${card(738,314,254,120,"Narration","text",`<q>${nar.text}</q><span>${tm(nar.t0)} – ${tm(nar.t1)}</span>`)}
+    ${tl}<g class="awv">${wave}</g>
+    <line x1="${now}" x2="${now}" y1="${FY+FS+22}" y2="${TY+4*20-4}" class="anow"/><text x="${now}" y="${TY-10}" class="att">${tm(0)}</text>
+    <text x="${TX}" y="${TY-10}" class="att s">${A.lo}s</text><text x="${TX+TW}" y="${TY-10}" class="att e">+${A.hi}s</text>
+  </svg>`;
+  $("#acap").innerHTML=`${ic("kitchen")} <b>${A.task}</b> · HD-EPIC · one frame and the ${A.hi-A.lo} seconds around it. Every label is a real annotation.`;
+  onSee($("#anno"),()=>$("#anno").classList.add("in"),.3);
+}
 
 /* ---------- results: the exam of one task, replayed question by question */
 async function climb(){
@@ -162,5 +202,5 @@ function cite(){$("#copy").innerHTML=ic("copy")+" Copy"; $("#copy").onclick=()=>
 document.addEventListener("DOMContentLoaded",async()=>{
   nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); cite();
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); rv.unobserve(e.target);}}),{threshold:.12}); $$(".rv").forEach(e=>rv.observe(e));
-  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); climb();
+  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); anno(); climb();
 });
