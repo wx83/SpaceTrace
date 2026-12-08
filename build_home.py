@@ -55,3 +55,33 @@ if clip:
     an["wave"] = [round(v / mx, 3) for v in pk]
 json.dump(an, open(f"{HERE}/data/anno.json", "w"), ensure_ascii=False)
 print(json.dumps({k: v for k, v in an.items() if k != "wave"}, ensure_ascii=False)[:1800], "wave", len(an.get("wave", [])))
+
+# ---- EgoForce preview sample for the Data section (data/ego.json + assets/ego/*.mp4): every input stream of one contact
+import numpy as np
+EG = "/home/ubuntu/datasets/EgoForce_mcap"; REC = "export/20261020/screw_in_lightbulb/DGJ_1211_E6/recording_000"; SID = "screw_in_lightbulb__DGJ_1211_E6__recording_000"
+ann = json.load(open(f"{EG}/out/{SID}/annotation.json")); segs = [s for s in ann["segments"] if s.get("type") == "contact" and s.get("gemini", {}).get("confidence") == "high" and 1.5 < s["end_s"] - s["start_s"] < 5]
+sgm = max(segs, key=lambda s: s["force_peak_N"]); a = max(0, sgm["start_s"] - 2); DUR = 8.0; NP = 140; hand = sgm["hand"]
+tr = np.load(f"{EG}/{REC}/tactile_raw.npz"); im = np.load(f"{EG}/{REC}/imu.npz"); grid = np.linspace(a, a + DUR, NP)
+def rs(t, v):
+    t = np.asarray(t, float); v = np.asarray(v, float); k = np.isfinite(v); t, v = t[k], v[k]; o = np.argsort(t); return np.interp(grid, t[o], v[o])
+def ang(q):  # rotation angle (deg) relative to the first sample of the window
+    q = q / np.linalg.norm(q, axis=1, keepdims=True); d = np.abs(np.clip((q * q[0]).sum(1), -1, 1)); return np.degrees(2 * np.arccos(d))
+r2 = lambda x: [round(float(v), 2) for v in x]
+ff = tr[f"{hand}_force"].sum(2); bd = tr[f"{hand}_bend"]; t = tr[f"{hand}_t"]
+qa = {}
+for h in "LR":
+    m = (tr[f"{h}_quat_t"] >= a) & (tr[f"{h}_quat_t"] <= a + DUR); qa[h] = r2(rs(tr[f"{h}_quat_t"][m], ang(tr[f"{h}_quat"][m].astype(float))))
+pk = int(np.argmax(np.where((t >= sgm["start_s"]) & (t <= sgm["end_s"]), tr[f"{hand}_palm"].sum(1), -1)))
+ego = {"task": "Screw in a light bulb", "hand": hand, "dur": DUR, "t0": round(a, 2), "seg": [round(sgm["start_s"] - a, 2), round(sgm["end_s"] - a, 2)],
+       "others": [[h["hand"], round(h["start_s"] - a, 2), round(h["end_s"] - a, 2)] for h in ann["segments"] if h.get("type") == "contact" and h["end_s"] > a and h["start_s"] < a + DUR],
+       "narration": sgm["gemini"]["narration"], "peak_N": sgm["force_peak_N"], "fingers": sgm["contact_fingers"], "rot_deg": sgm["glove_rot_deg"],
+       "rates": {"cam": 30, "tactile": 228, "head_imu": 100, "wrist_imu": 40},
+       "force": [r2(rs(t, ff[:, i])) for i in range(5)], "bend": [r2(rs(t, bd[:, i])) for i in range(5)],
+       "palm": {h: r2(rs(tr[f"{h}_t"], tr[f"{h}_palm"].sum(1))) for h in "LR"}, "palm_px": r2(tr[f"{hand}_palm"][pk]), "rot": qa,
+       "head_gyro": r2(rs(im["head_t"], np.linalg.norm(im["head_gyro"], axis=1))), "head_acc": r2(rs(im["head_t"], np.linalg.norm(im["head_accel"], axis=1))),
+       "wrist_gyro": {"L": r2(rs(im["wrist_l_t"], np.linalg.norm(im["wrist_l_gyro"], axis=1))), "R": r2(rs(im["wrist_r_t"], np.linalg.norm(im["wrist_r_gyro"], axis=1)))}}
+os.makedirs(f"{HERE}/assets/ego", exist_ok=True)
+for src, dst, h in (("head_left", "head", 300), ("wrist_left", "wrist_l", 200), ("wrist_right", "wrist_r", 200)):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-t", str(DUR), "-i", f"{EG}/{REC}/{src}.mp4", "-an", "-vf", f"fps=15,scale=-2:{h}", "-c:v", "libx264", "-crf", "29", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{HERE}/assets/ego/{dst}.mp4"], check=True)
+json.dump(ego, open(f"{HERE}/data/ego.json", "w"), separators=(",", ":"))
+print({k: v for k, v in ego.items() if k in ("hand", "t0", "seg", "others", "narration", "peak_N", "fingers", "rot_deg")}, [os.path.getsize(f"{HERE}/assets/ego/{f}") // 1024 for f in os.listdir(f"{HERE}/assets/ego")], "max force", max(map(max, ego["force"])), "palm_px max", max(ego["palm_px"]))

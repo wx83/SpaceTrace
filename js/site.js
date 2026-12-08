@@ -148,6 +148,40 @@ async function anno(){
   onSee($("#anno"),()=>$("#anno").classList.add("in"),.3);
 }
 
+/* ---------- data: EgoForce preview, every input stream of one contact, in sync */
+async function ego(){
+  const G=await fetch("data/ego.json").then(r=>r.json()); const FC=["#3d2670","#6a559f","#9f6bb5","#c0554d","#d99a2b"], FN=["thumb","index","middle","ring","little"], HC={L:"#9484bd",R:"#3d2670"};
+  const pos=(x,y,w,h)=>`left:${x/10}%;top:${y/6}%;width:${w/10}%;height:${h/6}%`;
+  const spark=(S,C,h)=>{const all=S.flat(), mn=Math.min(...all), mx=Math.max(...all,mn+1e-6), W=240,H=h||44; return `<div class="sp"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${S.map((a,k)=>`<path d="${a.map((v,i)=>(i?"L":"M")+(W*i/(a.length-1)).toFixed(1)+" "+(H-2-(H-4)*(v-mn)/(mx-mn)).toFixed(1)).join("")}" stroke="${C[k]}"/>`).join("")}</svg><i class="ph"></i></div>`;};
+  const card=(x,y,w,h,k,icn,hz,body)=>`<div class="ec" style="${pos(x,y,w,h)}"><div class="ak">${ic(icn)}${k}<em>${hz}</em></div>${body}</div>`;
+  const vid=(x,y,w,h,f,l)=>`<div class="ev" style="${pos(x,y,w,h)}"><video src="assets/ego/${f}.mp4" muted loop playsinline preload="none"></video><span>${l}</span></div>`;
+  const mx=Math.max(...G.palm_px,1); const grid=`<div class="pg">${G.palm_px.map(v=>`<i style="opacity:${(.08+.92*v/mx).toFixed(2)}"></i>`).join("")}</div>`;
+  const bars=h=>G.others.filter(o=>o[0]===h).map(o=>{const a=Math.max(0,o[1]),b=Math.min(G.dur,o[2]); return `<b style="left:${100*a/G.dur}%;width:${100*(b-a)/G.dur}%;background:${HC[h]}"></b>`;}).join("");
+  const ln=(d,dl)=>`<path class="al" style="--d:${dl}s" pathLength="1" d="${d}"/>`; const RY=[20,134,248,362,476];
+  $("#ego").innerHTML=`<svg class="eln" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      ${ln("M300 110 C282 110 280 90 260 90",.2)}${ln("M300 190 C282 190 280 250 260 250",.35)}
+      ${RY.map((y,i)=>ln(`M700 145 C722 145 716 ${y+52} 740 ${y+52}`,.5+i*.15)).join("")}
+      ${ln("M500 270 L500 296",.4)}${ln("M500 352 L500 372",.6)}${ln("M300 324 C280 324 285 410 260 410",1.2)}</svg>
+    ${vid(10,20,250,140,"wrist_l","Left wrist camera")}${vid(10,180,250,140,"wrist_r","Right wrist camera")}${vid(300,20,400,250,"head","Head camera · stereo")}
+    <div class="etl" style="${pos(300,296,400,56)}"><div><span>L hand</span><p>${bars("L")}</p></div><div><span>R hand</span><p>${bars("R")}</p></div><i class="ph"></i></div>
+    ${card(300,372,400,208,"Finger force · right glove","hand",G.rates.tactile+" Hz",spark(G.force,FC,120)+`<div class="lg">${FN.map((n,i)=>`<span><i style="background:${FC[i]}"></i>${n}</span>`).join("")}<span class="r">peak ${G.peak_N.toFixed(1)} N</span></div>`)}
+    ${card(10,345,250,150,"Contact + narration","text","label",`<q>${G.narration}</q><span>written by a model from the touch-bounded segment, not yet human-checked</span>`)}
+    ${card(740,RY[0],250,104,"Palm pressure","grid","60 px",`<div class="pp">${grid}${spark([G.palm.L,G.palm.R],[HC.L,HC.R],40)}</div>`)}
+    ${card(740,RY[1],250,104,"Finger bend","stairs",G.rates.tactile+" Hz",spark(G.bend,FC,52))}
+    ${card(740,RY[2],250,104,"Glove rotation","loop","L · R",spark([G.rot.L,G.rot.R],[HC.L,HC.R],52))}
+    ${card(740,RY[3],250,104,"Head IMU","compass",G.rates.head_imu+" Hz",spark([G.head_gyro],["#3d2670"],52))}
+    ${card(740,RY[4],250,104,"Wrist IMU","pulse",G.rates.wrist_imu+" Hz · L · R",spark([G.wrist_gyro.L,G.wrist_gyro.R],[HC.L,HC.R],52))}`;
+  const V=$$("#ego video"), head=V[2], ph=$$("#ego .sp .ph"), tph=$("#ego .etl .ph"); let on=false;
+  (function loop(){if(on&&head.duration){const k=head.currentTime/head.duration; ph.forEach(e=>e.style.left=100*k+"%"); tph.style.left=`calc(5.5cqw + (100% - 5.5cqw) * ${k})`; V.slice(0,2).forEach(v=>{if(Math.abs(v.currentTime-head.currentTime)>.25) v.currentTime=head.currentTime;});} requestAnimationFrame(loop);})();
+  return ()=>{on=true; V.forEach(v=>{v.preload="auto"; v.play().catch(()=>{});}); $("#ego").classList.add("in");};
+}
+async function samples(){
+  const startEgo=await ego(); await anno();
+  const T=[["hd","HD-EPIC · video + audio",$("#acap").innerHTML],["ego","EgoForce · video + touch",`${ic("hand")} <b>Screw in a light bulb</b> · EgoForce · 8 seconds of every input stream, in sync. <em class="soon">not evaluated yet</em>`]];
+  const show=k=>{$("#annow").hidden=k!=="hd"; $("#egow").hidden=k!=="ego"; $("#acap").innerHTML=T.find(t=>t[0]===k)[2]; $$("#atab button").forEach(b=>b.classList.toggle("on",b.dataset.k===k)); if(k==="ego") startEgo();};
+  $("#atab").innerHTML=T.map(t=>`<button data-k="${t[0]}">${t[1]}</button>`).join(""); $$("#atab button").forEach(b=>b.onclick=()=>show(b.dataset.k)); show("hd");
+}
+
 /* ---------- results: the exam of one task, replayed question by question */
 async function climb(){
   const C=await fetch("data/climb.json").then(r=>r.json()); const W=1000,H=452,L=190,R=24,T=10,lh=100,lg=10; let m=MODELS[0], raf=0;
@@ -177,7 +211,7 @@ async function climb(){
 /* ---------- pipeline: stages light up in turn */
 function pipeline(){
   const P=(i,t)=>`<span class="pill">${ic(i)}${t}</span>`;
-  const S=[["Input","any recording",P("video","Video")+P("sound","Audio")+P("compass","Other sensors")+P("flag","Goal")],
+  const S=[["Input","any recording",P("video","Video · head, wrist")+P("sound","Audio")+P("hand","Touch · force, bend")+P("compass","IMU · trajectory")+P("flag","Goal")],
     ["Annotate","tools and models",P("text","Descriptions + time")+P("box","Object tracks")+P("route","SLAM · depth")+P("hand","Hand · body pose")+P("tag","Existing labels")],
     ["Generate","questions by level",`<div class="mini">${LV.map((l,i)=>`<span style="background:${LC[l]};margin-left:${i*14}px">${l} · ${LN[l]}</span>`).join("")}</div>`+P("shield","Ground-truth labels")],
     ["Evaluate","model under test",P("history","Memory")+P("video","Clip")+P("help","Question")+`<div class="mut">${ic("bot")}Model<span class="ans">${ic("check")}answer</span></div><div class="next">${ic("loop")}next level</div>`]];
@@ -202,5 +236,5 @@ function cite(){$("#copy").innerHTML=ic("copy")+" Copy"; $("#copy").onclick=()=>
 document.addEventListener("DOMContentLoaded",async()=>{
   nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); cite();
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); rv.unobserve(e.target);}}),{threshold:.12}); $$(".rv").forEach(e=>rv.observe(e));
-  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); anno(); climb();
+  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); samples(); climb();
 });
