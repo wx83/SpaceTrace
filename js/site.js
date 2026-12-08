@@ -234,8 +234,8 @@ function board(D){
 
 /* ---------- team */
 function team(){
-  const P=[["Weihan Xu","uw","University of Washington","core"],["Mingfei Chen","uw","University of Washington","core"],["Xiulong Liu","apple","Apple","core"],["Yining Hong","stanford","Stanford University","advisor"],["Eli Shlizerman","uw","University of Washington","advisor"]];
-  const one=p=>`<div class="tm"><span class="av">${p[0].split(" ").map(w=>w[0]).join("")}</span><b>${p[0]}</b><span class="in"><img src="assets/logos/${p[1]}.svg" alt="">${p[2]}</span></div>`;
+  const P=[["Weihan Xu","uw","University of Washington","core"],["Mingfei Chen","uw","University of Washington","core"],["Xiulong Liu","apple","Apple","core"],["Zhi Cao","","UMich / Stanford","core"],["Yining Hong","stanford","Stanford University","advisor"],["Eli Shlizerman","uw","University of Washington","advisor"]];
+  const one=p=>`<div class="tm"><span class="av">${p[0].split(" ").map(w=>w[0]).join("")}</span><b>${p[0]}</b><span class="in">${p[1]?`<img src="assets/logos/${p[1]}.svg" alt="">`:""}${p[2]}</span></div>`;
   $("#team-grid").innerHTML=[["Core team","core"],["Advisors","advisor"]].map(g=>`<div class="tg"><div class="eyebrow">${g[0]}</div><div class="tms">${P.filter(p=>p[3]===g[1]).map(one).join("")}</div></div>`).join("");
 }
 
