@@ -80,12 +80,15 @@ function pyramid(D){
       g+=`<g class="tier" style="--d:${(li*4+t)*45}ms"><polygon points="${pts}" fill="#ebe7f3"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl">${lab}</text>`:""}<g clip-path="url(#${id})"><polygon points="${pts}" fill="${LC[L]}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl w">${lab}</text>`:""}</g></g>`;}
     s+=`<g class="lvl" data-l="${L}">${g}<rect x="${cx-w(yb)}" y="${yb-bh}" width="${2*w(yb)}" height="${bh}" fill="transparent"/>
       <text x="${cx-w(ymid)-26}" y="${ymid-2}" class="ll">${L}</text><text x="${cx-w(ymid)-26}" y="${ymid+17}" class="ln">${LN[L]}</text>
-      <text x="${cx+w(ymid)+26}" y="${ymid+8}" class="lv" id="pv${li}">0.00</text></g>`;});
+      <text x="${cx+w(ymid)+26}" y="${ymid+2}" class="lv" id="pv${li}"></text><text x="${cx+w(ymid)+26}" y="${ymid+20}" class="lb" id="pb${li}"></text></g>`;});
   $("#pyr").innerHTML=`<svg viewBox="${innerWidth<620?"150 0 710 460":"0 0 1000 460"}" role="img" aria-label="SpaceTRACE pyramid: four levels, four difficulty tiers inside each"><defs>${defs}</defs>${s}</svg>`;
-  const cur=[0,0,0,0]; let ds="HD-EPIC", m=MODELS[0], auto=true, timer;
-  function set(){const p=D.pyramid.find(x=>x.model===m&&x.dataset===ds); const from=[...cur], to=LV.map(L=>p[L]);
-    LV.forEach((L,li)=>setTimeout(()=>tween(900,k=>{const v=cur[li]=from[li]+(to[li]-from[li])*k; $("#pv"+li).textContent=v.toFixed(2);
-      for(let t=0;t<4;t++){const r=$(`#c${li}${t} rect`); r.setAttribute("width",Math.max(0,Math.min(1,v*4-t))*r.dataset.full);}}),li*260));
+  const cur=[0,0,0,0]; let ds="HD-EPIC", m=MODELS[0], auto=true, timer, hint="";
+  const paint=(li,v)=>{cur[li]=v; $("#pv"+li).textContent=v.toFixed(2); $("#pb"+li).textContent=v<.005?"below tier 1":"tier "+(v*4+.5).toFixed(1);
+    for(let t=0;t<4;t++){const r=$(`#c${li}${t} rect`); r.setAttribute("width",Math.max(0,Math.min(1,v*4-t))*r.dataset.full);}};
+  const BASE_HINT="Mastery runs from 0 to 1. Tier is the difficulty a model settles at, out of 4.";
+  function set(instant){const p=D.pyramid.find(x=>x.model===m&&x.dataset===ds); const from=[...cur], to=LV.map(L=>p[L]);
+    LV.forEach((L,li)=>instant?paint(li,to[li]):setTimeout(()=>tween(900,k=>paint(li,from[li]+(to[li]-from[li])*k)),li*260));
+    hint=p.L4===0&&p.L4_nofilt>0?`L4 is 0.00 after removing questions answerable without the clip. Before that filter it is ${p.L4_nofilt.toFixed(2)}.`:BASE_HINT; $("#phint").textContent=hint;
     $("#psum").innerHTML=`<b style="color:${MC[m]}">${m}</b> on ${ds} · pyramid score <b>${p.pyramid.toFixed(2)}</b> / 4`;
     $$("#pm button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); $$("#pd button").forEach(b=>b.classList.toggle("on",b.dataset.d===ds));}
   $("#pm").innerHTML=MODELS.map(x=>`<button data-m="${x}"><i style="background:${MC[x]}"></i>${x}</button>`).join("");
@@ -93,8 +96,8 @@ function pyramid(D){
   const stop=()=>{auto=false; clearInterval(timer);};
   $$("#pm button").forEach(b=>b.onclick=()=>{stop(); m=b.dataset.m; set();}); $$("#pd button").forEach(b=>b.onclick=()=>{stop(); ds=b.dataset.d; set();});
   const n={}; D.skills.forEach(k=>n[k.layer]=(n[k.layer]||0)+1);
-  $$("#pyr .lvl").forEach(g=>{g.onmouseenter=()=>{$("#phint").innerHTML=`<b>${g.dataset.l} · ${LN[g.dataset.l]}</b> ${n[g.dataset.l]} skill${n[g.dataset.l]>1?"s":""} · 4 tiers of difficulty`;}; g.onmouseleave=()=>{$("#phint").textContent="Each level holds 4 tiers of difficulty. The fill shows how far a model climbs.";};});
-  setTimeout(set,900); timer=setInterval(()=>{if(auto){m=MODELS[(MODELS.indexOf(m)+1)%MODELS.length]; set();}},4200);
+  $$("#pyr .lvl").forEach(g=>{g.onmouseenter=()=>{$("#phint").innerHTML=`<b>${g.dataset.l} · ${LN[g.dataset.l]}</b> ${n[g.dataset.l]} skill${n[g.dataset.l]>1?"s":""} · 4 tiers of difficulty`;}; g.onmouseleave=()=>{$("#phint").textContent=hint;};});
+  set(true); timer=setInterval(()=>{if(auto){m=MODELS[(MODELS.indexOf(m)+1)%MODELS.length]; set();}},6000);
 }
 
 /* ---------- partners and clip wall (marquees) */

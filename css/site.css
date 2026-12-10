@@ -171,3 +171,6 @@ dialog.win::backdrop{background:rgba(28,20,50,.45);backdrop-filter:blur(3px)}dia
 .chip.sm{width:34px;height:34px;border-radius:9px;font-size:17px}
 .ws{display:flex;gap:6px;flex-wrap:wrap;padding:6px 22px}.ws span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--acc2);background:var(--tint);padding:5px 10px;border-radius:99px}
 .wf{display:flex;gap:10px;flex-wrap:wrap;padding:14px 22px 22px}
+
+.lb{font-size:13px;font-weight:600;fill:var(--mut)}
+@media(max-width:620px){.lb{font-size:17px}}
