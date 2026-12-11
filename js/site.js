@@ -62,7 +62,7 @@ function tween(ms,fn,done){const t0=performance.now(); (function f(t){const k=Ma
 function onSee(el,fn,th){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.disconnect(); fn();}}),{threshold:th||.25}); o.observe(el);}
 
 /* ---------- nav: icons jump to sections */
-const NAV=[["top","layers","Pyramid"],["partners","building","Partners"],["data","database","Data"],["results","stairs","Results"],["pipeline","flow","Pipeline"],["leaderboard","award","Leaderboard"],["team","users","Team"],["cite","quote","Cite"]];
+const NAV=[["top","layers","Pyramid"],["partners","building","Partners"],["skills","grid","Skills"],["data","database","Data"],["results","stairs","Results"],["pipeline","flow","Pipeline"],["leaderboard","award","Leaderboard"],["team","users","Team"],["cite","quote","Cite"]];
 function nav(){
   $("#nav").innerHTML=`<div class="wrap"><a class="brand" href="#top"><span class="mark">${ic("layers")}</span>SpaceTRACE</a><nav>${NAV.map(n=>`<a href="#${n[0]}" data-s="${n[0]}" title="${n[2]}">${ic(n[1])}<span>${n[2]}</span></a>`).join("")}</nav></div>`;
   const links=$$("#nav nav a"); const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) links.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));}),{rootMargin:"-45% 0px -50% 0px"});
@@ -225,6 +225,23 @@ function pipeline(){
 }
 
 /* ---------- leaderboard */
+/* ---------- skills: one list for every dataset, coverage dots, click for detail */
+async function skills(D){
+  const X=await fetch("data/skills_extra.json").then(r=>r.json()); const DS=["HD-EPIC","AEA","EgoForce"], eg=new Set(X.egoforce);
+  const nm=k=>k.split("_").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+  const S=[...D.skills.map(k=>({...k,cov:[k.gt!=="AEA",k.gt!=="HD",eg.has(k.skill)]})),...X.pilot.map(k=>({...k,pilot:1,cov:[false,false,true]}))];
+  let f=-1, cur=S[0];
+  $("#skf").innerHTML=["All",...DS].map((d,i)=>`<button data-f="${i-1}">${d}</button>`).join("");
+  $("#skg").innerHTML=LV.map(L=>{const a=S.filter(k=>k.layer===L); return `<div class="skr"><div class="skl" style="--c:${LC[L]}"><b>${L}</b><span>${LN[L]}</span><em>${a.filter(k=>!k.pilot).length} scored${a.some(k=>k.pilot)?" + "+a.filter(k=>k.pilot).length+" pilot":""}</em></div><div class="skc">${a.map(k=>`<button class="sk${k.pilot?" pl":""}" data-s="${k.skill}" style="--c:${LC[L]}"><span>${nm(k.skill)}</span>${k.pilot?"<em>pilot</em>":""}<u>${k.cov.map((c,i)=>`<i class="${c?"on":""}" title="${DS[i]}"></i>`).join("")}</u></button>`).join("")}</div></div>`;}).join("");
+  const show=()=>{const k=cur; $$("#skg .sk").forEach(b=>{const x=S.find(q=>q.skill===b.dataset.s); b.classList.toggle("on",x===k); b.classList.toggle("dim",f>=0&&!x.cov[f]);});
+    $$("#skf button").forEach(b=>b.classList.toggle("on",+b.dataset.f===f));
+    $("#skd").innerHTML=`<div><div class="skt"><b style="background:${LC[k.layer]}">${k.layer}</b><h3>${nm(k.skill)}</h3></div><p>${k.asks}</p><div class="skds">${DS.map((d,i)=>`<span class="${k.cov[i]?"on":""}">${d}</span>`).join("")}</div></div>
+      <div class="skb">${k.pilot?`<div class="skp">${ic("clock")} Pilot on EgoForce. Not scored yet.</div>`:MODELS.map(m=>`<div><span>${m}</span><i><s style="width:${k[m]*100}%;background:${MC[m]}"></s></i><b>${k[m].toFixed(2)}</b></div>`).join("")+`<small>mastery, 0 to 1</small>`}</div>`;};
+  $$("#skg .sk").forEach(b=>b.onclick=()=>{cur=S.find(q=>q.skill===b.dataset.s); show();});
+  $$("#skf button").forEach(b=>b.onclick=()=>{f=+b.dataset.f; if(f>=0&&!cur.cov[f]) cur=S.find(q=>q.cov[f]); show();});
+  show();
+}
+
 function board(D){
   const DS=["HD-EPIC","AEA"], ACC={"Gemini 4":"API","Qwen3-Omni":"open weights","AV-Flamingo":"open weights"}; let view="Overall";
   const row=m=>{const ps=(view==="Overall"?DS:[view]).map(d=>D.pyramid.find(p=>p.model===m&&p.dataset===d)); const lv=LV.map(L=>ps.reduce((s,p)=>s+p[L],0)/ps.length); return {m,lv,score:ps.reduce((s,p)=>s+p.pyramid,0)/ps.length};};
@@ -267,5 +284,5 @@ function cite(){$("#copy").innerHTML=ic("copy")+" Copy"; $("#copy").onclick=()=>
 document.addEventListener("DOMContentLoaded",async()=>{
   nav(); $$("i[data-i]").forEach(e=>e.outerHTML=ic(e.dataset.i)); partners(); pipeline(); team(); contribute(); cite();
   const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); rv.unobserve(e.target);}}),{threshold:.12}); $$(".rv").forEach(e=>rv.observe(e));
-  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); stats(D); board(D); wall(); samples(); climb();
+  const D=await fetch("data/site.json").then(r=>r.json()); pyramid(D); skills(D); stats(D); board(D); wall(); samples(); climb();
 });

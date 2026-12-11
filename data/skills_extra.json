@@ -1,0 +1,61 @@
+{
+ "egoforce": [
+  "object_recognition",
+  "object_box_choice",
+  "action_recognition",
+  "event_object_role",
+  "action_temporal_order",
+  "spatial_side",
+  "object_identity_continuity",
+  "hidden_state_inference",
+  "causal_prerequisite_reasoning",
+  "plan_gap_filling"
+ ],
+ "pilot": [
+  {
+   "layer": "L3",
+   "skill": "object_reidentification",
+   "asks": "Among identical objects that have moved: which one was built or installed first."
+  },
+  {
+   "layer": "L3",
+   "skill": "contact_point_prediction",
+   "asks": "One frame before contact, four marked points: where the hand will first touch."
+  },
+  {
+   "layer": "L3",
+   "skill": "image_to_force",
+   "asks": "Video only: which hand grips, on which part, and which of four force charts was recorded."
+  },
+  {
+   "layer": "L3",
+   "skill": "contact_conditioned_next_action",
+   "asks": "Clip ends as a hand takes hold: which step of the task that grasp starts."
+  },
+  {
+   "layer": "L3",
+   "skill": "bimanual_role_planning",
+   "asks": "Clip ends as the steadying hand takes hold: what the other hand will do next."
+  },
+  {
+   "layer": "L3",
+   "skill": "grasp_force_anticipation",
+   "asks": "Before a sub-goal starts: which of its actions needs the firmest grip or press."
+  },
+  {
+   "layer": "L3",
+   "skill": "sustained_hold_identification",
+   "asks": "Before a sub-goal starts: which object one hand will keep holding throughout."
+  },
+  {
+   "layer": "L3",
+   "skill": "rotation_direction",
+   "asks": "Clip ends as a hand takes a threaded part: which way it will be turned or moved."
+  },
+  {
+   "layer": "L3",
+   "skill": "regrasp_count",
+   "asks": "Before a sub-goal starts: how many separate grips the working hand will need."
+  }
+ ]
+}
