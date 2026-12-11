@@ -72,12 +72,14 @@ function nav(){
 /* ---------- hero pyramid: 4 levels, 4 tiers inside each, filled to a model's mastery */
 const PY={cx:500,top:20,base:440,hw:300,hw0:52,gap:8,tg:3};
 function pyramid(D){
+  const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), mx=(A,B,k)=>"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,"0")).join("");
+  const shade=(li,t)=>mx([200,190,230],[40,22,84],(li*4+t)/15);   /* 16 steps, deeper with every tier from L1 T1 up to L4 T4 */
   const {cx,top,base,hw,hw0,gap,tg}=PY, H=base-top, bh=(H-3*gap)/4, th=(bh-3*tg)/4, w=y=>hw0+(hw-hw0)*(y-top)/H; let s="",defs="";
   LV.forEach((L,li)=>{const yb=base-li*(bh+gap), ymid=yb-bh/2; let g="";
     for(let t=0;t<4;t++){const y1=yb-t*(th+tg), y0=y1-th, id=`c${li}${t}`; const pts=`${cx-w(y0)},${y0} ${cx+w(y0)},${y0} ${cx+w(y1)},${y1} ${cx-w(y1)},${y1}`;
       defs+=`<clipPath id="${id}"><rect x="${cx-w(y1)}" y="${y0-1}" width="0" height="${th+2}" data-full="${2*w(y1)}"/></clipPath>`;
-      const lab=`T${t+1}`;
-      g+=`<g class="tier" style="--d:${(li*4+t)*45}ms"><polygon points="${pts}" fill="#ebe7f3"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl">${lab}</text>`:""}<g clip-path="url(#${id})"><polygon points="${pts}" fill="${LC[L]}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl w">${lab}</text>`:""}</g></g>`;}
+      const lab=`T${t+1}`; const col=shade(li,t);
+      g+=`<g class="tier" style="--d:${(li*4+t)*45}ms"><polygon points="${pts}" fill="${mx(hx(col),[255,255,255],.8)}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl">${lab}</text>`:""}<g clip-path="url(#${id})"><polygon points="${pts}" fill="${col}"/>${lab?`<text x="${cx}" y="${(y0+y1)/2+4}" class="tl w"${li*4+t<3?' style="fill:#33206b"':""}>${lab}</text>`:""}</g></g>`;}
     s+=`<g class="lvl" data-l="${L}">${g}<rect x="${cx-w(yb)}" y="${yb-bh}" width="${2*w(yb)}" height="${bh}" fill="transparent"/>
       <text x="${cx-w(ymid)-26}" y="${ymid-2}" class="ll">${L}</text><text x="${cx-w(ymid)-26}" y="${ymid+17}" class="ln">${LN[L]}</text>
       <text x="${cx+w(ymid)+26}" y="${ymid+2}" class="lv" id="pv${li}"></text><text x="${cx+w(ymid)+26}" y="${ymid+20}" class="lb" id="pb${li}"></text></g>`;});
